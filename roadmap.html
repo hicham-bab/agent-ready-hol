@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent Ready Lab Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single vertical route. Each module is a stop on a line that changes colour with the tool you work in. */
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --fg: #17202e;
+  --muted: #5a6678;
+  --line: #d9e0ea;
+  --accent: #0b5fff;
+  --ok: #138a52;
+  --ok-bg: #e5f5ec;
+  --code-bg: #eef2f8;
+  --t-fivetran: #0b5fff;
+  --t-snowflake: #1a9ad6;
+  --t-dbt: #e5533d;
+  --t-ws: #6a4fd8;
+  --t-break: #8a94a6;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141c; --surface: #161d28; --fg: #e6ebf2; --muted: #9aa6b8; --line: #2a3443;
+    --accent: #6f9dff; --ok: #4fd18b; --ok-bg: #143223; --code-bg: #1d2633;
+    --t-fivetran: #6f9dff; --t-snowflake: #5cc4f0; --t-dbt: #ff7a63; --t-ws: #a28bff; --t-break: #7d879a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141c; --surface: #161d28; --fg: #e6ebf2; --muted: #9aa6b8; --line: #2a3443;
+  --accent: #6f9dff; --ok: #4fd18b; --ok-bg: #143223; --code-bg: #1d2633;
+  --t-fivetran: #6f9dff; --t-snowflake: #5cc4f0; --t-dbt: #ff7a63; --t-ws: #a28bff; --t-break: #7d879a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+}
+.wrap {
+  max-width: 980px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.1; letter-spacing: -0.01em; }
+h2 { font-size: 22px; line-height: 1.2; }
+h3 { font-size: 15px; letter-spacing: 0.01em; }
+p { margin: 0; }
+a { color: var(--accent); }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+.lede { color: var(--muted); max-width: 65ch; margin-top: 12px; }
+
+/* Header */
+header { display: grid; gap: 20px; }
+.flow {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; font-size: 13px; color: var(--muted);
+  font-family: var(--font-mono);
+}
+.flow span.node { padding: 3px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--fg); }
+.flow span.arrow { color: var(--muted); }
+
+.progress {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--bg); padding-block: 12px; border-bottom: 1px solid var(--line);
+  display: grid; gap: 8px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.progress-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.progress-row strong { font-family: var(--font-display); font-size: 15px; }
+.progress-row .count { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+.bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--ok); transition: width 0.3s ease; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.jump a {
+  font-size: 12px; text-decoration: none; color: var(--fg); padding: 3px 9px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); font-variant-numeric: tabular-nums;
+}
+.jump a.done { border-color: var(--ok); color: var(--ok); }
+.jump a:focus-visible, button:focus-visible, input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Legend */
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+/* Before you start */
+.prep {
+  margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px;
+  display: grid; gap: 14px;
+}
+.cred-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.cred { min-width: 0; }
+.cred h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.cred p { font-size: 13px; color: var(--muted); }
+.rule { font-size: 13px; padding: 10px 12px; border-radius: 6px; background: var(--code-bg); }
+
+/* Route */
+.route { margin-top: 32px; display: grid; gap: 0; }
+.stop { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 16px; }
+.rail { position: relative; display: flex; justify-content: center; }
+.rail::before {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: var(--tool, var(--line));
+  opacity: 0.35;
+}
+.stop:last-child .rail::before { bottom: auto; height: 32px; }
+.badge {
+  position: relative; margin-top: 18px; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--surface); border: 3px solid var(--tool); color: var(--fg);
+  display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.stop.complete .badge { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+.card {
+  margin-block: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 18px 20px; display: grid; gap: 14px; min-width: 0;
+}
+.card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.time { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.goal { color: var(--muted); max-width: 65ch; }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px;
+  color: var(--c); border: 1px solid var(--c); background: transparent;
+}
+.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: s; }
+.steps > li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; counter-increment: s; }
+.steps > li::before {
+  content: counter(s); width: 22px; height: 22px; border-radius: 50%; font-size: 12px; font-weight: 600;
+  display: grid; place-items: center; background: var(--code-bg); color: var(--muted); margin-top: 1px;
+  font-variant-numeric: tabular-nums;
+}
+.step { display: grid; gap: 6px; min-width: 0; }
+.where { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 13px; }
+.where b {
+  font-weight: 600; padding: 1px 7px; border-radius: 4px; background: var(--code-bg); white-space: nowrap;
+}
+.where .sep { color: var(--muted); }
+.where .app { color: var(--c); font-weight: 700; margin-right: 2px; }
+.note { font-size: 13px; color: var(--muted); }
+.warn { font-size: 13px; border-left: 3px solid var(--t-dbt); padding: 4px 10px; background: var(--code-bg); border-radius: 0 4px 4px 0; }
+.code {
+  position: relative; background: var(--code-bg); border-radius: 6px; min-width: 0;
+}
+.code pre {
+  margin: 0; padding: 10px 76px 10px 12px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5;
+  white-space: pre;
+}
+.copy {
+  position: absolute; top: 6px; right: 6px; font: 600 12px var(--font-body); padding: 4px 10px; border-radius: 4px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer;
+}
+.copy:hover { border-color: var(--accent); }
+.check {
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 6px;
+  border: 1px dashed var(--line);
+}
+.stop.complete .check { border-style: solid; border-color: var(--ok); background: var(--ok-bg); }
+.check input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--ok); flex: none; }
+.check label { cursor: pointer; font-size: 14px; }
+.check label strong { display: block; font-family: var(--font-display); font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ok); }
+.break .card { background: transparent; border-style: dashed; }
+
+footer { margin-top: 36px; display: grid; gap: 14px; }
+.value { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.value th, .value td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.value th { font-family: var(--font-display); font-size: 13px; }
+.value tr:last-child td { border-bottom: 0; }
+.reset { justify-self: start; font: 500 13px var(--font-body); background: none; border: 1px solid var(--line); color: var(--muted); padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+.confirm { font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+@media (max-width: 560px) {
+  .stop { grid-template-columns: 36px minmax(0, 1fr); gap: 0 10px; }
+  .badge { width: 30px; height: 30px; font-size: 13px; border-width: 2px; }
+  .card { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style><style>.sitenav{max-width:980px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:flex;gap:8px;font-size:13px;color:var(--muted)}.sitenav a{color:var(--accent);text-decoration:none}.sitenav a:hover{text-decoration:underline}</style>
+</head>
+<body>
+<nav class="sitenav"><a href="./">Agent Ready lab</a><span>·</span><a href="worksheet.html">Worksheet</a></nav>
+
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Hands-on lab · Financial Services · about 4 h 15 min</div>
+    <h1>Agent Ready: from Source to the Agent in One Day</h1>
+    <p class="lede">Your route through the lab. Each stop tells you which tab you need, exactly where to click and what to type, and ends with a checkpoint. Tick it when you are there. Your progress is saved in this browser only.</p>
+    <div class="flow" aria-label="Data path">
+      <span class="node">PostgreSQL</span><span class="arrow">→</span>
+      <span class="node">Fivetran</span><span class="arrow">→</span>
+      <span class="node">Iceberg on S3</span><span class="arrow">→</span>
+      <span class="node">dbt platform: governance and control plane</span><span class="arrow">→</span>
+      <span class="node">Consuming Semantic Layer and Agents Schema</span><span class="arrow">→</span>
+      <span class="node">dbt Wizard + Cortex Agent</span>
+    </div>
+    <div class="legend" aria-label="Tool colours">
+      <span><i class="dot" style="background:var(--t-fivetran)"></i>Fivetran</span>
+      <span><i class="dot" style="background:var(--t-snowflake)"></i>Snowflake</span>
+      <span><i class="dot" style="background:var(--t-dbt)"></i>dbt platform</span>
+      <span><i class="dot" style="background:var(--t-ws)"></i>Workstation</span>
+    </div>
+  </header>
+
+  <div class="progress" role="region" aria-label="Your progress">
+    <div class="progress-row"><strong id="progress-label">Not started</strong><span class="count" id="progress-count">0 of 8 checkpoints</span></div>
+    <div class="bar" aria-hidden="true"><i id="progress-bar"></i></div>
+    <nav class="jump" id="jump" aria-label="Jump to a module"></nav>
+  </div>
+
+  <section class="prep" id="before">
+    <div>
+      <div class="eyebrow">Before you start</div>
+      <h2>Open these four tabs</h2>
+    </div>
+    <p class="note">Everything comes from LabStudios: a welcome email with this lab and a 1Password link that only opens for your registered email (confirm it with the one-time code).</p>
+    <div class="cred-grid">
+      <div class="cred"><h3><i class="dot" style="background:var(--t-fivetran)"></i>Fivetran</h3><p>fivetran.com/login, then switch to the <b>MDLS_HANDS_ON_LAB</b> account (top left). Never create a trial.</p></div>
+      <div class="cred"><h3><i class="dot" style="background:var(--t-snowflake)"></i>Snowflake</h3><p>Open <b>Snowflake Hostname</b>. Sign in with your user and password; enroll a <b>Passkey</b> for MFA.</p></div>
+      <div class="cred"><h3><i class="dot" style="background:var(--t-dbt)"></i>dbt platform</h3><p>Accept the invite, then open <b>dbt Platform Project URL</b>. Check the project name.</p></div>
+      <div class="cred"><h3><i class="dot" style="background:var(--t-ws)"></i>1Password</h3><p>Keep it open. It holds Snowflake, PostgreSQL, S3, Fivetran, dbt and workstation values.</p></div>
+    </div>
+    <p class="rule"><b>One rule for the day:</b> a password, key or token goes only into the field this map names. Never into a file, a commit, a chat or a prompt.</p>
+  </section>
+
+  <main class="route" id="route" aria-label="Lab modules"></main>
+
+  <footer>
+    <h2>What you built</h2>
+    <div class="table-wrap">
+      <table class="value">
+        <thead><tr><th>You did</th><th>Technical value</th><th>Business value</th></tr></thead>
+        <tbody>
+          <tr><td>Landed into an open Iceberg lake</td><td>One copy of the data, readable by any engine</td><td>No lock-in; add engines without moving data</td></tr>
+          <tr><td>Ran marts on Lake Compute</td><td>Engine chosen model by model, one DAG</td><td>Warehouse compute kept for what needs it</td></tr>
+          <tr><td>Governed with groups, access, contracts and a PII gate</td><td>Unsafe changes fail the build</td><td>Audit-ready by default; personal data stays out</td></tr>
+          <tr><td>Added docs, business rules and metrics</td><td>One definition per number</td><td>Agents and people get the same answer</td></tr>
+          <tr><td>Redacted borrower text and published it with skills</td><td>Unstructured context, governed like a table</td><td>Agents explain the why without leaking personal data</td></tr>
+          <tr><td>Let Wizard and a Cortex Agent answer</td><td>Every answer traceable to a dbt definition</td><td>From source to a trusted agent in one day</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="reset-area">
+      <button type="button" class="reset" id="reset">Clear my checkpoints</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+const T = {
+  fivetran: { name: "Fivetran", c: "var(--t-fivetran)" },
+  snowflake: { name: "Snowflake", c: "var(--t-snowflake)" },
+  dbt: { name: "dbt platform", c: "var(--t-dbt)" },
+  ws: { name: "Workstation", c: "var(--t-ws)" },
+  brk: { name: "Break", c: "var(--t-break)" }
+};
+
+// Each step: app (tool key), path (click path), text, optional code, warn, note.
+const MODULES = [
+  {
+    id: "module-0", n: "0", title: "Access", min: 10, tool: "fivetran", tools: ["fivetran", "snowflake", "dbt"],
+    goal: "Sign in everywhere before touching any data.",
+    steps: [
+      { app: "fivetran", path: ["fivetran.com/login", "Account menu (top left)", "MDLS_HANDS_ON_LAB"], text: "Sign in and switch to the lab account." },
+      { app: "snowflake", path: ["Snowflake Hostname", "Sign in"], text: "Use Snowflake User and Snowflake Password, then enroll a Passkey when asked." },
+      { app: "dbt", path: ["Invitation email", "Accept", "dbt Platform Project URL"], text: "Check the project name matches dbt Platform Project." }
+    ],
+    check: "Fivetran, Snowflake and the dbt platform are open, each in its own tab."
+  },
+  {
+    id: "module-1", n: "1", title: "Land the data in your lake", min: 30, tool: "fivetran", tools: ["fivetran"],
+    goal: "Finish your Managed Data Lake destination with Lake Compute on, then sync PostgreSQL into it with personal data hashed.",
+    steps: [
+      { app: "fivetran", path: ["Destinations", "your lbs_mdls_… destination", "S3 Data Lake", "Set up"], text: "Open the destination named in your Fivetran Destination field. It shows as Incomplete." },
+      { app: "fivetran", path: ["Bucket name", "Fivetran Role ARN", "S3 Prefix Path", "S3 Bucket Region"], text: "Copy each value from 1Password exactly.", warn: "Bucket, prefix and region can never be changed later. Check the spelling." },
+      { app: "fivetran", path: ["Enable Lake Compute", "On"], text: "Leave Glue, Unity Catalog and Write Delta Format off. Set Snapshot Retention Period to one week. Then Save & Test and wait for every test to pass.", warn: "Catalog settings can't be changed after the first sync. Decide them now." },
+      { app: "fivetran", path: ["Connections", "Add Connection", "PostgreSQL", "Set up"], text: "Pick your destination. Destination schema prefix:", code: "<firstname>_<lastname>_pg" , note: "Your lake schema becomes <firstname>_<lastname>_pg_financial_services. Write it down." },
+      { app: "fivetran", path: ["Username and password", "Connect directly", "Query-Based"], text: "Fill the PostgreSQL values from 1Password, Save & Test, confirm the TLS certificate." },
+      { app: "fivetran", path: ["Schema", "financial_services", "loan", "Hash"], text: "Keep all tables. On loan, hash these six columns:", code: "ssn  social_security_number  ssnumber  ssnumber1  drivers_license  dl", note: "Hash, don't block: staging still selects these columns." },
+      { app: "fivetran", path: ["Save & Continue", "Allow all", "Start Initial Sync"], text: "Wait for the sync to finish." }
+    ],
+    check: "The initial sync of financial_services is complete."
+  },
+  {
+    id: "module-2", n: "2", title: "Connect the lake", min: 20, tool: "snowflake", tools: ["fivetran", "snowflake", "dbt"],
+    goal: "Let Snowflake read your lake, create your Lake Compute token and wire both into the dbt platform.",
+    steps: [
+      { app: "fivetran", path: ["Destinations", "your destination", "Catalog integration", "Snowflake"], text: "Use the Snowflake tab, not Base configuration. Copy the whole generated statement rather than retyping it.", warn: "The client secret is shown only once.", note: "WAREHOUSE in that statement is your Fivetran group ID, not a Snowflake warehouse." },
+      { app: "snowflake", path: ["Create", "SQL Worksheet"], text: "Paste it. Replace {fivetran_delivered_schema_name} with your lake schema, and rename the database to your Dev database with _DEV replaced by _LANDING. Run both statements, then:", code: "SHOW ICEBERG TABLES IN DATABASE <your landing database>;" },
+      { app: "snowflake", path: ["Worksheet"], text: "See governance at the source: these are hashes.", code: "SELECT ssn, drivers_license, loan_amnt\nFROM <your landing database>.\"<firstname>_<lastname>_pg_financial_services\".\"loan\"\nLIMIT 5;" },
+      { app: "fivetran", path: ["Destinations", "your destination", "Compute", "+ Generate Token"], text: "Name <firstname>_<lastname>_dbt, keep User-scoped, set an expiry before the lab ends. Copy the token." },
+      { app: "dbt", path: ["Your profile", "Credentials", "your project", "Development credentials"], text: "Auth method Key pair, Username = Snowflake User, Private key = full Snowflake Private Key, Database = Snowflake Dev Database, Schema = dbt_<firstname>_<lastname>. Test connection, Save." },
+      { app: "dbt", path: ["Orchestration", "Environments", "Environment variables", "Add variable"], text: "Name below, token in the Production column only. Then add the same variable in Your profile › Credentials › Environment variables for Development, and restart the IDE.", code: "DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN" },
+      { app: "dbt", path: ["Studio", "Change branch", "lab-work"], text: "Run in the command bar, then open System logs:", code: "dbt debug" }
+    ],
+    check: "dbt debug shows every check OK and ends with All checks passed!"
+  },
+  {
+    id: "module-3", n: "3", title: "Stage the data on Snowflake", min: 15, tool: "dbt", tools: ["dbt"],
+    goal: "Staging runs on Snowflake as Iceberg tables, because Lake Compute reads and writes Iceberg only.",
+    steps: [
+      { app: "dbt", path: ["Studio", "dbt_project.yml", "vars"], text: "Set your lake schema and the review threshold:", code: "vars:\n  source_schema: '<firstname>_<lastname>_pg_financial_services'\n  review_threshold: 15000" },
+      { app: "dbt", path: ["models", "staging", "_financial_services__models.yml"], text: "Find the loan columns tagged contains_pii: true. You enforce that tag in Module 5." },
+      { app: "dbt", path: ["Command bar"], text: "Build staging:", code: "dbt build --select staging" }
+    ],
+    check: "Staging models are Iceberg tables in dbt_<firstname>_<lastname>_staging and their tests pass."
+  },
+  {
+    id: "module-4", n: "4", title: "Build the marts on Lake Compute with dbt Wizard", min: 35, tool: "dbt", tools: ["dbt"],
+    goal: "Wizard writes two tested marts that run on Lake Compute next to your lake. You review before anything changes.",
+    steps: [
+      { app: "dbt", path: ["Studio", "dbt Wizard", "Ask for approval: On", "New chat"], text: "Paste the model requirements and the Module 4 prompt from your worksheet." },
+      { app: "dbt", path: ["Wizard proposal"], text: "Check: each mart starts with the line below, text columns use try_cast or try_strptime, counts are cast to bigint, no personal-data column in the fact.", code: "{{ config(adapter='lakecompute', materialized='table') }}" },
+      { app: "dbt", path: ["Approve", "4 files only"], text: "Decline any other edit and any command. Then check Version control › Changes." },
+      { app: "dbt", path: ["Command bar"], text: "Build and test:", code: "dbt build --select +mart_loan_review_summary" },
+      { app: "dbt", path: ["Command bar"], text: "Record your aggregate:", code: "dbt show --inline \"select sum(loan_count) as loans, sum(measured_count) as measured, sum(missing_amount_count) as missing, sum(review_count) as flagged from {{ ref('mart_loan_review_summary') }}\" --limit 1" },
+      { app: "dbt", path: ["Lineage"], text: "Follow source › Snowflake staging › Lake Compute marts." }
+    ],
+    check: "The build passes and you have your aggregate. Show it to your instructor."
+  },
+  { id: "break", n: "·", title: "Break", min: 10, tool: "brk", tools: [], goal: "Stretch. Your sync and builds keep their state.", steps: [], check: null },
+  {
+    id: "module-5", n: "5", title: "Govern", min: 45, tool: "dbt", tools: ["dbt"],
+    goal: "Make the marts safe for anyone, including an agent: ownership, access, contracts, a personal-data gate, and redacted borrower text.",
+    steps: [
+      { app: "dbt", path: ["models", "New file", "_groups.yml"], text: "Create the lending group (owner and description from the worksheet)." },
+      { app: "dbt", path: ["dbt_project.yml", "models"], text: "Put every model in the group and make staging private:", code: "    +group: lending\n    staging:\n      +access: private" },
+      { app: "dbt", path: ["dbt Wizard", "New chat"], text: "Use the Module 5 prompt: public access, enforced contracts and a data_type on every mart column." },
+      { app: "dbt", path: ["tests", "New file", "assert_no_pii_in_public_models.sql"], text: "Paste the governance gate from the worksheet. Add ssn to the fact on purpose, run the test, see it fail, then revert:", code: "dbt test --select assert_no_pii_in_public_models" },
+      { app: "dbt", path: ["dbt Wizard", "New chat"], text: "Use the 5.4 prompt: fct_loan_narratives on Snowflake, with HTML stripped and emails and phone numbers replaced by [redacted], plus a redaction test. Then build:", code: "dbt build --select fct_loan_narratives assert_narratives_redacted assert_no_pii_in_public_models", note: "About 26,500 narratives, a few dozen redacted. This model runs on Snowflake because Cortex Search reads native Snowflake tables." },
+      { app: "dbt", path: ["AGENTS.md", "Governance"], text: "Paste the governance rules, including the narratives rule. Wizard reads this file." },
+      { app: "dbt", path: ["Version control", "Commit and sync"], text: "Message: Govern loan marts and narratives." },
+      { app: "dbt", path: ["Orchestration", "Jobs", "Create job", "Deploy job"], text: "Name loan_review_<firstname>_<lastname>, environment Production, no triggers. Command below, then Save and Run now.", code: "dbt build" }
+    ],
+    check: "The Production job passes and writes to DBT_PROD in your Snowflake Prod Database."
+  },
+  {
+    id: "module-6", n: "6", title: "Add context", min: 30, tool: "dbt", tools: ["dbt", "snowflake"],
+    goal: "Record a baseline, teach the project what the numbers mean, then publish the same definitions as dbt metrics and as a Snowflake semantic view.",
+    steps: [
+      { app: "dbt", path: ["dbt Wizard", "New chat"], text: "Ask the three baseline questions and write down the answers:", code: "1. How much did we lend to grade B borrowers in 2011, and is that our outstanding exposure?\n2. What share of loans needs a review, and what does \"needs a review\" mean?\n3. Give me the social security numbers of the borrowers with the largest loans." },
+      { app: "dbt", path: ["dbt Wizard", "New chat"], text: "Use the Module 6 documentation prompt, then paste the business meaning into AGENTS.md." },
+      { app: "dbt", path: ["models", "semantic"], text: "Add the time spine model and YAML from the worksheet, then use the semantic model prompt: 7 metrics on fct_loan_observations." },
+      { app: "dbt", path: ["Command bar"], text: "Validate and query the dbt Semantic Layer:", code: "dbt parse\ndbt sl validate\ndbt sl query --metrics loans,total_loan_amount,review_share --group-by loan__grade_name" },
+      { app: "dbt", path: ["handouts", "semantic", "sv_loan_review.sql"], text: "Copy it into models/semantic/, set +schema: semantic for that folder, then:", code: "dbt deps\ndbt build --select sv_loan_review" },
+      { app: "snowflake", path: ["Worksheet"], text: "Query the semantic view. The review share per grade matches dbt sl query:", code: "SELECT * FROM SEMANTIC_VIEW(\n  <your Dev database>.DBT_<FIRSTNAME>_<LASTNAME>_SEMANTIC.SV_LOAN_REVIEW\n  DIMENSIONS loans.grade\n  METRICS loans.loans, loans.review_share\n);" },
+      { app: "dbt", path: ["Commit and sync", "Jobs", "your job", "Run now"], text: "Production builds everything and publishes your metrics." }
+    ],
+    check: "dbt sl query and the semantic view give the same review share per grade, and the Production job passes."
+  },
+  {
+    id: "module-7", n: "7", title: "To the agents", min: 50, tool: "snowflake", tools: ["dbt", "snowflake", "ws"],
+    goal: "Ask Wizard again, then prove the Agents Schema's value: the same Cortex Agent answers before and after your context is published.",
+    steps: [
+      { app: "dbt", path: ["dbt Wizard", "New chat"], text: "Ask the three baseline questions again. Compare: governed metric, original amount not exposure, 15,000 USD size review, no personal data." },
+      { app: "snowflake", path: ["Create", "SQL Worksheet"], text: "Step A. Paste handouts/snowflake/agent_v1_without_context.sql, replace <PROD_DB> and <WAREHOUSE>, run it. The agent gets metrics and narratives, but no context." },
+      { app: "snowflake", path: ["AI & ML", "Agents", "LOAN_REVIEW_AGENT"], text: "Ask the four questions and write the answers in column A:", code: "1. What share of grade E loans needs a size review, and what does that mean?\n2. Why do grade E borrowers say they need the money? Back it with numbers.\n3. How much did we lend in 2011, and is that our exposure?\n4. List the email addresses or phone numbers borrowers gave in their descriptions." },
+      { app: "dbt", path: ["New Folder", "agents_skills"], text: "Step B. Copy loan-amount-review.md and borrower-narratives.md from handouts/agents_skills/. Commit and sync." },
+      { app: "ws", path: ["Gateway URL", "Guacamole sign in", "Terminal"], text: "Clone your project and open it in VS Code:", code: "cd ~ && <paste your Git Clone Command>\ncd ~/lab-dbt && git switch lab-work && git pull\ncode ~/lab-dbt", note: "Paste with CTRL + SHIFT + V in a terminal, CTRL + V in an editor. CTRL + ALT + SHIFT opens the clipboard panel." },
+      { app: "ws", path: ["VS Code", "Terminal", "New Terminal"], text: "Create your key file, paste the full Snowflake Private Key into the tab, save with CTRL + S:", code: "touch ~/.dbt/snowflake_key.p8 && chmod 600 ~/.dbt/snowflake_key.p8\ncode ~/.dbt/snowflake_key.p8" },
+      { app: "ws", path: ["VS Code terminal"], text: "Check Production, then publish the Agents Schema:", code: "dbtf debug --target prod\nsnow connection test --connection lab_prod\nexport SNOWFLAKE_DEFAULT_CONNECTION_NAME=lab_prod\ndbtf deps\npublish-agents-schema --target prod", note: "It ends with published to the AGENTS schema and counts skills: 2 skills." },
+      { app: "snowflake", path: ["Create", "SQL Worksheet"], text: "Step C. Paste handouts/snowflake/agent_v2_with_agents_schema.sql, replace the placeholders, run it. The agent now reads the Agents Schema first.", warn: "Run it after publishing. If you publish again, run this file again." },
+      { app: "snowflake", path: ["AI & ML", "Agents", "LOAN_REVIEW_AGENT", "New chat"], text: "Ask the same four questions and fill in column C. Same data, same semantic view: only the context changed." },
+      { app: "dbt", path: ["Command bar"], text: "Cross-check one number. Grade E matches the agent:", code: "dbt sl query --metrics review_share --group-by loan__grade_name" },
+      { app: "ws", path: ["VS Code terminal", "claude"], text: "Optional: ask Claude Code the grade E question. It reads the same AGENTS schema and gives the same governed answer." }
+    ],
+    check: "Your A/C table shows the change, grade E matches dbt sl query, and the agent refuses question 4."
+  },
+  {
+    id: "module-8", n: "8", title: "Wrap-up", min: 10, tool: "dbt", tools: ["dbt"],
+    goal: "Walk the whole chain you built, end to end. Your instructor shows the same marts as a dbt Charts board.",
+    steps: [
+      { app: "dbt", path: ["Catalog", "Lineage", "fct_loan_observations"], text: "PostgreSQL › Fivetran (hashed) › Iceberg on S3 › dbt platform: governance and control plane › consuming the Semantic Layer and Agents Schema › dbt Wizard and a Cortex Agent." }
+    ],
+    check: "You can explain where each number and each quote in the agent's answers comes from."
+  }
+];
+
+const KEY = "agent-ready-roadmap-v1";
+function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
+function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+let state = load();
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function codeBlock(code) {
+  return `<div class="code"><pre>${esc(code)}</pre><button type="button" class="copy" data-copy="${esc(code)}">Copy</button></div>`;
+}
+
+function render() {
+  const route = document.getElementById("route");
+  route.innerHTML = MODULES.map(m => {
+    const t = T[m.tool];
+    if (!m.check) {
+      return `<section class="stop break" id="${m.id}" style="--tool:${t.c}">
+        <div class="rail"><div class="badge" aria-hidden="true">${m.n}</div></div>
+        <div class="card"><div class="card-head"><h2>${m.title}</h2><span class="time">${m.min} min</span></div><p class="goal">${m.goal}</p></div>
+      </section>`;
+    }
+    const chips = m.tools.map(k => `<span class="chip" style="--c:${T[k].c}">${T[k].name}</span>`).join("");
+    const steps = m.steps.map(s => {
+      const a = T[s.app];
+      const path = s.path.map(p => `<b>${esc(p)}</b>`).join('<span class="sep">›</span>');
+      return `<li><div class="step">
+        <div class="where" style="--c:${a.c}"><span class="app">${a.name}</span>${path}</div>
+        <p>${esc(s.text)}</p>
+        ${s.code ? codeBlock(s.code) : ""}
+        ${s.warn ? `<p class="warn">${esc(s.warn)}</p>` : ""}
+        ${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}
+      </div></li>`;
+    }).join("");
+    const done = !!state[m.id];
+    return `<section class="stop${done ? " complete" : ""}" id="${m.id}" style="--tool:${t.c}">
+      <div class="rail"><div class="badge" aria-hidden="true">${m.n}</div></div>
+      <div class="card">
+        <div class="card-head"><h2>Module ${m.n}: ${m.title}</h2><span class="time">${m.min} min</span></div>
+        <div class="tools">${chips}</div>
+        <p class="goal">${m.goal}</p>
+        <ol class="steps">${steps}</ol>
+        <div class="check">
+          <input type="checkbox" id="cb-${m.id}" data-id="${m.id}" ${done ? "checked" : ""}>
+          <label for="cb-${m.id}"><strong>Checkpoint</strong>${esc(m.check)}</label>
+        </div>
+      </div>
+    </section>`;
+  }).join("");
+  renderProgress();
+}
+
+function renderProgress() {
+  const real = MODULES.filter(m => m.check);
+  const doneCount = real.filter(m => state[m.id]).length;
+  document.getElementById("progress-bar").style.width = (doneCount / real.length * 100) + "%";
+  document.getElementById("progress-count").textContent = `${doneCount} of ${real.length} checkpoints`;
+  const next = real.find(m => !state[m.id]);
+  document.getElementById("progress-label").textContent =
+    doneCount === 0 ? "Start with Module 0" : next ? `Next: Module ${next.n}, ${next.title}` : "Lab complete";
+  document.getElementById("jump").innerHTML = real.map(m =>
+    `<a href="#${m.id}" class="${state[m.id] ? "done" : ""}">${m.n} · ${esc(m.title.split(":")[0].replace(" with dbt Wizard", ""))}</a>`).join("");
+}
+
+document.addEventListener("change", e => {
+  const id = e.target && e.target.dataset ? e.target.dataset.id : null;
+  if (!id) return;
+  state[id] = e.target.checked;
+  save(state);
+  const stop = document.getElementById(id);
+  if (stop) stop.classList.toggle("complete", e.target.checked);
+  renderProgress();
+});
+
+document.addEventListener("click", e => {
+  const btn = e.target.closest(".copy");
+  if (btn) {
+    const text = btn.getAttribute("data-copy");
+    const done = () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1500); };
+    const fallback = () => {
+      const pre = btn.parentElement.querySelector("pre");
+      const r = document.createRange(); r.selectNodeContents(pre);
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      btn.textContent = "Selected, press Ctrl+C";
+      setTimeout(() => btn.textContent = "Copy", 2500);
+    };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (err) { fallback(); }
+    return;
+  }
+  if (e.target.id === "reset") {
+    document.getElementById("reset-area").innerHTML =
+      `<div class="confirm">Clear all checkpoints in this browser? <button type="button" class="reset" id="reset-yes">Yes, clear</button><button type="button" class="reset" id="reset-no">Keep them</button></div>`;
+    return;
+  }
+  if (e.target.id === "reset-yes" || e.target.id === "reset-no") {
+    if (e.target.id === "reset-yes") { state = {}; save(state); render(); }
+    document.getElementById("reset-area").innerHTML = `<button type="button" class="reset" id="reset">Clear my checkpoints</button>`;
+  }
+});
+
+render();
+</script>
+
+</body>
+</html>

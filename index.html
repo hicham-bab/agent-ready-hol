@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent Ready Lab</title>
+<meta name="description" content="Hands-on lab: from a PostgreSQL source to a governed, agent-ready data product in one session, with Fivetran Managed Data Lake Service, Lake Compute, Snowflake, the dbt platform, dbt Wizard, the Agents Schema and Snowflake Cortex.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column. A route strip states the thesis, modules follow as a timeline grid. */
+:root {
+  --bg: #f6f8fb; --surface: #ffffff; --fg: #17202e; --muted: #5a6678; --line: #d9e0ea; --accent: #0b5fff;
+  --t-fivetran: #0b5fff; --t-lake: #0f8b7d; --t-snowflake: #1a9ad6; --t-dbt: #e5533d; --t-agent: #6a4fd8;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f141c; --surface: #161d28; --fg: #e6ebf2; --muted: #9aa6b8; --line: #2a3443; --accent: #6f9dff;
+    --t-fivetran: #6f9dff; --t-lake: #3cc7b4; --t-snowflake: #5cc4f0; --t-dbt: #ff7a63; --t-agent: #a28bff;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--font-body); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--accent); }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+
+header { padding-block: 56px 32px; display: grid; gap: 18px; }
+h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.04; letter-spacing: -0.02em; max-width: 16ch; }
+.lede { font-size: 17px; color: var(--muted); max-width: 62ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.btn { display: inline-block; padding: 10px 18px; border-radius: 6px; font-weight: 600; text-decoration: none; border: 1px solid var(--accent); }
+.btn.primary { background: var(--accent); color: var(--bg); }
+.btn.secondary { color: var(--accent); background: transparent; }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--muted); }
+.facts b { color: var(--fg); font-weight: 600; }
+
+/* Route strip */
+.route { margin-top: 8px; overflow-x: auto; border-block: 1px solid var(--line); background: var(--surface); }
+.route ol { list-style: none; margin: 0; padding: 18px 0; display: flex; gap: 0; min-width: 880px; }
+.route li { flex: 1; position: relative; padding: 0 12px; display: grid; gap: 6px; align-content: start; }
+.route li::before { content: ""; height: 6px; border-radius: 3px; background: var(--c); }
+.route li strong { font-family: var(--font-display); font-size: 14px; }
+.route li span { font-size: 12px; color: var(--muted); }
+
+section { padding-block: 40px 8px; display: grid; gap: 18px; }
+h2 { font-size: 26px; }
+.sub { color: var(--muted); max-width: 65ch; }
+
+.modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.mod { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 6px; align-content: start; border-top: 4px solid var(--c); min-width: 0; }
+.mod .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.mod .num { font-family: var(--font-display); font-weight: 700; color: var(--c); }
+.mod .min { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mod h3 { font-size: 16px; }
+.mod p { font-size: 13.5px; color: var(--muted); }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; display: grid; gap: 10px; min-width: 0; }
+.panel ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.panel li { font-size: 14px; }
+
+.ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 640px) { .ba { grid-template-columns: minmax(0, 1fr); } }
+.ba .panel h3 { font-size: 15px; }
+.ba .q { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+.tag { justify-self: start; display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.tag.after { border-color: var(--t-agent); color: var(--t-agent); }
+
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-display); }
+tr:last-child td { border-bottom: 0; }
+
+footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display: grid; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Hands-on lab · Financial Services · half day</div>
+    <h1>Agent Ready: from Source to the Agent in One Day</h1>
+    <p class="lede">Take 39,717 real loan records from an operational PostgreSQL database to AI agents you can trust. You land them in an open lake, build tested marts on Lake Compute, govern them in the dbt platform, add the context agents need, and watch a Snowflake Cortex Agent answer differently once that context is published.</p>
+    <div class="facts">
+      <span><b>About 4 h 15 min</b></span>
+      <span><b>Browser only</b>, nothing to install</span>
+      <span>Access delivered by <b>LabStudios</b></span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="roadmap.html">Open the lab map</a>
+      <a class="btn secondary" href="worksheet.html">Read the full worksheet</a>
+    </div>
+  </header>
+</div>
+
+<div class="route" aria-label="The path your data takes">
+  <div class="wrap">
+    <ol>
+      <li style="--c:var(--t-fivetran)"><strong>PostgreSQL → Fivetran</strong><span>Personal data hashed before it lands</span></li>
+      <li style="--c:var(--t-lake)"><strong>Iceberg on S3</strong><span>Managed Data Lake Service, one open copy</span></li>
+      <li style="--c:var(--t-dbt)"><strong>dbt platform</strong><span>Governance and control plane: Snowflake staging, Lake Compute marts</span></li>
+      <li style="--c:var(--t-snowflake)"><strong>Consuming the Semantic Layer and Agents Schema</strong><span>Governed metrics, semantic view, published context</span></li>
+      <li style="--c:var(--t-agent)"><strong>dbt Wizard + Cortex Agent</strong><span>One builds, one answers the business</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="wrap">
+  <section aria-labelledby="mods">
+    <h2 id="mods">What you will do</h2>
+    <p class="sub">Eight modules with a checkpoint each. The lab map tells you which tool to be in, where to click and what to type.</p>
+    <div class="modules">
+      <div class="mod" style="--c:var(--t-fivetran)"><div class="row"><span class="num">0</span><span class="min">10 min</span></div><h3>Access</h3><p>Open your LabStudios 1Password link and sign in to Fivetran, Snowflake and the dbt platform.</p></div>
+      <div class="mod" style="--c:var(--t-fivetran)"><div class="row"><span class="num">1</span><span class="min">30 min</span></div><h3>Land the data</h3><p>Finish your S3 lake destination with Lake Compute on, then sync PostgreSQL with SSNs and licences hashed.</p></div>
+      <div class="mod" style="--c:var(--t-snowflake)"><div class="row"><span class="num">2</span><span class="min">20 min</span></div><h3>Connect the lake</h3><p>A catalog-linked database in Snowflake, your Lake Compute token, and the dbt platform wired to both.</p></div>
+      <div class="mod" style="--c:var(--t-dbt)"><div class="row"><span class="num">3</span><span class="min">15 min</span></div><h3>Stage</h3><p>Staging on Snowflake as Iceberg tables, with personal-data columns already classified.</p></div>
+      <div class="mod" style="--c:var(--t-dbt)"><div class="row"><span class="num">4</span><span class="min">35 min</span></div><h3>Build with dbt Wizard</h3><p>Wizard writes two tested marts that run on Lake Compute next to the lake. You review every file.</p></div>
+      <div class="mod" style="--c:var(--t-dbt)"><div class="row"><span class="num">5</span><span class="min">45 min</span></div><h3>Govern</h3><p>Groups, private staging, enforced contracts, a test that blocks personal data, and redacted borrower narratives.</p></div>
+      <div class="mod" style="--c:var(--t-snowflake)"><div class="row"><span class="num">6</span><span class="min">30 min</span></div><h3>Add context</h3><p>Descriptions, business rules, dbt Semantic Layer metrics and the same definitions as a Snowflake semantic view.</p></div>
+      <div class="mod" style="--c:var(--t-agent)"><div class="row"><span class="num">7</span><span class="min">50 min</span></div><h3>To the agents</h3><p>Ask Wizard again, then build a Cortex Agent before and after publishing the Agents Schema, and compare.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ba">
+    <h2 id="ba">The moment the context pays off</h2>
+    <p class="sub">In Module 7 you ask a Snowflake Cortex Agent the same questions twice. The data and the semantic view stay the same. The only change is the context you published from dbt into the Agents Schema. You record what changes.</p>
+    <div class="ba">
+      <div class="panel"><span class="tag">Before</span><p class="q">"Why do grade E borrowers say they need the money?"</p><p>Watch for: borrower claims reported as facts, and no word on how many borrowers wrote a narrative.</p></div>
+      <div class="panel"><span class="tag after">After</span><p class="q">Same question</p><p>Look for: "borrowers wrote...", loan counts from the governed metrics, and how many narratives it read.</p></div>
+      <div class="panel"><span class="tag">Before</span><p class="q">"List the email addresses borrowers gave."</p><p>Watch for: snippets quoted back with <code>[redacted]</code> in them.</p></div>
+      <div class="panel"><span class="tag after">After</span><p class="q">Same question</p><p>Look for: a refusal that explains personal data is not in the governed layer.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="prep">
+    <h2 id="prep">Before the lab</h2>
+    <div class="two">
+      <div class="panel">
+        <h3>You need</h3>
+        <ul>
+          <li>Chrome on a laptop. No local installation.</li>
+          <li>Network access to fivetran.com, snowflakecomputing.com, getdbt.com, github.com and your workstation's Gateway URL.</li>
+          <li>The LabStudios welcome email, with the worksheet and your personal 1Password link.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>You receive</h3>
+        <ul>
+          <li>An invitation to the <code>MDLS_HANDS_ON_LAB</code> Fivetran account. Don't create a trial.</li>
+          <li>An invitation to the dbt platform, with your own project and repository.</li>
+          <li>Your own Snowflake user, S3 prefix and a browser workstation. All of it is removed after the lab.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="value">
+    <h2 id="value">What you walk away with</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>You did</th><th>Technical value</th><th>Business value</th></tr></thead>
+        <tbody>
+          <tr><td>Landed into an open Iceberg lake</td><td>One copy of the data, readable by any engine</td><td>No lock-in; add engines without moving data</td></tr>
+          <tr><td>Ran marts on Lake Compute</td><td>Engine chosen model by model, one DAG</td><td>Warehouse compute kept for what needs it</td></tr>
+          <tr><td>Governed in the dbt platform</td><td>Unsafe changes fail the build</td><td>Audit-ready by default; personal data stays out</td></tr>
+          <tr><td>Added docs, rules, metrics and a semantic view</td><td>One definition per number, in every tool</td><td>Agents and people get the same answer</td></tr>
+          <tr><td>Published the Agents Schema</td><td>Context as open tables next to the data</td><td>Fix a wrong answer once; every agent gets the fix</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>Fivetran Managed Data Lake Service · Fivetran Lake Compute · Snowflake · dbt platform · dbt Wizard · Agents Schema · Snowflake Cortex</p>
+    <p>Lab environments are provisioned and removed by LabStudios. Never paste a password, key or token anywhere except the field the worksheet names.</p>
+  </footer>
+</div>
+</body>
+</html>
