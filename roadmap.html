@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Agent Ready Lab Map</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<script>
+/* Language: ?lang= wins, then the saved choice, then the browser language. */
+(function () {
+  var k = "agent-ready-lang", q = new URLSearchParams(location.search).get("lang"), l = (q === "es" || q === "en") ? q : null;
+  try { if (l) localStorage.setItem(k, l); else l = localStorage.getItem(k); } catch (e) {}
+  if (l !== "es" && l !== "en") l = /^es\b/i.test(navigator.language || "") ? "es" : "en";
+  document.documentElement.lang = l;
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -186,30 +195,42 @@ footer { margin-top: 36px; display: grid; gap: 14px; }
   .card { padding: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
-</style><style>.sitenav{max-width:980px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:flex;gap:8px;font-size:13px;color:var(--muted)}.sitenav a{color:var(--accent);text-decoration:none}.sitenav a:hover{text-decoration:underline}</style>
+</style><style>.sitenav{max-width:980px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:flex;gap:8px;font-size:13px;color:var(--muted)}.sitenav a{color:var(--accent);text-decoration:none}.sitenav a:hover{text-decoration:underline}
+html[lang="es"] .en, html:not([lang="es"]) .es { display: none !important; }
+.sitenav { align-items: center; }
+.lang { margin-left: auto; display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.lang button { font: 600 12px var(--font-body); padding: 5px 11px; border: 0; background: var(--surface); color: var(--muted); cursor: pointer; }
+.lang button + button { border-left: 1px solid var(--line); }
+.lang button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+</style>
 </head>
 <body>
-<nav class="sitenav"><a href="./">Agent Ready lab</a><span>·</span><a href="worksheet.html">Worksheet</a></nav>
+<nav class="sitenav"><a href="./"><span class="en">Agent Ready lab</span><span class="es">Laboratorio Agent Ready</span></a><span>·</span><a href="worksheet.html"><span class="en">Worksheet</span><span class="es">Hoja de trabajo</span></a>
+  <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="es" lang="es">ES</button></div>
+</nav>
 
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">Hands-on lab · Financial Services · about 4 h 15 min</div>
-    <h1>Agent Ready: from Source to the Agent in One Day</h1>
-    <p class="lede">Your route through the lab. Each stop tells you which tab you need, exactly where to click and what to type, and ends with a checkpoint. Tick it when you are there. Your progress is saved in this browser only.</p>
+    <div class="eyebrow"><span class="en">Hands-on lab · Financial Services · about 4 h 15 min</span><span class="es">Laboratorio práctico · Servicios financieros · unas 4 h 15 min</span></div>
+    <h1><span class="en">Agent Ready: from Source to the Agent in One Day</span><span class="es">Agent Ready: del origen al agente en un solo día</span></h1>
+    <p class="lede en">Your route through the lab. Each stop tells you which tab you need, exactly where to click and what to type, and ends with a checkpoint. Tick it when you are there. Your progress is saved in this browser only.</p>
+    <p class="lede es">Tu ruta por el laboratorio. Cada parada te dice qué pestaña necesitas, dónde hacer clic exactamente y qué escribir, y termina con un punto de control. Márcalo cuando llegues. Tu progreso se guarda solo en este navegador.</p>
+    <p class="lede es">Los nombres de botones y menús se quedan en inglés, tal y como aparecen en Fivetran, Snowflake y la plataforma dbt.</p>
     <div class="flow" aria-label="Data path">
       <span class="node">PostgreSQL</span><span class="arrow">→</span>
       <span class="node">Fivetran</span><span class="arrow">→</span>
-      <span class="node">Iceberg on S3</span><span class="arrow">→</span>
-      <span class="node">dbt platform: governance and control plane</span><span class="arrow">→</span>
-      <span class="node">Consuming Semantic Layer and Agents Schema</span><span class="arrow">→</span>
+      <span class="node"><span class="en">Iceberg on S3</span><span class="es">Iceberg en S3</span></span><span class="arrow">→</span>
+      <span class="node"><span class="en">dbt platform: governance and control plane</span><span class="es">Plataforma dbt: gobierno y plano de control</span></span><span class="arrow">→</span>
+      <span class="node"><span class="en">Consuming Semantic Layer and Agents Schema</span><span class="es">Consumo de la Semantic Layer y el Agents Schema</span></span><span class="arrow">→</span>
       <span class="node">dbt Wizard + Cortex Agent</span>
     </div>
     <div class="legend" aria-label="Tool colours">
       <span><i class="dot" style="background:var(--t-fivetran)"></i>Fivetran</span>
       <span><i class="dot" style="background:var(--t-snowflake)"></i>Snowflake</span>
-      <span><i class="dot" style="background:var(--t-dbt)"></i>dbt platform</span>
-      <span><i class="dot" style="background:var(--t-ws)"></i>Workstation</span>
+      <span><i class="dot" style="background:var(--t-dbt)"></i><span class="en">dbt platform</span><span class="es">Plataforma dbt</span></span>
+      <span><i class="dot" style="background:var(--t-ws)"></i><span class="en">Workstation</span><span class="es">Estación de trabajo</span></span>
     </div>
   </header>
 
@@ -221,50 +242,86 @@ footer { margin-top: 36px; display: grid; gap: 14px; }
 
   <section class="prep" id="before">
     <div>
-      <div class="eyebrow">Before you start</div>
-      <h2>Open these four tabs</h2>
+      <div class="eyebrow"><span class="en">Before you start</span><span class="es">Antes de empezar</span></div>
+      <h2><span class="en">Open these four tabs</span><span class="es">Abre estas cuatro pestañas</span></h2>
     </div>
-    <p class="note">Everything comes from LabStudios: a welcome email with this lab and a 1Password link that only opens for your registered email (confirm it with the one-time code).</p>
+    <p class="note en">Everything comes from LabStudios: a welcome email with this lab and a 1Password link that only opens for your registered email (confirm it with the one-time code).</p>
+    <p class="note es">Todo te llega desde LabStudios: un correo de bienvenida con este laboratorio y un enlace de 1Password que solo se abre con tu correo registrado (confírmalo con el código de un solo uso).</p>
     <div class="cred-grid">
-      <div class="cred"><h3><i class="dot" style="background:var(--t-fivetran)"></i>Fivetran</h3><p>fivetran.com/login, then switch to the <b>MDLS_HANDS_ON_LAB</b> account (top left). Never create a trial.</p></div>
-      <div class="cred"><h3><i class="dot" style="background:var(--t-snowflake)"></i>Snowflake</h3><p>Open <b>Snowflake Hostname</b>. Sign in with your user and password; enroll a <b>Passkey</b> for MFA.</p></div>
-      <div class="cred"><h3><i class="dot" style="background:var(--t-dbt)"></i>dbt platform</h3><p>Accept the invite, then open <b>dbt Platform Project URL</b>. Check the project name.</p></div>
-      <div class="cred"><h3><i class="dot" style="background:var(--t-ws)"></i>1Password</h3><p>Keep it open. It holds Snowflake, PostgreSQL, S3, Fivetran, dbt and workstation values.</p></div>
+      <div class="cred"><h3><i class="dot" style="background:var(--t-fivetran)"></i>Fivetran</h3>
+        <p class="en">fivetran.com/login, then switch to the <b>MDLS_HANDS_ON_LAB</b> account (top left). Never create a trial.</p>
+        <p class="es">fivetran.com/login y después cambia a la cuenta <b>MDLS_HANDS_ON_LAB</b> (arriba a la izquierda). No crees nunca una cuenta de prueba.</p></div>
+      <div class="cred"><h3><i class="dot" style="background:var(--t-snowflake)"></i>Snowflake</h3>
+        <p class="en">Open <b>Snowflake Hostname</b>. Sign in with your user and password; enroll a <b>Passkey</b> for MFA.</p>
+        <p class="es">Abre <b>Snowflake Hostname</b>. Inicia sesión con tu usuario y contraseña y registra una <b>Passkey</b> para el MFA.</p></div>
+      <div class="cred"><h3><i class="dot" style="background:var(--t-dbt)"></i><span class="en">dbt platform</span><span class="es">Plataforma dbt</span></h3>
+        <p class="en">Accept the invite, then open <b>dbt Platform Project URL</b>. Check the project name.</p>
+        <p class="es">Acepta la invitación y abre <b>dbt Platform Project URL</b>. Comprueba el nombre del proyecto.</p></div>
+      <div class="cred"><h3><i class="dot" style="background:var(--t-ws)"></i>1Password</h3>
+        <p class="en">Keep it open. It holds Snowflake, PostgreSQL, S3, Fivetran, dbt and workstation values.</p>
+        <p class="es">Mantenlo abierto. Contiene los valores de Snowflake, PostgreSQL, S3, Fivetran, dbt y la estación de trabajo.</p></div>
     </div>
-    <p class="rule"><b>One rule for the day:</b> a password, key or token goes only into the field this map names. Never into a file, a commit, a chat or a prompt.</p>
+    <p class="rule en"><b>One rule for the day:</b> a password, key or token goes only into the field this map names. Never into a file, a commit, a chat or a prompt.</p>
+    <p class="rule es"><b>Una regla para todo el día:</b> una contraseña, clave o token solo va en el campo que indica este mapa. Nunca en un archivo, un commit, un chat ni un prompt.</p>
   </section>
 
   <main class="route" id="route" aria-label="Lab modules"></main>
 
   <footer>
-    <h2>What you built</h2>
+    <h2><span class="en">What you built</span><span class="es">Lo que has construido</span></h2>
     <div class="table-wrap">
       <table class="value">
-        <thead><tr><th>You did</th><th>Technical value</th><th>Business value</th></tr></thead>
+        <thead><tr>
+          <th><span class="en">You did</span><span class="es">Lo que hiciste</span></th>
+          <th><span class="en">Technical value</span><span class="es">Valor técnico</span></th>
+          <th><span class="en">Business value</span><span class="es">Valor de negocio</span></th>
+        </tr></thead>
         <tbody>
-          <tr><td>Landed into an open Iceberg lake</td><td>One copy of the data, readable by any engine</td><td>No lock-in; add engines without moving data</td></tr>
-          <tr><td>Ran marts on Lake Compute</td><td>Engine chosen model by model, one DAG</td><td>Warehouse compute kept for what needs it</td></tr>
-          <tr><td>Governed with groups, access, contracts and a PII gate</td><td>Unsafe changes fail the build</td><td>Audit-ready by default; personal data stays out</td></tr>
-          <tr><td>Added docs, business rules and metrics</td><td>One definition per number</td><td>Agents and people get the same answer</td></tr>
-          <tr><td>Redacted borrower text and published it with skills</td><td>Unstructured context, governed like a table</td><td>Agents explain the why without leaking personal data</td></tr>
-          <tr><td>Let Wizard and a Cortex Agent answer</td><td>Every answer traceable to a dbt definition</td><td>From source to a trusted agent in one day</td></tr>
+          <tr><td><span class="en">Landed into an open Iceberg lake</span><span class="es">Cargaste los datos en un lago Iceberg abierto</span></td>
+              <td><span class="en">One copy of the data, readable by any engine</span><span class="es">Una sola copia de los datos, legible por cualquier motor</span></td>
+              <td><span class="en">No lock-in; add engines without moving data</span><span class="es">Sin dependencia de un proveedor; añades motores sin mover datos</span></td></tr>
+          <tr><td><span class="en">Ran marts on Lake Compute</span><span class="es">Ejecutaste marts en Lake Compute</span></td>
+              <td><span class="en">Engine chosen model by model, one DAG</span><span class="es">Motor elegido modelo a modelo, en un solo DAG</span></td>
+              <td><span class="en">Warehouse compute kept for what needs it</span><span class="es">El cómputo del warehouse se reserva para lo que de verdad lo necesita</span></td></tr>
+          <tr><td><span class="en">Governed with groups, access, contracts and a PII gate</span><span class="es">Gobernaste con grupos, acceso, contratos y un control de PII</span></td>
+              <td><span class="en">Unsafe changes fail the build</span><span class="es">Los cambios inseguros hacen fallar el build</span></td>
+              <td><span class="en">Audit-ready by default; personal data stays out</span><span class="es">Listo para auditoría por defecto; los datos personales se quedan fuera</span></td></tr>
+          <tr><td><span class="en">Added docs, business rules and metrics</span><span class="es">Añadiste documentación, reglas de negocio y métricas</span></td>
+              <td><span class="en">One definition per number</span><span class="es">Una sola definición por cifra</span></td>
+              <td><span class="en">Agents and people get the same answer</span><span class="es">Agentes y personas obtienen la misma respuesta</span></td></tr>
+          <tr><td><span class="en">Redacted borrower text and published it with skills</span><span class="es">Enmascaraste el texto de los prestatarios y lo publicaste con skills</span></td>
+              <td><span class="en">Unstructured context, governed like a table</span><span class="es">Contexto no estructurado, gobernado como una tabla</span></td>
+              <td><span class="en">Agents explain the why without leaking personal data</span><span class="es">Los agentes explican el porqué sin filtrar datos personales</span></td></tr>
+          <tr><td><span class="en">Let Wizard and a Cortex Agent answer</span><span class="es">Dejaste que Wizard y un Cortex Agent respondieran</span></td>
+              <td><span class="en">Every answer traceable to a dbt definition</span><span class="es">Cada respuesta trazable hasta una definición de dbt</span></td>
+              <td><span class="en">From source to a trusted agent in one day</span><span class="es">Del origen a un agente fiable en un solo día</span></td></tr>
         </tbody>
       </table>
     </div>
-    <div id="reset-area">
-      <button type="button" class="reset" id="reset">Clear my checkpoints</button>
-    </div>
+    <div id="reset-area"></div>
   </footer>
 </div>
 
 <script>
 const T = {
-  fivetran: { name: "Fivetran", c: "var(--t-fivetran)" },
-  snowflake: { name: "Snowflake", c: "var(--t-snowflake)" },
-  dbt: { name: "dbt platform", c: "var(--t-dbt)" },
-  ws: { name: "Workstation", c: "var(--t-ws)" },
-  brk: { name: "Break", c: "var(--t-break)" }
+  fivetran: { name: "Fivetran", es: "Fivetran", c: "var(--t-fivetran)" },
+  snowflake: { name: "Snowflake", es: "Snowflake", c: "var(--t-snowflake)" },
+  dbt: { name: "dbt platform", es: "Plataforma dbt", c: "var(--t-dbt)" },
+  ws: { name: "Workstation", es: "Estación de trabajo", c: "var(--t-ws)" },
+  brk: { name: "Break", es: "Descanso", c: "var(--t-break)" }
 };
+
+// Interface strings.
+const UI = {
+  en: { title: "Agent Ready Lab Map", module: "Module", checkpoint: "Checkpoint", copy: "Copy", copied: "Copied", selected: "Selected, press Ctrl+C",
+        start: "Start with Module 0", next: (n, t) => `Next: Module ${n}, ${t}`, complete: "Lab complete", count: (d, n) => `${d} of ${n} checkpoints`,
+        reset: "Clear my checkpoints", confirm: "Clear all checkpoints in this browser?", yes: "Yes, clear", no: "Keep them" },
+  es: { title: "Mapa del laboratorio Agent Ready", module: "Módulo", checkpoint: "Punto de control", copy: "Copiar", copied: "Copiado", selected: "Seleccionado, pulsa Ctrl+C",
+        start: "Empieza por el Módulo 0", next: (n, t) => `Siguiente: Módulo ${n}, ${t}`, complete: "Laboratorio completado", count: (d, n) => `${d} de ${n} puntos de control`,
+        reset: "Borrar mis puntos de control", confirm: "¿Borrar todos los puntos de control de este navegador?", yes: "Sí, borrar", no: "Conservarlos" }
+};
+const lang = () => document.documentElement.lang === "es" ? "es" : "en";
+const tname = k => lang() === "es" ? T[k].es : T[k].name;
 
 // Each step: app (tool key), path (click path), text, optional code, warn, note.
 const MODULES = [
@@ -387,6 +444,116 @@ const MODULES = [
   }
 ];
 
+// Spanish overlay, keyed by module id. Step order matches MODULES. A step may override path
+// when a label is descriptive; real on-screen UI labels stay in English on purpose.
+const QNOTE = "Las preguntas van en inglés para que coincidan con la hoja de trabajo y las respuestas esperadas; también puedes hacerlas en español.";
+const ES = {
+  "module-0": { title: "Acceso", goal: "Inicia sesión en todas partes antes de tocar ningún dato.",
+    steps: [
+      { path: ["fivetran.com/login", "Menú de cuenta (arriba a la izquierda)", "MDLS_HANDS_ON_LAB"], text: "Inicia sesión y cambia a la cuenta del laboratorio." },
+      { text: "Usa Snowflake User y Snowflake Password y registra una Passkey cuando te lo pida." },
+      { path: ["Correo de invitación", "Accept", "dbt Platform Project URL"], text: "Comprueba que el nombre del proyecto coincide con dbt Platform Project." }
+    ],
+    check: "Fivetran, Snowflake y la plataforma dbt están abiertos, cada uno en su propia pestaña." },
+  "module-1": { title: "Carga los datos en tu lago", short: "Carga los datos",
+    goal: "Termina tu destino de Managed Data Lake con Lake Compute activado y sincroniza PostgreSQL en él aplicando hash a los datos personales.",
+    steps: [
+      { path: ["Destinations", "tu destino lbs_mdls_…", "S3 Data Lake", "Set up"], text: "Abre el destino que indica tu campo Fivetran Destination. Aparece como Incomplete." },
+      { text: "Copia cada valor de 1Password tal cual.", warn: "El bucket, el prefijo y la región no se pueden cambiar después. Revisa bien cómo están escritos." },
+      { text: "Deja desactivados Glue, Unity Catalog y Write Delta Format. Pon Snapshot Retention Period en una semana. Después pulsa Save & Test y espera a que pasen todas las pruebas.", warn: "Los ajustes del catálogo no se pueden cambiar tras la primera sincronización. Decídelos ahora." },
+      { text: "Elige tu destino. Destination schema prefix:", note: "Tu esquema del lago será <firstname>_<lastname>_pg_financial_services. Apúntalo." },
+      { text: "Rellena los valores de PostgreSQL desde 1Password, pulsa Save & Test y confirma el certificado TLS." },
+      { text: "Conserva todas las tablas. En loan, aplica Hash a estas seis columnas:", note: "Hash, no bloqueo: staging sigue seleccionando estas columnas." },
+      { text: "Espera a que termine la sincronización." }
+    ],
+    check: "La sincronización inicial de financial_services ha terminado." },
+  "module-2": { title: "Conecta el lago", goal: "Deja que Snowflake lea tu lago, crea tu token de Lake Compute y conecta ambos a la plataforma dbt.",
+    steps: [
+      { path: ["Destinations", "tu destino", "Catalog integration", "Snowflake"], text: "Usa la pestaña Snowflake, no Base configuration. Copia la sentencia generada completa en lugar de reescribirla.", warn: "El client secret solo se muestra una vez.", note: "WAREHOUSE en esa sentencia es tu ID de grupo de Fivetran, no un warehouse de Snowflake." },
+      { text: "Pégala. Sustituye {fivetran_delivered_schema_name} por tu esquema del lago y renombra la base de datos con el nombre de tu base de datos Dev, cambiando _DEV por _LANDING. Ejecuta las dos sentencias y después:" },
+      { text: "Mira el gobierno en el origen: esto son hashes." },
+      { path: ["Destinations", "tu destino", "Compute", "+ Generate Token"], text: "Nombre <firstname>_<lastname>_dbt, deja User-scoped y pon una caducidad anterior al final del laboratorio. Copia el token." },
+      { path: ["Your profile", "Credentials", "tu proyecto", "Development credentials"], text: "Auth method Key pair, Username = Snowflake User, Private key = la Snowflake Private Key completa, Database = Snowflake Dev Database, Schema = dbt_<firstname>_<lastname>. Pulsa Test connection y Save." },
+      { text: "Usa el nombre de abajo, con el token solo en la columna Production. Después añade la misma variable en Your profile › Credentials › Environment variables para Development y reinicia el IDE." },
+      { text: "Ejecútalo en la barra de comandos (Command bar) y abre System logs:" }
+    ],
+    check: "dbt debug muestra todas las comprobaciones en OK y termina con All checks passed!" },
+  "module-3": { title: "Staging de los datos en Snowflake", short: "Staging en Snowflake",
+    goal: "Staging se ejecuta en Snowflake como tablas Iceberg, porque Lake Compute solo lee y escribe Iceberg.",
+    steps: [
+      { text: "Define tu esquema del lago y el umbral de revisión:" },
+      { text: "Busca las columnas de loan etiquetadas con contains_pii: true. En el Módulo 5 harás cumplir esa etiqueta." },
+      { text: "Construye staging:" }
+    ],
+    check: "Los modelos de staging son tablas Iceberg en dbt_<firstname>_<lastname>_staging y sus tests pasan." },
+  "module-4": { title: "Construye los marts en Lake Compute con dbt Wizard", short: "Marts en Lake Compute",
+    goal: "Wizard escribe dos marts con tests que se ejecutan en Lake Compute, junto a tu lago. Tú revisas antes de que cambie nada.",
+    steps: [
+      { text: "Pega los requisitos del modelo y el prompt del Módulo 4 de tu hoja de trabajo." },
+      { path: ["Propuesta de Wizard"], text: "Comprueba que cada mart empieza con la línea de abajo, que las columnas de texto usan try_cast o try_strptime, que los recuentos se convierten a bigint y que no hay ninguna columna de datos personales en la tabla de hechos." },
+      { path: ["Approve", "solo 4 archivos"], text: "Rechaza cualquier otra edición y cualquier comando. Después revisa Version control › Changes." },
+      { text: "Construye y ejecuta los tests:" },
+      { text: "Anota tu agregado:" },
+      { text: "Sigue el recorrido source › staging en Snowflake › marts en Lake Compute." }
+    ],
+    check: "El build pasa y tienes tu agregado. Enséñaselo a tu instructor." },
+  "break": { title: "Descanso", goal: "Estira las piernas. Tu sincronización y tus builds conservan su estado." },
+  "module-5": { title: "Gobierna", goal: "Haz que los marts sean seguros para cualquiera, también para un agente: propiedad, acceso, contratos, un control de datos personales y texto de prestatarios enmascarado.",
+    steps: [
+      { text: "Crea el grupo lending (propietario y descripción en la hoja de trabajo)." },
+      { text: "Mete todos los modelos en el grupo y haz que staging sea privado:" },
+      { text: "Usa el prompt del Módulo 5: acceso público, contratos obligatorios y un data_type en cada columna de los marts." },
+      { text: "Pega el control de gobierno de la hoja de trabajo. Añade ssn a la tabla de hechos a propósito, ejecuta el test, comprueba que falla y después deshaz el cambio:" },
+      { text: "Usa el prompt 5.4: fct_loan_narratives en Snowflake, sin HTML y con los correos y teléfonos sustituidos por [redacted], más un test de enmascaramiento. Después construye:", note: "Unas 26.500 narrativas, unas pocas decenas enmascaradas. Este modelo se ejecuta en Snowflake porque Cortex Search lee tablas nativas de Snowflake." },
+      { text: "Pega las reglas de gobierno, incluida la regla de las narrativas. Wizard lee este archivo." },
+      { text: "Mensaje del commit: Govern loan marts and narratives." },
+      { text: "Nombre loan_review_<firstname>_<lastname>, entorno Production, sin triggers. Pon el comando de abajo y después pulsa Save y Run now." }
+    ],
+    check: "El job de Production pasa y escribe en DBT_PROD en tu Snowflake Prod Database." },
+  "module-6": { title: "Añade contexto", goal: "Registra una línea base, enseña al proyecto qué significan las cifras y publica las mismas definiciones como métricas de dbt y como vista semántica de Snowflake.",
+    steps: [
+      { text: "Haz las tres preguntas de referencia y apunta las respuestas:", note: QNOTE },
+      { text: "Usa el prompt de documentación del Módulo 6 y pega el significado de negocio en AGENTS.md." },
+      { text: "Añade el modelo y el YAML de la time spine de la hoja de trabajo y usa el prompt del semantic model: 7 métricas sobre fct_loan_observations." },
+      { text: "Valida y consulta la dbt Semantic Layer:" },
+      { text: "Cópialo en models/semantic/, define +schema: semantic para esa carpeta y después:" },
+      { text: "Consulta la vista semántica. El review share por grado coincide con dbt sl query:" },
+      { path: ["Commit and sync", "Jobs", "tu job", "Run now"], text: "Production lo construye todo y publica tus métricas." }
+    ],
+    check: "dbt sl query y la vista semántica dan el mismo review share por grado, y el job de Production pasa." },
+  "module-7": { title: "Hacia los agentes", goal: "Vuelve a preguntar a Wizard y demuestra el valor del Agents Schema: el mismo Cortex Agent responde antes y después de publicar tu contexto.",
+    steps: [
+      { text: "Vuelve a hacer las tres preguntas de referencia. Compara: métrica gobernada, importe original y no exposición, revisión por tamaño a partir de 15.000 USD, ningún dato personal." },
+      { text: "Paso A. Pega handouts/snowflake/agent_v1_without_context.sql, sustituye <PROD_DB> y <WAREHOUSE> y ejecútalo. El agente recibe métricas y narrativas, pero ningún contexto." },
+      { text: "Haz las cuatro preguntas y apunta las respuestas en la columna A:", note: QNOTE },
+      { text: "Paso B. Copia loan-amount-review.md y borrower-narratives.md desde handouts/agents_skills/. Haz Commit and sync." },
+      { text: "Clona tu proyecto y ábrelo en VS Code:", note: "Pega con CTRL + SHIFT + V en un terminal y con CTRL + V en un editor. CTRL + ALT + SHIFT abre el panel del portapapeles. Con teclado español, algunos símbolos (< > | ~) pueden salir cambiados en la estación de trabajo: pega siempre con el botón Copiar en lugar de teclear." },
+      { text: "Crea tu archivo de clave, pega la Snowflake Private Key completa en la pestaña y guarda con CTRL + S:" },
+      { text: "Comprueba Production y después publica el Agents Schema:", note: "Termina con published to the AGENTS schema y el recuento de skills: 2 skills." },
+      { text: "Paso C. Pega handouts/snowflake/agent_v2_with_agents_schema.sql, sustituye los marcadores y ejecútalo. Ahora el agente lee primero el Agents Schema.", warn: "Ejecútalo después de publicar. Si vuelves a publicar, ejecuta este archivo de nuevo." },
+      { text: "Haz las mismas cuatro preguntas y rellena la columna C. Mismos datos, misma vista semántica: solo ha cambiado el contexto." },
+      { text: "Comprueba una cifra. El grado E coincide con el agente:" },
+      { text: "Opcional: hazle a Claude Code la pregunta del grado E. Lee el mismo esquema AGENTS y da la misma respuesta gobernada." }
+    ],
+    check: "Tu tabla A/C muestra el cambio, el grado E coincide con dbt sl query y el agente se niega a responder la pregunta 4." },
+  "module-8": { title: "Cierre", goal: "Recorre de principio a fin toda la cadena que has construido. Tu instructor enseña los mismos marts como un tablero de dbt Charts.",
+    steps: [
+      { text: "PostgreSQL › Fivetran (con hash) › Iceberg en S3 › plataforma dbt: gobierno y plano de control › consumo de la Semantic Layer y el Agents Schema › dbt Wizard y un Cortex Agent." }
+    ],
+    check: "Sabes explicar de dónde sale cada cifra y cada cita de las respuestas del agente." }
+};
+
+// Returns the module in the active language; English fields fill anything ES leaves out.
+function loc(m) {
+  if (lang() !== "es" || !ES[m.id]) return { ...m, short: m.title.split(":")[0].replace(" with dbt Wizard", "") };
+  const e = ES[m.id];
+  return {
+    ...m, title: e.title, goal: e.goal, check: m.check ? e.check : null,
+    short: e.short || e.title,
+    steps: m.steps.map((s, i) => ({ ...s, ...((e.steps || [])[i] || {}) }))
+  };
+}
+
 const KEY = "agent-ready-roadmap-v1";
 function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
 function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
@@ -395,12 +562,12 @@ let state = load();
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 
 function codeBlock(code) {
-  return `<div class="code"><pre>${esc(code)}</pre><button type="button" class="copy" data-copy="${esc(code)}">Copy</button></div>`;
+  return `<div class="code"><pre>${esc(code)}</pre><button type="button" class="copy" data-copy="${esc(code)}">${UI[lang()].copy}</button></div>`;
 }
 
 function render() {
   const route = document.getElementById("route");
-  route.innerHTML = MODULES.map(m => {
+  route.innerHTML = MODULES.map(loc).map(m => {
     const t = T[m.tool];
     if (!m.check) {
       return `<section class="stop break" id="${m.id}" style="--tool:${t.c}">
@@ -408,12 +575,12 @@ function render() {
         <div class="card"><div class="card-head"><h2>${m.title}</h2><span class="time">${m.min} min</span></div><p class="goal">${m.goal}</p></div>
       </section>`;
     }
-    const chips = m.tools.map(k => `<span class="chip" style="--c:${T[k].c}">${T[k].name}</span>`).join("");
+    const chips = m.tools.map(k => `<span class="chip" style="--c:${T[k].c}">${tname(k)}</span>`).join("");
     const steps = m.steps.map(s => {
       const a = T[s.app];
       const path = s.path.map(p => `<b>${esc(p)}</b>`).join('<span class="sep">›</span>');
       return `<li><div class="step">
-        <div class="where" style="--c:${a.c}"><span class="app">${a.name}</span>${path}</div>
+        <div class="where" style="--c:${a.c}"><span class="app">${tname(s.app)}</span>${path}</div>
         <p>${esc(s.text)}</p>
         ${s.code ? codeBlock(s.code) : ""}
         ${s.warn ? `<p class="warn">${esc(s.warn)}</p>` : ""}
@@ -424,30 +591,32 @@ function render() {
     return `<section class="stop${done ? " complete" : ""}" id="${m.id}" style="--tool:${t.c}">
       <div class="rail"><div class="badge" aria-hidden="true">${m.n}</div></div>
       <div class="card">
-        <div class="card-head"><h2>Module ${m.n}: ${m.title}</h2><span class="time">${m.min} min</span></div>
+        <div class="card-head"><h2>${UI[lang()].module} ${m.n}: ${esc(m.title)}</h2><span class="time">${m.min} min</span></div>
         <div class="tools">${chips}</div>
         <p class="goal">${m.goal}</p>
         <ol class="steps">${steps}</ol>
         <div class="check">
           <input type="checkbox" id="cb-${m.id}" data-id="${m.id}" ${done ? "checked" : ""}>
-          <label for="cb-${m.id}"><strong>Checkpoint</strong>${esc(m.check)}</label>
+          <label for="cb-${m.id}"><strong>${UI[lang()].checkpoint}</strong>${esc(m.check)}</label>
         </div>
       </div>
     </section>`;
   }).join("");
   renderProgress();
+  if (!document.getElementById("reset-yes")) document.getElementById("reset-area").innerHTML = `<button type="button" class="reset" id="reset">${UI[lang()].reset}</button>`;
 }
 
 function renderProgress() {
-  const real = MODULES.filter(m => m.check);
+  const u = UI[lang()];
+  const real = MODULES.map(loc).filter(m => m.check);
   const doneCount = real.filter(m => state[m.id]).length;
   document.getElementById("progress-bar").style.width = (doneCount / real.length * 100) + "%";
-  document.getElementById("progress-count").textContent = `${doneCount} of ${real.length} checkpoints`;
+  document.getElementById("progress-count").textContent = u.count(doneCount, real.length);
   const next = real.find(m => !state[m.id]);
   document.getElementById("progress-label").textContent =
-    doneCount === 0 ? "Start with Module 0" : next ? `Next: Module ${next.n}, ${next.title}` : "Lab complete";
+    doneCount === 0 ? u.start : next ? u.next(next.n, next.title) : u.complete;
   document.getElementById("jump").innerHTML = real.map(m =>
-    `<a href="#${m.id}" class="${state[m.id] ? "done" : ""}">${m.n} · ${esc(m.title.split(":")[0].replace(" with dbt Wizard", ""))}</a>`).join("");
+    `<a href="#${m.id}" class="${state[m.id] ? "done" : ""}">${m.n} · ${esc(m.short)}</a>`).join("");
 }
 
 document.addEventListener("change", e => {
@@ -464,29 +633,42 @@ document.addEventListener("click", e => {
   const btn = e.target.closest(".copy");
   if (btn) {
     const text = btn.getAttribute("data-copy");
-    const done = () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1500); };
+    const u = UI[lang()];
+    const done = () => { btn.textContent = u.copied; setTimeout(() => btn.textContent = u.copy, 1500); };
     const fallback = () => {
       const pre = btn.parentElement.querySelector("pre");
       const r = document.createRange(); r.selectNodeContents(pre);
       const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-      btn.textContent = "Selected, press Ctrl+C";
-      setTimeout(() => btn.textContent = "Copy", 2500);
+      btn.textContent = u.selected;
+      setTimeout(() => btn.textContent = u.copy, 2500);
     };
     try { navigator.clipboard.writeText(text).then(done, fallback); } catch (err) { fallback(); }
     return;
   }
   if (e.target.id === "reset") {
     document.getElementById("reset-area").innerHTML =
-      `<div class="confirm">Clear all checkpoints in this browser? <button type="button" class="reset" id="reset-yes">Yes, clear</button><button type="button" class="reset" id="reset-no">Keep them</button></div>`;
+      `<div class="confirm">${UI[lang()].confirm} <button type="button" class="reset" id="reset-yes">${UI[lang()].yes}</button><button type="button" class="reset" id="reset-no">${UI[lang()].no}</button></div>`;
     return;
   }
   if (e.target.id === "reset-yes" || e.target.id === "reset-no") {
+    document.getElementById("reset-area").innerHTML = `<button type="button" class="reset" id="reset">${UI[lang()].reset}</button>`;
     if (e.target.id === "reset-yes") { state = {}; save(state); render(); }
-    document.getElementById("reset-area").innerHTML = `<button type="button" class="reset" id="reset">Clear my checkpoints</button>`;
   }
 });
 
-render();
+function applyLang(l, persist) {
+  document.documentElement.lang = l;
+  document.title = UI[l].title;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  if (persist) {
+    try { localStorage.setItem("agent-ready-lang", l); } catch (e) {}
+    const url = new URL(location.href); url.searchParams.set("lang", l); history.replaceState(null, "", url);
+  }
+  document.getElementById("reset-area").innerHTML = "";
+  render();
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang, true)));
+applyLang(lang(), false);
 </script>
 
 </body>
