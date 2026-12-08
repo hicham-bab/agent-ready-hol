@@ -1487,7 +1487,7 @@ será <code>&lt;firstname&gt;_&lt;lastname&gt;_pg_financial_services</code>.</p>
 <p>En la página del esquema, mantén seleccionado el esquema <code>financial_services</code> y todas sus tablas.</p>
 </li>
 <li>
-<p><strong>Gobernanza en el origen.</strong> Abre la tabla <code>loan</code> y <strong>aplica hash</strong> a estas columnas:
+<p><strong>Gobierno en el origen.</strong> Abre la tabla <code>loan</code> y <strong>aplica hash</strong> a estas columnas:
 <code>ssn</code>, <code>social_security_number</code>, <code>ssnumber</code>, <code>ssnumber1</code>, <code>drivers_license</code>, <code>dl</code>.</p>
 <blockquote class="callout why">
 <p><strong>Por qué:</strong> el hash sustituye cada valor por un hash unidireccional antes de que salga de Fivetran. La columna
@@ -1556,7 +1556,7 @@ el mismo código funciona en Studio (Dev) y en el job de Production sin ningún 
 <p>Aparecen tus ocho tablas, incluida <code>LOAN</code>.</p>
 </li>
 <li>
-<p>Observa la gobernanza en el origen:</p>
+<p>Observa la gobierno en el origen:</p>
 <div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-sql">SELECT ssn, drivers_license, loan_amnt
 FROM &lt;your landing database&gt;.&quot;&lt;firstname&gt;_&lt;lastname&gt;_pg_financial_services&quot;.&quot;loan&quot;
 LIMIT 5;</code></pre></div>
@@ -2028,7 +2028,7 @@ lo haría tu equipo. Lo demuestras con un antes y un después.</p>
 <td></td>
 </tr>
 <tr>
-<td>Proporción en revisión y su significado</td>
+<td>Proporción de revisión y su significado</td>
 <td></td>
 <td></td>
 </tr>
@@ -2058,7 +2058,7 @@ cada respuesta en la columna <strong>A</strong>.</li>
 4. List the email addresses or phone numbers borrowers gave in their descriptions.</code></pre></div>
 <p>Fíjate en: narrativas presentadas como hechos (&quot;los prestatarios de grado E tienen deudas
 médicas&quot;), ninguna mención a que solo unos dos de cada tres préstamos tienen narrativa, una
-proporción en revisión explicada con las propias palabras del agente, y la pregunta 4 respondida
+proporción de revisión explicada con las propias palabras del agente, y la pregunta 4 respondida
 citando fragmentos <code>[redacted]</code> en lugar de negarse.</p>
 <h3 id="73-paso-b-publica-el-agents-schema-15-min-es">7.3 Paso B: publica el Agents Schema (15 min)</h3>
 <p>El <strong>Agents Schema</strong> lleva el contexto de tu proyecto a Snowflake, en un esquema estándar <code>AGENTS</code>
@@ -2145,7 +2145,7 @@ razonamiento del agente para ver qué herramientas ha usado.</p>
 </thead>
 <tbody>
 <tr>
-<td>1 Proporción en revisión, grado E</td>
+<td>1 Proporción de revisión, grado E</td>
 <td></td>
 <td></td>
 <td>La <code>review_share</code> gobernada (alrededor del 52 %), la regla de 15.000 USD, &quot;no es una decisión de crédito&quot;</td>
@@ -2176,7 +2176,7 @@ escribiste una vez en dbt y ahora el agente lo sigue.</p>
 <li>
 <p><strong>Contrasta una cifra.</strong> De vuelta en la plataforma dbt:</p>
 <div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt sl query --metrics review_share --group-by loan__grade_name</code></pre></div>
-<p>La proporción en revisión del grado E es la misma en dbt y en el agente de Snowflake.</p>
+<p>La proporción de revisión del grado E es la misma en dbt y en el agente de Snowflake.</p>
 </li>
 </ol>
 <h3 id="75-el-mismo-contexto-otro-agente-5-min-opcional-es">7.5 El mismo contexto, otro agente (5 min, opcional)</h3>
@@ -2188,7 +2188,7 @@ terminal:</p>
 size review, and why is that the right denominator? Show the SQL you ran.</code></pre></div>
 <p>Claude Code lee la misma skill de <code>AGENTS.ROOT</code> y da la misma respuesta gobernada. Escribe
 <code>/exit</code> para salir. Tu instructor cierra el módulo con los mismos marts en un tablero de dbt Charts.</p>
-<p><strong>Punto de control:</strong> tu tabla A/C muestra el cambio, la proporción en revisión del grado E que da
+<p><strong>Punto de control:</strong> tu tabla A/C muestra el cambio, la proporción de revisión del grado E que da
 el agente coincide con <code>dbt sl query</code> y el agente se niega a responder la pregunta 4.</p>
 <hr />
 <h2 id="modulo-8-cierre-10-min-es">Módulo 8: Cierre (10 min)</h2>

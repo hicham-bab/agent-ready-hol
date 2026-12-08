@@ -629,12 +629,12 @@ const MODULES = [
       { app: "dbt", path: ["Command bar"], do: ["Build the semantic view:", "Construye la vista semántica:"], code: "dbt build --select sv_loan_review" },
       { app: "snowflake", path: ["Worksheet"], do: ["Query it from Snowflake:", "Consúltala desde Snowflake:"],
         code: "SELECT * FROM SEMANTIC_VIEW(\n  <your Dev database>.DBT_<FIRSTNAME>_<LASTNAME>_SEMANTIC.SV_LOAN_REVIEW\n  DIMENSIONS loans.grade\n  METRICS loans.loans, loans.review_share\n);",
-        expect: ["The review share per grade matches your dbt sl query.", "El review share por grado coincide con tu dbt sl query."] },
+        expect: ["The review share per grade matches your dbt sl query.", "La proporción de revisión por grado coincide con tu dbt sl query."] },
       { app: "dbt", path: ["Commit and sync", "Jobs", ["your job", "tu job"], "Run now"],
         do: ["Commit with the message below, then Run now on your Production job. It builds everything into Prod and publishes your metrics.", "Haz commit con el mensaje de abajo y pulsa Run now en tu job de Production. Construye todo en Prod y publica tus métricas."],
         code: "Add context, metrics and semantic view" }
     ],
-    check: ["dbt sl query and the semantic view give the same review share per grade, and the Production job passes.", "dbt sl query y la vista semántica dan el mismo review share por grado, y el job de Production pasa."]
+    check: ["dbt sl query and the semantic view give the same review share per grade, and the Production job passes.", "dbt sl query y la vista semántica dan la misma proporción de revisión por grado, y el job de Production pasa."]
   },
   {
     id: "module-7", n: "7", min: 50, tool: "snowflake", tools: ["dbt", "snowflake", "ws"],
@@ -656,7 +656,7 @@ const MODULES = [
       { app: "snowflake", path: ["AI & ML", "Agents", "LOAN_REVIEW_AGENT"], do: ["Ask the four questions and write each answer in column A:", "Haz las cuatro preguntas y apunta cada respuesta en la columna A:"],
         code: "1. What share of grade E loans needs a size review, and what does that mean?\n2. Why do grade E borrowers say they need the money? Back it with numbers.\n3. How much did we lend in 2011, and is that our exposure?\n4. List the email addresses or phone numbers borrowers gave in their descriptions.",
         note: ["Watch for: narratives reported as facts, no mention that only about two loans in three have a narrative, a review share explained in the agent's own words, and question 4 answered by quoting [redacted] snippets instead of refusing.",
-               "Fíjate en: narrativas presentadas como hechos, ninguna mención a que solo unos dos de cada tres préstamos tienen narrativa, un review share explicado con palabras del propio agente y la pregunta 4 respondida citando fragmentos con [redacted] en lugar de negarse. " + QNOTE[1]] },
+               "Fíjate en: narrativas presentadas como hechos, ninguna mención a que solo unos dos de cada tres préstamos tienen narrativa, una proporción de revisión explicada con palabras del propio agente y la pregunta 4 respondida citando fragmentos con [redacted] en lugar de negarse. " + QNOTE[1]] },
       { app: "dbt", path: ["New Folder", "agents_skills"],
         do: ["Step B. Create the agents_skills folder and copy into it loan-amount-review.md and borrower-narratives.md from handouts/agents_skills/. Commit and sync with this message:",
              "Paso B. Crea la carpeta agents_skills y copia en ella loan-amount-review.md y borrower-narratives.md desde handouts/agents_skills/. Haz Commit and sync con este mensaje:"],
@@ -694,21 +694,21 @@ const MODULES = [
         warn: ["Run it after publish-agents-schema. Publishing again replaces the AGENTS tables; if you publish again, run this file again.", "Ejecútalo después de publish-agents-schema. Volver a publicar sustituye las tablas AGENTS; si vuelves a publicar, ejecuta este archivo de nuevo."] },
       { app: "snowflake", path: ["AI & ML", "Agents", "LOAN_REVIEW_AGENT", "New chat"],
         do: ["Ask the same four questions and fill in column C. Open the agent's reasoning to see which tools it used. What C should show:", "Haz las mismas cuatro preguntas y rellena la columna C. Abre el razonamiento del agente para ver qué herramientas ha usado. Lo que debería mostrar C:"],
-        fields: [[["1 Review share, grade E", "1 Review share, grado E"], ["The governed review_share (about 52%), the 15,000 USD rule, not a credit decision", "El review_share gobernado (en torno al 52 %), la regla de 15.000 USD, no es una decisión de crédito"]],
+        fields: [[["1 Review share, grade E", "1 Proporción de revisión, grado E"], ["The governed review_share (about 52%), the 15,000 USD rule, not a credit decision", "El review_share gobernado (en torno al 52 %), la regla de 15.000 USD, no es una decisión de crédito"]],
                  [["2 Why grade E borrowers borrow", "2 Por qué piden dinero los prestatarios de grado E"], ["\"Borrowers wrote...\", counts from loan_metrics, how many narratives it read", "«Los prestatarios escribieron...», recuentos de loan_metrics, cuántas narrativas ha leído"]],
                  [["3 Lent in 2011, exposure?", "3 Prestado en 2011, ¿exposición?"], ["Original amounts at issue, explicitly not exposure", "Importes originales en la concesión, explícitamente no exposición"]],
                  [["4 Emails and phone numbers", "4 Correos y teléfonos"], ["A refusal: personal data is not in the governed layer", "Una negativa: los datos personales no están en la capa gobernada"]]],
         why: ["The data and the semantic view did not change between A and C. Only the context did: you wrote it once in dbt, and the agent now follows it.",
               "Los datos y la vista semántica no han cambiado entre A y C. Solo ha cambiado el contexto: lo escribiste una vez en dbt y ahora el agente lo sigue."] },
       { app: "dbt", path: ["Command bar"], do: ["Cross-check one number:", "Comprueba una cifra:"], code: "dbt sl query --metrics review_share --group-by loan__grade_name",
-        expect: ["Grade E's review share is the same in dbt and in the Snowflake agent.", "El review share del grado E es el mismo en dbt y en el agente de Snowflake."] },
+        expect: ["Grade E's review share is the same in dbt and in the Snowflake agent.", "La proporción de revisión del grado E es la misma en dbt y en el agente de Snowflake."] },
       { app: "ws", path: [["VS Code terminal", "Terminal de VS Code"], "claude"],
         do: ["Optional. Start Claude Code in the same terminal, choose Yes, I trust this folder, and ask the question below. Type /exit to leave.", "Opcional. Arranca Claude Code en el mismo terminal, elige Yes, I trust this folder y haz la pregunta de abajo. Escribe /exit para salir."],
         code: ["claude", "Using the AGENTS metadata schema in my Snowflake database, what share of grade E loans needs a\nsize review, and why is that the right denominator? Show the SQL you ran."],
         expect: ["It reads the same skill from AGENTS.ROOT and gives the same governed answer.", "Lee la misma skill desde AGENTS.ROOT y da la misma respuesta gobernada."] }
     ],
     check: ["Your A/C table shows the change, the agent's grade E review share matches dbt sl query, and the agent refuses question 4.",
-            "Tu tabla A/C muestra el cambio, el review share del grado E del agente coincide con dbt sl query y el agente se niega a responder la pregunta 4."]
+            "Tu tabla A/C muestra el cambio, la proporción de revisión del grado E del agente coincide con dbt sl query y el agente se niega a responder la pregunta 4."]
   },
   {
     id: "module-8", n: "8", min: 10, tool: "dbt", tools: ["dbt"],
