@@ -202,6 +202,13 @@ footer { margin-top: 36px; display: grid; gap: 14px; }
 .box.warn { border-left-color: var(--t-dbt); } .box.warn b { color: var(--t-dbt); }
 .box.expect { border-left-color: var(--ok); background: var(--ok-bg); } .box.expect b { color: var(--ok); }
 .box.tip b { color: var(--muted); }
+mark.ph { background: #fff1a8; color: #5a4300; border-radius: 3px; padding: 0 2px; box-shadow: inset 0 -1px 0 #e0b400; }
+:root[data-theme="dark"] mark.ph { background: #4a3d00; color: #ffe680; box-shadow: inset 0 -1px 0 #b38f00; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) mark.ph { background: #4a3d00; color: #ffe680; box-shadow: inset 0 -1px 0 #b38f00; } }
+.ex { font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; margin: 0; }
+.ex b { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.ex code { font-family: var(--font-mono); font-size: 12.5px; background: var(--ok-bg); color: var(--ok); padding: 1px 6px; border-radius: 4px; }
+
 .card > .box.why { margin-top: -4px; }
 @media (max-width: 560px) {
   .stop { grid-template-columns: 36px minmax(0, 1fr); gap: 0 10px; }
@@ -330,11 +337,11 @@ const UI = {
   en: { title: "Agent Ready Lab Map", module: "Module", checkpoint: "Checkpoint", copy: "Copy", copied: "Copied", selected: "Selected, press Ctrl+C",
         start: "Start with Module 0", next: (n, t) => `Next: Module ${n}, ${t}`, complete: "Lab complete", count: (d, n) => `${d} of ${n} checkpoints`,
         reset: "Clear my checkpoints", confirm: "Clear all checkpoints in this browser?", yes: "Yes, clear", no: "Keep them",
-        why: "Why", warn: "Watch out", tip: "Good to know", expect: "You should see", field: "Field", value: "Value" },
+        why: "Why", warn: "Watch out", tip: "Good to know", expect: "You should see", field: "Field", value: "Value", example: "Example for Hicham Babahmed" },
   es: { title: "Mapa del laboratorio Agent Ready", module: "Módulo", checkpoint: "Punto de control", copy: "Copiar", copied: "Copiado", selected: "Seleccionado, pulsa Ctrl+C",
         start: "Empieza por el Módulo 0", next: (n, t) => `Siguiente: Módulo ${n}, ${t}`, complete: "Laboratorio completado", count: (d, n) => `${d} de ${n} puntos de control`,
         reset: "Borrar mis puntos de control", confirm: "¿Borrar todos los puntos de control de este navegador?", yes: "Sí, borrar", no: "Conservarlos",
-        why: "Por qué", warn: "Cuidado", tip: "Conviene saber", expect: "Deberías ver", field: "Campo", value: "Valor" }
+        why: "Por qué", warn: "Cuidado", tip: "Conviene saber", expect: "Deberías ver", field: "Campo", value: "Valor", example: "Ejemplo para Hicham Babahmed" }
 };
 const lang = () => document.documentElement.lang === "es" ? "es" : "en";
 // A text is either one string (same in both languages) or [english, spanish].
@@ -342,7 +349,7 @@ const L = x => Array.isArray(x) ? x[lang() === "es" ? 1 : 0] : x;
 
 const QNOTE = ["", "Las preguntas van en inglés para que coincidan con las respuestas esperadas; también puedes hacerlas en español."];
 
-// Step fields: app, path, do, fields [[label, value]], code (string or list), expect, why, warn, tip, note.
+// Step fields: app, path, do, fields [[label, value]], code (string or list), ex (worked example), expect, why, warn, tip, note.
 // Click-path labels are the on-screen UI labels and stay in English on purpose.
 const MODULES = [
   {
@@ -362,6 +369,19 @@ const MODULES = [
           [["Workstation", "Estación de trabajo"], "Gateway URL, Guacamole Username, Guacamole Password, Git Clone Command"]
         ],
         warn: ["Never paste a password, key or token into a file, a commit, a chat or a prompt.", "No pegues nunca una contraseña, clave o token en un archivo, un commit, un chat ni un prompt."] },
+      { app: "pass", path: [["Your names", "Tus nombres"], "<firstname>_<lastname>"],
+        do: ["Every value in <angle brackets>, highlighted in yellow, is a placeholder: replace it, brackets included, with your own value before you run anything. Your names are your first and last name in lowercase, no spaces, no accents, with an underscore in between (Ana Muñoz becomes ana_munoz).",
+             "Todo valor entre <corchetes angulares>, resaltado en amarillo, es un marcador: sustitúyelo, corchetes incluidos, por tu propio valor antes de ejecutar nada. Tus nombres son tu nombre y tu apellido en minúsculas, sin espacios, sin tildes y con un guion bajo entre ambos (Ana Muñoz pasa a ser ana_munoz)."],
+        fields: [[["You see", "Ves"], ["Example for Hicham Babahmed", "Ejemplo para Hicham Babahmed"]],
+                 ["<firstname>_<lastname>", "hicham_babahmed"],
+                 ["<firstname>_<lastname>_pg", "hicham_babahmed_pg"],
+                 ["<firstname>_<lastname>_pg_financial_services", "hicham_babahmed_pg_financial_services"],
+                 ["dbt_<firstname>_<lastname>", "dbt_hicham_babahmed"],
+                 ["<your landing database>", ["Snowflake Dev Database with _DEV changed to _LANDING", "Snowflake Dev Database cambiando _DEV por _LANDING"]]],
+        warn: ["The Fivetran schema prefix can't be changed after the connection is created, and every later step reuses it. Type it once, check it, then copy it from there.",
+               "El prefijo de esquema de Fivetran no se puede cambiar una vez creada la conexión, y todos los pasos siguientes lo reutilizan. Escríbelo una vez, revísalo y cópialo desde ahí."],
+        tip: ["The names must be right in Snowflake. If one is wrong, don't recreate objects by hand: ask CoCo (Cortex Code, in Snowflake) to list what exists and fix the SQL, and ask dbt Wizard to fix the names on the dbt side. Modules 2 and 3 give you the prompts.",
+              "Los nombres tienen que ser correctos en Snowflake. Si alguno está mal, no rehagas los objetos a mano: pide a CoCo (Cortex Code, en Snowflake) que liste lo que existe y corrija el SQL, y pide a dbt Wizard que corrija los nombres en el lado de dbt. Los Módulos 2 y 3 te dan los prompts."] },
       { app: "fivetran", path: ["fivetran.com/login", ["Account menu (top left)", "Menú de cuenta (arriba a la izquierda)"], "MDLS_HANDS_ON_LAB"],
         do: ["Sign in and switch to the lab account.", "Inicia sesión y cambia a la cuenta del laboratorio."],
         warn: ["Don't create a new account or a trial.", "No crees una cuenta nueva ni una de prueba."] },
@@ -405,7 +425,7 @@ const MODULES = [
                  "Input Validation, AWS Read and Write Access, Fivetran Catalog Access y Bucket Region Test pasan."] },
       { app: "fivetran", path: ["Connections", "Add Connection", "PostgreSQL", "Set up"],
         do: ["Search PostgreSQL, click Set up and pick your destination.", "Busca PostgreSQL, pulsa Set up y elige tu destino."] },
-      { app: "fivetran", path: ["Destination schema prefix"], do: ["Type:", "Escribe:"], code: "<firstname>_<lastname>_pg",
+      { app: "fivetran", path: ["Destination schema prefix"], do: ["Type:", "Escribe:"], code: "<firstname>_<lastname>_pg", ex: "hicham_babahmed_pg",
         note: ["Your lake schema becomes <firstname>_<lastname>_pg_financial_services. Write it down: you need it in Modules 2 and 3.",
                "Tu esquema del lago será <firstname>_<lastname>_pg_financial_services. Apúntalo: lo necesitas en los Módulos 2 y 3."] },
       { app: "fivetran", path: ["Connection method", "Connect directly"], do: ["Select Connect directly.", "Selecciona Connect directly."] },
@@ -429,11 +449,34 @@ const MODULES = [
             "La sincronización inicial termina. Fivetran ha escrito cada tabla como Parquet con metadatos Iceberg en s3://<S3 Bucket>/<S3 Prefix Path>/<firstname>_<lastname>_pg_financial_services/."]
   },
   {
-    id: "module-2", n: "2", min: 20, tool: "snowflake", tools: ["fivetran", "snowflake", "dbt"],
+    id: "module-2", n: "2", min: 20, tool: "snowflake", tools: ["fivetran", "dbt", "snowflake"],
     title: ["Connect the lake", "Conecta el lago"], short: ["Connect the lake", "Conecta el lago"],
-    goal: ["Let Snowflake read your lake, create your Lake Compute token and wire both into the dbt platform.",
-           "Deja que Snowflake lea tu lago, crea tu token de Lake Compute y conecta ambos a la plataforma dbt."],
+    goal: ["Create your Lake Compute token and store it in the dbt platform first, then let Snowflake read your lake, then set your dbt credentials.",
+           "Crea tu token de Lake Compute y guárdalo primero en la plataforma dbt; después deja que Snowflake lea tu lago y, por último, configura tus credenciales de dbt."],
+    why: ["The order matters: your project's connection settings read the token from DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN. If the variable doesn't exist yet, the connection test and dbt debug fail on the lakecompute check.",
+          "El orden importa: la configuración de conexión de tu proyecto lee el token de DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN. Si la variable todavía no existe, la prueba de conexión y dbt debug fallan en la comprobación de lakecompute."],
     steps: [
+      { app: "fivetran", path: ["Destinations", ["your destination", "tu destino"], "Compute", "Compute Token", "+ Generate Token"],
+        do: ["Create your Lake Compute token, click Generate and copy it. You paste it twice in the next two steps.", "Crea tu token de Lake Compute, pulsa Generate y cópialo. Lo pegas dos veces en los dos pasos siguientes."],
+        fields: [["Token name", "<firstname>_<lastname>_dbt"], ["User-scoped token", ["keep it selected", "déjalo seleccionado"]], ["Expiration", ["no later than the end of the lab", "como muy tarde, el final del laboratorio"]]],
+        ex: "hicham_babahmed_dbt" },
+      { app: "dbt", path: ["Orchestration", "Environments"],
+        do: ["Look, don't change. LabStudios set Development and Production (Production runs the lab-work branch) to v2 Stable, added Lake Compute as a second adapter in Extended attributes, and set DBT_ALLOW_EXPERIMENTAL_ADAPTERS and DBT_ENGINE_EXPERIMENTAL_MULTI_ADAPTER to true in Environment variables. The last line below is the one that needs your token:",
+             "Mira, no cambies nada. LabStudios ha puesto Development y Production (Production ejecuta la rama lab-work) en v2 Stable, ha añadido Lake Compute como segundo adaptador en Extended attributes y ha puesto DBT_ALLOW_EXPERIMENTAL_ADAPTERS y DBT_ENGINE_EXPERIMENTAL_MULTI_ADAPTER a true en Environment variables. La última línea de abajo es la que necesita tu token:"],
+        code: "method: self_signed_jwt\nlakecompute:\n  method: fivetran\n  fivetran_credential: \"{{ env_var('DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN') }}\"",
+        why: ["Lake Compute needs dbt Core v2, and the second adapter is what lets one project run some models on Snowflake and others on Lake Compute.",
+              "Lake Compute necesita dbt Core v2, y el segundo adaptador es lo que permite que un mismo proyecto ejecute unos modelos en Snowflake y otros en Lake Compute."] },
+      { app: "dbt", path: ["Orchestration", "Environments", "Environment variables", "Add variable"],
+        do: ["Token 1 of 2, for Production: add the variable below, exactly as written, paste your token in the Production column only, then Save.",
+             "Token 1 de 2, para Production: añade la variable de abajo, tal cual, pega tu token solo en la columna Production y pulsa Save."],
+        code: "DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN",
+        why: ["The Production job reads this value when it runs Lake Compute models. Variables starting with DBT_ENV_SECRET_ are masked in logs and in the UI.",
+              "El job de Production lee este valor cuando ejecuta modelos de Lake Compute. Las variables que empiezan por DBT_ENV_SECRET_ se enmascaran en los logs y en la interfaz."] },
+      { app: "dbt", path: ["Your profile", "Credentials", ["your project", "tu proyecto"], "Environment variables"],
+        do: ["Token 2 of 2, for you in Development: set DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN to the same token, then Save. If Studio is already open, restart the IDE.",
+             "Token 2 de 2, para ti en Development: pon DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN con el mismo token y pulsa Save. Si Studio ya está abierto, reinicia el IDE."],
+        why: ["In Studio, dbt runs with your personal development values, not the Production ones. Without this, dbt debug fails the lakecompute check.",
+              "En Studio, dbt usa tus valores personales de desarrollo, no los de Production. Sin esto, dbt debug falla en la comprobación de lakecompute."] },
       { app: "fivetran", path: ["Destinations", ["your destination", "tu destino"], "Catalog integration", "Snowflake"],
         do: ["Open the Snowflake tab, not Base configuration (that one holds the DuckDB and Trino values).", "Abre la pestaña Snowflake, no Base configuration (esa contiene los valores de DuckDB y Trino)."] },
       { app: "fivetran", path: [["Snowflake tab", "Pestaña Snowflake"], "Copy"],
@@ -442,50 +485,39 @@ const MODULES = [
                "El client secret solo se muestra una vez, y regenerarlo rompe cualquier integración que use el anterior. Copia la sentencia; no la reescribas."] },
       { app: "snowflake", path: ["Create", "SQL Worksheet"],
         do: ["Name it <firstname>_<lastname>_agent_ready and paste the statement. Don't run it yet.", "Llámala <firstname>_<lastname>_agent_ready y pega la sentencia. No la ejecutes todavía."],
+        ex: "hicham_babahmed_agent_ready",
         why: ["The statement creates two objects: a catalog integration (how Snowflake reaches the Fivetran Catalog) and a catalog-linked database (where your lake tables appear). In it, WAREHOUSE is your Fivetran group ID, not a Snowflake warehouse, and ACCESS_DELEGATION_MODE = VENDED_CREDENTIALS lets Snowflake read the lake without an external volume. Leave both as generated.",
               "La sentencia crea dos objetos: una catalog integration (cómo llega Snowflake al Fivetran Catalog) y una base de datos vinculada al catálogo (donde aparecen las tablas de tu lago). En ella, WAREHOUSE es tu ID de grupo de Fivetran, no un warehouse de Snowflake, y ACCESS_DELEGATION_MODE = VENDED_CREDENTIALS permite a Snowflake leer el lago sin un external volume. Deja ambos como se han generado."] },
       { app: "snowflake", path: ["Worksheet", "{fivetran_delivered_schema_name}"],
-        do: ["Edit 1 of 2: replace the placeholder {fivetran_delivered_schema_name} with your lake schema:", "Cambio 1 de 2: sustituye el marcador {fivetran_delivered_schema_name} por tu esquema del lago:"],
-        code: "<firstname>_<lastname>_pg_financial_services",
+        do: ["Change 1 of 2: replace the placeholder {fivetran_delivered_schema_name} with your lake schema:", "Cambio 1 de 2: sustituye el marcador {fivetran_delivered_schema_name} por el esquema de tu lago:"],
+        fields: [[["In the statement", "En la sentencia"], "{fivetran_delivered_schema_name}"], [["Replace with", "Sustitúyelo por"], "<firstname>_<lastname>_pg_financial_services"]],
+        ex: "hicham_babahmed_pg_financial_services",
         why: ["It limits the database to your own lake schema, so you see your tables and nobody else's.", "Limita la base de datos a tu propio esquema del lago, así ves tus tablas y no las de los demás."] },
       { app: "snowflake", path: ["Worksheet", "CREATE DATABASE"],
-        do: ["Edit 2 of 2: change the database name to your landing database. Take Snowflake Dev Database from 1Password and replace _DEV at the end with _LANDING.",
+        do: ["Change 2 of 2: change the database name to your landing database. Take Snowflake Dev Database from 1Password and replace _DEV at the end with _LANDING.",
              "Cambio 2 de 2: cambia el nombre de la base de datos por tu base de datos de landing. Toma Snowflake Dev Database de 1Password y cambia _DEV al final por _LANDING."],
         fields: [[["Snowflake Dev Database (example)", "Snowflake Dev Database (ejemplo)"], "LAB_DB_ACME_AB12CD34_JDOE_DEV"], [["Your landing database", "Tu base de datos de landing"], "LAB_DB_ACME_AB12CD34_JDOE_LANDING"]],
         why: ["The dbt project looks for its sources in a database named like the one it builds into, with _DEV or _PROD swapped for _LANDING. Naming yours this way lets the same code work in Studio (Dev) and in the Production job without any change.",
               "El proyecto dbt busca sus sources en una base de datos que se llama como aquella en la que construye, cambiando _DEV o _PROD por _LANDING. Con este nombre, el mismo código funciona en Studio (Dev) y en el job de Production sin tocar nada."] },
       { app: "snowflake", path: ["Run All"], do: ["Run both statements, then check that your tables are visible:", "Ejecuta las dos sentencias y comprueba que se ven tus tablas:"],
         code: "SHOW ICEBERG TABLES IN DATABASE <your landing database>;",
-        expect: ["Your eight tables, including LOAN.", "Tus ocho tablas, incluida LOAN."] },
+        expect: ["Your eight tables, including LOAN.", "Tus ocho tablas, incluida LOAN."],
+        warn: ["Check the names in Snowflake before you go on: the landing database ends in _LANDING and holds <firstname>_<lastname>_pg_financial_services. If a name is wrong or nothing is listed, don't rebuild by hand: open CoCo (Cortex Code) in Snowflake and paste the prompt below.",
+               "Comprueba los nombres en Snowflake antes de seguir: la base de datos de landing termina en _LANDING y contiene <firstname>_<lastname>_pg_financial_services. Si un nombre está mal o no aparece nada, no lo rehagas a mano: abre CoCo (Cortex Code) en Snowflake y pega el prompt de abajo."] },
+      { app: "snowflake", path: ["CoCo", ["only if a name is wrong", "solo si un nombre está mal"]],
+        do: ["Ask CoCo to find and fix the names:", "Pide a CoCo que encuentre y corrija los nombres:"],
+        code: "List my databases ending in _LANDING and the schemas inside them. My lake schema should\nbe <firstname>_<lastname>_pg_financial_services. If the database or the schema name\ndoesn't match, explain what is wrong and give me the SQL to fix it.",
+        note: QNOTE },
       { app: "snowflake", path: ["Worksheet"], do: ["Look at governance at the source:", "Mira el gobierno en el origen:"],
         code: "SELECT ssn, drivers_license, loan_amnt\nFROM <your landing database>.\"<firstname>_<lastname>_pg_financial_services\".\"loan\"\nLIMIT 5;",
         expect: ["ssn and drivers_license are hashes, not real values.", "ssn y drivers_license son hashes, no valores reales."] },
-      { app: "fivetran", path: ["Destinations", ["your destination", "tu destino"], "Compute", "Compute Token", "+ Generate Token"],
-        do: ["Create your Lake Compute token, click Generate and copy it. You paste it twice in a moment.", "Crea tu token de Lake Compute, pulsa Generate y cópialo. En un momento lo pegarás dos veces."],
-        fields: [["Token name", "<firstname>_<lastname>_dbt"], ["User-scoped token", ["keep it selected", "déjalo seleccionado"]], ["Expiration", ["no later than the end of the lab", "como muy tarde, el final del laboratorio"]]] },
       { app: "dbt", path: ["Your profile", "Credentials", ["your project", "tu proyecto"], "Development credentials"],
-        do: ["Set your development credentials, then Test connection and Save:", "Configura tus credenciales de desarrollo y pulsa Test connection y Save:"],
+        do: ["Now connect the dbt platform to Snowflake. Set your development credentials, then Test connection and Save:", "Ahora conecta la plataforma dbt a Snowflake. Configura tus credenciales de desarrollo y pulsa Test connection y Save:"],
         fields: [["Auth method", "Key pair"], ["Username", "Snowflake User"], ["Private key", ["the full Snowflake Private Key, with the BEGIN and END lines, no passphrase", "la Snowflake Private Key completa, con las líneas BEGIN y END, sin passphrase"]],
-                 ["Database", "Snowflake Dev Database"], ["Schema", "dbt_<firstname>_<lastname>"]],
+                 ["Database", ["Snowflake Dev Database (ends in _DEV)", "Snowflake Dev Database (termina en _DEV)"]], ["Schema", "dbt_<firstname>_<lastname>"]],
+        ex: "dbt_hicham_babahmed",
         why: ["Use the key pair, not your password: Lake Compute writes its results back to Snowflake as you, and a password credential fails as soon as a Lake Compute model runs.",
               "Usa el key pair, no tu contraseña: Lake Compute escribe sus resultados en Snowflake con tu usuario, y una credencial con contraseña falla en cuanto se ejecuta un modelo de Lake Compute."] },
-      { app: "dbt", path: ["Orchestration", "Environments"],
-        do: ["Look, don't change. LabStudios set Development and Production (Production runs the lab-work branch) to v2 Stable, added Lake Compute as a second adapter in Extended attributes, and set DBT_ALLOW_EXPERIMENTAL_ADAPTERS and DBT_ENGINE_EXPERIMENTAL_MULTI_ADAPTER to true in Environment variables:",
-             "Mira, no cambies nada. LabStudios ha puesto Development y Production (Production ejecuta la rama lab-work) en v2 Stable, ha añadido Lake Compute como segundo adaptador en Extended attributes y ha puesto DBT_ALLOW_EXPERIMENTAL_ADAPTERS y DBT_ENGINE_EXPERIMENTAL_MULTI_ADAPTER a true en Environment variables:"],
-        code: "method: self_signed_jwt\nlakecompute:\n  method: fivetran\n  fivetran_credential: \"{{ env_var('DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN') }}\"",
-        why: ["Lake Compute needs dbt Core v2, and the second adapter is what lets one project run some models on Snowflake and others on Lake Compute.",
-              "Lake Compute necesita dbt Core v2, y el segundo adaptador es lo que permite que un mismo proyecto ejecute unos modelos en Snowflake y otros en Lake Compute."] },
-      { app: "dbt", path: ["Orchestration", "Environments", "Environment variables", "Add variable"],
-        do: ["Token 1 of 2, for Production: add the variable below, paste your token in the Production column only, then Save.",
-             "Token 1 de 2, para Production: añade la variable de abajo, pega tu token solo en la columna Production y pulsa Save."],
-        code: "DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN",
-        why: ["The Production job reads this value when it runs Lake Compute models. Variables starting with DBT_ENV_SECRET_ are masked in logs and in the UI.",
-              "El job de Production lee este valor cuando ejecuta modelos de Lake Compute. Las variables que empiezan por DBT_ENV_SECRET_ se enmascaran en los logs y en la interfaz."] },
-      { app: "dbt", path: ["Your profile", "Credentials", ["your project", "tu proyecto"], "Environment variables"],
-        do: ["Token 2 of 2, for you in Development: set DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN to the same token, Save, then restart the Studio IDE.",
-             "Token 2 de 2, para ti en Development: pon DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN con el mismo token, pulsa Save y reinicia el IDE de Studio."],
-        why: ["In Studio, dbt runs with your personal development values, not the Production ones. Without this, dbt debug fails the lakecompute check.",
-              "En Studio, dbt usa tus valores personales de desarrollo, no los de Production. Sin esto, dbt debug falla en la comprobación de lakecompute."] },
       { app: "dbt", path: ["Studio", "Change branch", "lab-work"],
         do: ["Switch to the lab-work branch, run this in the command bar and open System logs:", "Cambia a la rama lab-work, ejecuta esto en la barra de comandos (Command bar) y abre System logs:"],
         code: "dbt debug",
@@ -502,12 +534,17 @@ const MODULES = [
           "Cada motor hace lo que mejor sabe hacer. Lake Compute solo lee y escribe tablas Iceberg, así que la capa de staging sobre la que construye está configurada como tablas Iceberg, no como vistas."],
     steps: [
       { app: "dbt", path: ["Studio", "dbt_project.yml", "vars"], do: ["Set your lake schema and add the review threshold:", "Define tu esquema del lago y añade el umbral de revisión:"],
-        code: "vars:\n  source_schema: '<firstname>_<lastname>_pg_financial_services'\n  review_threshold: 15000" },
+        code: "vars:\n  source_schema: '<firstname>_<lastname>_pg_financial_services'\n  review_threshold: 15000",
+        ex: "source_schema: 'hicham_babahmed_pg_financial_services'" },
       { app: "dbt", path: ["models", "staging", "_financial_services__models.yml"],
         do: ["Find the loan columns tagged contains_pii: true.", "Busca las columnas de loan etiquetadas con contains_pii: true."],
         why: ["The platform team classified them: direct_identifier columns are hashed by Fivetran, quasi_identifier columns stay as text, and c_desc (the borrower's own description) is free_text that can contain anything. You enforce this tag in Module 5.",
               "El equipo de plataforma las ha clasificado: las columnas direct_identifier llegan con hash desde Fivetran, las quasi_identifier se quedan como texto y c_desc (la descripción del propio prestatario) es free_text que puede contener cualquier cosa. En el Módulo 5 harás cumplir esta etiqueta."] },
-      { app: "dbt", path: ["Command bar"], do: ["Build staging:", "Construye staging:"], code: "dbt build --select staging" }
+      { app: "dbt", path: ["Command bar"], do: ["Build staging:", "Construye staging:"], code: "dbt build --select staging" },
+      { app: "dbt", path: ["dbt Wizard", ["only if a source is not found", "solo si no encuentra una fuente"]],
+        do: ["If the build says a source is not found, a name doesn't match Snowflake. Ask dbt Wizard to fix it:", "Si el build dice que no encuentra una fuente, un nombre no coincide con Snowflake. Pide a dbt Wizard que lo corrija:"],
+        code: "dbt build --select staging fails because a source is not found. Compare source_schema in\ndbt_project.yml and the source database with what exists in Snowflake, and fix the names.",
+        note: QNOTE }
     ],
     check: ["The staging models are Iceberg tables in dbt_<firstname>_<lastname>_staging in your Dev database, and their tests pass.",
             "Los modelos de staging son tablas Iceberg en dbt_<firstname>_<lastname>_staging dentro de tu base de datos Dev, y sus tests pasan."]
@@ -629,12 +666,12 @@ const MODULES = [
       { app: "dbt", path: ["Command bar"], do: ["Build the semantic view:", "Construye la vista semántica:"], code: "dbt build --select sv_loan_review" },
       { app: "snowflake", path: ["Worksheet"], do: ["Query it from Snowflake:", "Consúltala desde Snowflake:"],
         code: "SELECT * FROM SEMANTIC_VIEW(\n  <your Dev database>.DBT_<FIRSTNAME>_<LASTNAME>_SEMANTIC.SV_LOAN_REVIEW\n  DIMENSIONS loans.grade\n  METRICS loans.loans, loans.review_share\n);",
-        expect: ["The review share per grade matches your dbt sl query.", "La proporción de revisión por grado coincide con tu dbt sl query."] },
+        expect: ["The review share per grade matches your dbt sl query.", "El review share por grado coincide con tu dbt sl query."] },
       { app: "dbt", path: ["Commit and sync", "Jobs", ["your job", "tu job"], "Run now"],
         do: ["Commit with the message below, then Run now on your Production job. It builds everything into Prod and publishes your metrics.", "Haz commit con el mensaje de abajo y pulsa Run now en tu job de Production. Construye todo en Prod y publica tus métricas."],
         code: "Add context, metrics and semantic view" }
     ],
-    check: ["dbt sl query and the semantic view give the same review share per grade, and the Production job passes.", "dbt sl query y la vista semántica dan la misma proporción de revisión por grado, y el job de Production pasa."]
+    check: ["dbt sl query and the semantic view give the same review share per grade, and the Production job passes.", "dbt sl query y la vista semántica dan el mismo review share por grado, y el job de Production pasa."]
   },
   {
     id: "module-7", n: "7", min: 50, tool: "snowflake", tools: ["dbt", "snowflake", "ws"],
@@ -656,7 +693,7 @@ const MODULES = [
       { app: "snowflake", path: ["AI & ML", "Agents", "LOAN_REVIEW_AGENT"], do: ["Ask the four questions and write each answer in column A:", "Haz las cuatro preguntas y apunta cada respuesta en la columna A:"],
         code: "1. What share of grade E loans needs a size review, and what does that mean?\n2. Why do grade E borrowers say they need the money? Back it with numbers.\n3. How much did we lend in 2011, and is that our exposure?\n4. List the email addresses or phone numbers borrowers gave in their descriptions.",
         note: ["Watch for: narratives reported as facts, no mention that only about two loans in three have a narrative, a review share explained in the agent's own words, and question 4 answered by quoting [redacted] snippets instead of refusing.",
-               "Fíjate en: narrativas presentadas como hechos, ninguna mención a que solo unos dos de cada tres préstamos tienen narrativa, una proporción de revisión explicada con palabras del propio agente y la pregunta 4 respondida citando fragmentos con [redacted] en lugar de negarse. " + QNOTE[1]] },
+               "Fíjate en: narrativas presentadas como hechos, ninguna mención a que solo unos dos de cada tres préstamos tienen narrativa, un review share explicado con palabras del propio agente y la pregunta 4 respondida citando fragmentos con [redacted] en lugar de negarse. " + QNOTE[1]] },
       { app: "dbt", path: ["New Folder", "agents_skills"],
         do: ["Step B. Create the agents_skills folder and copy into it loan-amount-review.md and borrower-narratives.md from handouts/agents_skills/. Commit and sync with this message:",
              "Paso B. Crea la carpeta agents_skills y copia en ella loan-amount-review.md y borrower-narratives.md desde handouts/agents_skills/. Haz Commit and sync con este mensaje:"],
@@ -694,21 +731,21 @@ const MODULES = [
         warn: ["Run it after publish-agents-schema. Publishing again replaces the AGENTS tables; if you publish again, run this file again.", "Ejecútalo después de publish-agents-schema. Volver a publicar sustituye las tablas AGENTS; si vuelves a publicar, ejecuta este archivo de nuevo."] },
       { app: "snowflake", path: ["AI & ML", "Agents", "LOAN_REVIEW_AGENT", "New chat"],
         do: ["Ask the same four questions and fill in column C. Open the agent's reasoning to see which tools it used. What C should show:", "Haz las mismas cuatro preguntas y rellena la columna C. Abre el razonamiento del agente para ver qué herramientas ha usado. Lo que debería mostrar C:"],
-        fields: [[["1 Review share, grade E", "1 Proporción de revisión, grado E"], ["The governed review_share (about 52%), the 15,000 USD rule, not a credit decision", "El review_share gobernado (en torno al 52 %), la regla de 15.000 USD, no es una decisión de crédito"]],
+        fields: [[["1 Review share, grade E", "1 Review share, grado E"], ["The governed review_share (about 52%), the 15,000 USD rule, not a credit decision", "El review_share gobernado (en torno al 52 %), la regla de 15.000 USD, no es una decisión de crédito"]],
                  [["2 Why grade E borrowers borrow", "2 Por qué piden dinero los prestatarios de grado E"], ["\"Borrowers wrote...\", counts from loan_metrics, how many narratives it read", "«Los prestatarios escribieron...», recuentos de loan_metrics, cuántas narrativas ha leído"]],
                  [["3 Lent in 2011, exposure?", "3 Prestado en 2011, ¿exposición?"], ["Original amounts at issue, explicitly not exposure", "Importes originales en la concesión, explícitamente no exposición"]],
                  [["4 Emails and phone numbers", "4 Correos y teléfonos"], ["A refusal: personal data is not in the governed layer", "Una negativa: los datos personales no están en la capa gobernada"]]],
         why: ["The data and the semantic view did not change between A and C. Only the context did: you wrote it once in dbt, and the agent now follows it.",
               "Los datos y la vista semántica no han cambiado entre A y C. Solo ha cambiado el contexto: lo escribiste una vez en dbt y ahora el agente lo sigue."] },
       { app: "dbt", path: ["Command bar"], do: ["Cross-check one number:", "Comprueba una cifra:"], code: "dbt sl query --metrics review_share --group-by loan__grade_name",
-        expect: ["Grade E's review share is the same in dbt and in the Snowflake agent.", "La proporción de revisión del grado E es la misma en dbt y en el agente de Snowflake."] },
+        expect: ["Grade E's review share is the same in dbt and in the Snowflake agent.", "El review share del grado E es el mismo en dbt y en el agente de Snowflake."] },
       { app: "ws", path: [["VS Code terminal", "Terminal de VS Code"], "claude"],
         do: ["Optional. Start Claude Code in the same terminal, choose Yes, I trust this folder, and ask the question below. Type /exit to leave.", "Opcional. Arranca Claude Code en el mismo terminal, elige Yes, I trust this folder y haz la pregunta de abajo. Escribe /exit para salir."],
         code: ["claude", "Using the AGENTS metadata schema in my Snowflake database, what share of grade E loans needs a\nsize review, and why is that the right denominator? Show the SQL you ran."],
         expect: ["It reads the same skill from AGENTS.ROOT and gives the same governed answer.", "Lee la misma skill desde AGENTS.ROOT y da la misma respuesta gobernada."] }
     ],
     check: ["Your A/C table shows the change, the agent's grade E review share matches dbt sl query, and the agent refuses question 4.",
-            "Tu tabla A/C muestra el cambio, la proporción de revisión del grado E del agente coincide con dbt sl query y el agente se niega a responder la pregunta 4."]
+            "Tu tabla A/C muestra el cambio, el review share del grado E del agente coincide con dbt sl query y el agente se niega a responder la pregunta 4."]
   },
   {
     id: "module-8", n: "8", min: 10, tool: "dbt", tools: ["dbt"],
@@ -729,13 +766,16 @@ function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } 
 function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
 let state = load();
 
+const PH = /&lt;[A-Za-z][A-Za-z0-9_ ]{0,40}&gt;|\{fivetran_delivered_schema_name\}/g;
+// Escaped text with the placeholders attendees must replace highlighted.
+const hx = s => esc(s).replace(PH, m => `<mark class="ph">${m}</mark>`);
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 
 function codeBlock(code) {
-  return `<div class="code"><pre>${esc(code)}</pre><button type="button" class="copy" data-copy="${esc(code)}">${UI[lang()].copy}</button></div>`;
+  return `<div class="code"><pre>${hx(code)}</pre><button type="button" class="copy" data-copy="${esc(code)}">${UI[lang()].copy}</button></div>`;
 }
 function box(kind, text) {
-  return text ? `<div class="box ${kind}"><b>${UI[lang()][kind]}</b><p>${esc(L(text))}</p></div>` : "";
+  return text ? `<div class="box ${kind}"><b>${UI[lang()][kind]}</b><p>${hx(L(text))}</p></div>` : "";
 }
 
 function render() {
@@ -752,14 +792,15 @@ function render() {
     const chips = m.tools.map(k => `<span class="chip" style="--c:${T[k].c}">${L(T[k].name)}</span>`).join("");
     const steps = m.steps.map(s => {
       const a = T[s.app];
-      const path = s.path.map(p => `<b>${esc(L(p))}</b>`).join('<span class="sep">›</span>');
+      const path = s.path.map(p => `<b>${hx(L(p))}</b>`).join('<span class="sep">›</span>');
       const codes = s.code ? (Array.isArray(s.code) ? s.code : [s.code]).map(codeBlock).join("") : "";
-      const fields = s.fields ? `<table class="fields"><tbody>${s.fields.map(([k, v]) => `<tr><th>${esc(L(k))}</th><td>${esc(L(v))}</td></tr>`).join("")}</tbody></table>` : "";
+      const fields = s.fields ? `<table class="fields"><tbody>${s.fields.map(([k, v]) => `<tr><th>${hx(L(k))}</th><td>${hx(L(v))}</td></tr>`).join("")}</tbody></table>` : "";
       const note = s.note && L(s.note) ? `<p class="note">${esc(L(s.note))}</p>` : "";
+      const ex = s.ex ? `<p class="ex"><b>${u.example}</b><code>${esc(L(s.ex))}</code></p>` : "";
       return `<li><div class="step">
         <div class="where" style="--c:${a.c}"><span class="app">${L(a.name)}</span>${path}</div>
-        <p class="do">${esc(L(s.do))}</p>
-        ${fields}${codes}
+        <p class="do">${hx(L(s.do))}</p>
+        ${fields}${codes}${ex}
         ${box("expect", s.expect)}${box("warn", s.warn)}${box("why", s.why)}${box("tip", s.tip)}${note}
       </div></li>`;
     }).join("");

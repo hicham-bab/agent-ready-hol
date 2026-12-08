@@ -63,6 +63,8 @@ blockquote.callout.why p:first-child strong:first-child { color:#0f8b7d; }
 blockquote.callout.warn p:first-child strong:first-child { color:#e5533d; }
 @media (prefers-color-scheme: dark) { blockquote.callout.why { border-left-color:#3cc7b4; } blockquote.callout.why p:first-child strong:first-child { color:#3cc7b4; } blockquote.callout.warn { border-left-color:#ff7a63; } blockquote.callout.warn p:first-child strong:first-child { color:#ff7a63; } }
 li > .code, li > blockquote { margin-top:10px; }
+mark.ph { background:#fff1a8; color:#5a4300; border-radius:3px; padding:0 2px; box-shadow:inset 0 -1px 0 #e0b400; }
+@media (prefers-color-scheme: dark) { mark.ph { background:#4a3d00; color:#ffe680; box-shadow:inset 0 -1px 0 #b38f00; } }
 </style>
 </head>
 <body>
@@ -219,6 +221,59 @@ project and your own GitHub repository already exist.</li>
 </table></div>
 <p>Keep the link open in its own tab. Never paste a password, key or token into a file, a
 commit, a chat or a prompt.</p>
+<h3 id="your-names-in-this-lab">Your names in this lab</h3>
+<p>Every value in <code><mark class="ph">&lt;angle brackets&gt;</mark></code> is a placeholder, highlighted in yellow on this page. Replace
+it, brackets included, with your own value. Never paste a placeholder as it is: if you copy a
+block that contains one, edit it before you run it.</p>
+<p>Your names are built from your first and last name: lowercase, no spaces, no accents, an
+underscore in between. Ana Muñoz becomes <code>ana_munoz</code>. If you have a compound name, choose one
+form and use it everywhere.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Rule</th>
+<th>Example for Hicham Babahmed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code></td>
+<td>your name, as above</td>
+<td><code>hicham_babahmed</code></td>
+</tr>
+<tr>
+<td><code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg</code></td>
+<td>Fivetran schema prefix (1.2)</td>
+<td><code>hicham_babahmed_pg</code></td>
+</tr>
+<tr>
+<td><code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code></td>
+<td>your lake schema, created by Fivetran</td>
+<td><code>hicham_babahmed_pg_financial_services</code></td>
+</tr>
+<tr>
+<td><code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code></td>
+<td>your dbt Dev schema (2.4)</td>
+<td><code>dbt_hicham_babahmed</code></td>
+</tr>
+<tr>
+<td><code><mark class="ph">&lt;your landing database&gt;</mark></code></td>
+<td><strong>Snowflake Dev Database</strong> with <code>_DEV</code> changed to <code>_LANDING</code> (2.3)</td>
+<td><code>LAB_DB_ACME_AB12CD34_JDOE_LANDING</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="callout warn">
+<p><strong>Watch out:</strong> the Fivetran schema prefix can't be changed after the connection is created,
+and every later step reuses it. Type it once, check it, then copy it from there.</p>
+</blockquote>
+<blockquote class="callout tip">
+<p><strong>Good to know:</strong> the names must be right in Snowflake. If one is wrong (a database or schema
+is not found, or a query returns nothing), don't recreate objects by hand. Ask <strong>CoCo</strong>
+(Cortex Code, in Snowflake) to list what exists and fix the SQL, and ask <strong>dbt Wizard</strong> to
+fix the names on the dbt side. Module 2 and Module 3 give you the prompts.</p>
+</blockquote>
 <h3 id="sign-in">Sign in</h3>
 <ol>
 <li><strong>Fivetran:</strong> log in at <code>https://fivetran.com/login</code> and switch to the
@@ -278,8 +333,9 @@ Access, Fivetran Catalog Access, Bucket Region Test), then <strong>View Destinat
 your destination.</p>
 </li>
 <li>
-<p><strong>Destination schema prefix:</strong> <code>&lt;firstname&gt;_&lt;lastname&gt;_pg</code>. Write it down: your lake
-schema will be <code>&lt;firstname&gt;_&lt;lastname&gt;_pg_financial_services</code>.</p>
+<p><strong>Destination schema prefix:</strong> <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg</code>, for example <code>hicham_babahmed_pg</code>.
+Write it down: your lake schema will be <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code>
+(<code>hicham_babahmed_pg_financial_services</code>).</p>
 </li>
 <li>
 <p><strong>Connection method:</strong> Connect directly.</p>
@@ -312,11 +368,58 @@ columns.</p>
 </li>
 </ol>
 <p><strong>Checkpoint:</strong> the initial sync completes. Fivetran wrote each table as Parquet with Iceberg
-metadata under <code>s3://&lt;S3 Bucket&gt;/&lt;S3 Prefix Path&gt;/&lt;firstname&gt;_&lt;lastname&gt;_pg_financial_services/</code>.</p>
+metadata under <code>s3://<mark class="ph">&lt;S3 Bucket&gt;</mark>/<mark class="ph">&lt;S3 Prefix Path&gt;</mark>/<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services/</code>.</p>
 <hr />
 <h2 id="module-2-connect-the-lake-20-min">Module 2: Connect the lake (20 min)</h2>
-<h3 id="21-snowflake-reads-your-lake">2.1 Snowflake reads your lake</h3>
-<p>Fivetran generates the SQL that lets Snowflake read your lake. You copy it, adjust two names
+<p>The order matters. First you create your Lake Compute token and store it in the dbt platform,
+then you let Snowflake read your lake, and only then you set your dbt credentials.</p>
+<blockquote class="callout why">
+<p><strong>Why:</strong> your project's connection settings read the token from the variable
+<code>DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN</code>. If the variable doesn't exist yet, the connection
+test and <code>dbt debug</code> fail on the lakecompute check.</p>
+</blockquote>
+<h3 id="21-your-lake-compute-token">2.1 Your Lake Compute token</h3>
+<ol>
+<li>In Fivetran, open your destination → <strong>Compute</strong> tab → <strong>Compute Token → + Generate Token</strong>.</li>
+<li><strong>Token name:</strong> <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_dbt</code>, for example <code>hicham_babahmed_dbt</code>. Keep
+<strong>User-scoped token</strong>. Set an <strong>Expiration</strong> no later than the end of the lab.</li>
+<li><strong>Generate</strong> and copy the token. You paste it twice in 2.2, in the next few minutes.</li>
+</ol>
+<h3 id="22-store-the-token-in-the-dbt-platform">2.2 Store the token in the dbt platform</h3>
+<ol>
+<li>
+<p>Look, don't change: <strong>Orchestration → Environments</strong>. LabStudios set <strong>Development</strong> and
+<strong>Production</strong> (Production runs the <code>lab-work</code> branch) to <strong>v2 Stable</strong> (dbt Core v2, which
+Lake Compute needs), added Lake Compute as a second adapter in <strong>Extended attributes</strong>:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-yaml">method: self_signed_jwt
+lakecompute:
+  method: fivetran
+  fivetran_credential: &quot;{{ env_var(&#x27;DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN&#x27;) }}&quot;</code></pre></div>
+<p>and set <code>DBT_ALLOW_EXPERIMENTAL_ADAPTERS</code> and <code>DBT_ENGINE_EXPERIMENTAL_MULTI_ADAPTER</code> to
+<code>true</code> in <strong>Environment variables</strong>. The last line above is the one that needs your token.</p>
+</li>
+<li>
+<p><strong>Add your token for Production.</strong> Still in <strong>Orchestration → Environments</strong>, open
+<strong>Environment variables → Add variable</strong>. Name, exactly as written:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN</code></pre></div>
+<p>Paste your token in the <strong>Production</strong> column only, then <strong>Save</strong>.</p>
+<blockquote class="callout why">
+<p><strong>Why:</strong> the Production job reads this value when it runs Lake Compute models. Variables
+starting with <code>DBT_ENV_SECRET_</code> are masked in logs and in the UI.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Add the same token for yourself in Development.</strong> <strong>Your profile → Credentials →</strong> your
+project <strong>→ Environment variables</strong>: set <code>DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN</code> to the same
+token, then <strong>Save</strong>. If Studio is already open, restart the IDE.</p>
+<blockquote class="callout why">
+<p><strong>Why:</strong> in Studio, dbt runs with your personal development values, not the Production
+ones. Without this override, <code>dbt debug</code> fails the lakecompute check.</p>
+</blockquote>
+</li>
+</ol>
+<h3 id="23-snowflake-reads-your-lake">2.3 Snowflake reads your lake</h3>
+<p>Fivetran generates the SQL that lets Snowflake read your lake. You copy it, change two names
 and run it.</p>
 <ol>
 <li>
@@ -331,8 +434,8 @@ any integration that uses the old one. Copy the statement; don't retype it.</p>
 </blockquote>
 </li>
 <li>
-<p>In Snowflake, <strong>Create → SQL Worksheet</strong>, name it <code>&lt;firstname&gt;_&lt;lastname&gt;_agent_ready</code> and
-paste the statement. Don't run it yet.</p>
+<p>In Snowflake, <strong>Create → SQL Worksheet</strong>, name it <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_agent_ready</code>
+(for example <code>hicham_babahmed_agent_ready</code>) and paste the statement. Don't run it yet.</p>
 <blockquote class="callout why">
 <p><strong>Why:</strong> the statement creates two objects: a <strong>catalog integration</strong> (how Snowflake
 reaches the Fivetran Catalog) and a <strong>catalog-linked database</strong> (where your lake tables
@@ -342,19 +445,47 @@ external volume. Leave both as generated.</p>
 </blockquote>
 </li>
 <li>
-<p><strong>Edit the schema name.</strong> Replace <code>{fivetran_delivered_schema_name}</code> with your lake schema
-from Module 1:</p>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">&lt;firstname&gt;_&lt;lastname&gt;_pg_financial_services</code></pre></div>
+<p><strong>Change 1 of 2, the schema name.</strong> Replace <code><mark class="ph">{fivetran_delivered_schema_name}</mark></code> with your
+lake schema from Module 1:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>In the statement</th>
+<th>Replace with</th>
+<th>Example for Hicham Babahmed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><mark class="ph">{fivetran_delivered_schema_name}</mark></code></td>
+<td><code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code></td>
+<td><code>hicham_babahmed_pg_financial_services</code></td>
+</tr>
+</tbody>
+</table></div>
 <blockquote class="callout why">
 <p><strong>Why:</strong> it limits the database to your own lake schema, so you see your tables and
 nobody else's.</p>
 </blockquote>
 </li>
 <li>
-<p><strong>Edit the database name.</strong> In the <code>CREATE DATABASE</code> line, change the database name to
-your <strong>landing database</strong>: copy <strong>Snowflake Dev Database</strong> from 1Password and replace
-<code>_DEV</code> at the end with <code>_LANDING</code>. For example, <code>LAB_DB_ACME_AB12CD34_JDOE_DEV</code> becomes:</p>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">LAB_DB_ACME_AB12CD34_JDOE_LANDING</code></pre></div>
+<p><strong>Change 2 of 2, the database name.</strong> In the <code>CREATE DATABASE</code> line, change the database
+name to your <strong>landing database</strong>: copy <strong>Snowflake Dev Database</strong> from 1Password and
+replace <code>_DEV</code> at the end with <code>_LANDING</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>1Password: Snowflake Dev Database</th>
+<th>Your landing database</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LAB_DB_ACME_AB12CD34_JDOE_DEV</code> (example)</td>
+<td><code>LAB_DB_ACME_AB12CD34_JDOE_LANDING</code></td>
+</tr>
+</tbody>
+</table></div>
 <blockquote class="callout why">
 <p><strong>Why:</strong> the dbt project looks for its sources in a database named like the one it
 builds into, with <code>_DEV</code> or <code>_PROD</code> swapped for <code>_LANDING</code>. Naming yours this way lets
@@ -363,65 +494,70 @@ the same code work in Studio (Dev) and in the Production job without any change.
 </li>
 <li>
 <p>Run both statements (<strong>Run All</strong>), then check that your tables are visible:</p>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-sql">SHOW ICEBERG TABLES IN DATABASE &lt;your landing database&gt;;</code></pre></div>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-sql">SHOW ICEBERG TABLES IN DATABASE <mark class="ph">&lt;your landing database&gt;</mark>;</code></pre></div>
 <p>Your eight tables, including <code>LOAN</code>, are listed.</p>
+<blockquote class="callout warn">
+<p><strong>Watch out:</strong> check the names in Snowflake now, before you go on: your landing
+database ends in <code>_LANDING</code> and holds the schema <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code>.
+If a name is wrong or nothing is listed, don't rebuild by hand. Open <strong>CoCo</strong> (Cortex
+Code) in Snowflake and ask it to find and fix the names:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">List my databases ending in _LANDING and the schemas inside them. My lake schema should
+be <mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services. If the database or the schema name
+doesn&#x27;t match, explain what is wrong and give me the SQL to fix it.</code></pre></div>
+</blockquote>
 </li>
 <li>
 <p>Look at governance at the source:</p>
 <div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-sql">SELECT ssn, drivers_license, loan_amnt
-FROM &lt;your landing database&gt;.&quot;&lt;firstname&gt;_&lt;lastname&gt;_pg_financial_services&quot;.&quot;loan&quot;
+FROM <mark class="ph">&lt;your landing database&gt;</mark>.&quot;<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services&quot;.&quot;loan&quot;
 LIMIT 5;</code></pre></div>
 <p><code>ssn</code> and <code>drivers_license</code> are hashes, not real values.</p>
 </li>
 </ol>
-<h3 id="22-your-lake-compute-token">2.2 Your Lake Compute token</h3>
-<ol>
-<li>In Fivetran, open your destination → <strong>Compute</strong> tab → <strong>Compute Token → + Generate Token</strong>.</li>
-<li><strong>Token name:</strong> <code>&lt;firstname&gt;_&lt;lastname&gt;_dbt</code>. Keep <strong>User-scoped token</strong>. Set an
-<strong>Expiration</strong> no later than the end of the lab.</li>
-<li><strong>Generate</strong> and copy the token. Keep it somewhere private until step 2.3.</li>
-</ol>
-<h3 id="23-the-dbt-platform">2.3 The dbt platform</h3>
+<h3 id="24-connect-the-dbt-platform-to-snowflake">2.4 Connect the dbt platform to Snowflake</h3>
 <ol>
 <li>
-<p><strong>Your profile → Credentials →</strong> your project. Set the <strong>Development credentials</strong>:
-<strong>Auth method</strong> Key pair, <strong>Username</strong> = <strong>Snowflake User</strong>, <strong>Private key</strong> = the full
-<strong>Snowflake Private Key</strong> (with the <code>BEGIN</code> and <code>END</code> lines, no passphrase),
-<strong>Database</strong> = <strong>Snowflake Dev Database</strong>, <strong>Schema</strong> = <code>dbt_&lt;firstname&gt;_&lt;lastname&gt;</code>.
-<strong>Test connection</strong>, then <strong>Save</strong>.</p>
+<p><strong>Your profile → Credentials →</strong> your project. Set the <strong>Development credentials</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Example for Hicham Babahmed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auth method</strong></td>
+<td>Key pair</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Username</strong></td>
+<td><strong>Snowflake User</strong> from 1Password</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Private key</strong></td>
+<td>the full <strong>Snowflake Private Key</strong>, with the <code>BEGIN</code> and <code>END</code> lines, no passphrase</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Database</strong></td>
+<td><strong>Snowflake Dev Database</strong> (ends in <code>_DEV</code>)</td>
+<td><code>LAB_DB_ACME_AB12CD34_JDOE_DEV</code></td>
+</tr>
+<tr>
+<td><strong>Schema</strong></td>
+<td><code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code></td>
+<td><code>dbt_hicham_babahmed</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Test connection</strong>, then <strong>Save</strong>.</p>
 <blockquote class="callout why">
 <p><strong>Why:</strong> use the key pair, not your password. Lake Compute writes its results back to Snowflake
 as you, and a password credential fails as soon as a Lake Compute model runs.</p>
-</blockquote>
-</li>
-<li>
-<p>Look, don't change: <strong>Orchestration → Environments</strong>. LabStudios set <strong>Development</strong> and
-<strong>Production</strong> (Production runs the <code>lab-work</code> branch) to <strong>v2 Stable</strong> (dbt Core v2, which
-Lake Compute needs), added Lake Compute as a second adapter in <strong>Extended attributes</strong>:</p>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-yaml">method: self_signed_jwt
-lakecompute:
-  method: fivetran
-  fivetran_credential: &quot;{{ env_var(&#x27;DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN&#x27;) }}&quot;</code></pre></div>
-<p>and set <code>DBT_ALLOW_EXPERIMENTAL_ADAPTERS</code> and <code>DBT_ENGINE_EXPERIMENTAL_MULTI_ADAPTER</code> to
-<code>true</code> in <strong>Environment variables</strong>.</p>
-</li>
-<li>
-<p><strong>Add your token for Production.</strong> Still in <strong>Orchestration → Environments</strong>, open
-<strong>Environment variables → Add variable</strong>. Name:</p>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN</code></pre></div>
-<p>Paste your token in the <strong>Production</strong> column only, then <strong>Save</strong>.</p>
-<blockquote class="callout why">
-<p><strong>Why:</strong> the Production job reads this value when it runs Lake Compute models. Variables
-starting with <code>DBT_ENV_SECRET_</code> are masked in logs and in the UI.</p>
-</blockquote>
-</li>
-<li>
-<p><strong>Add the same token for yourself in Development.</strong> <strong>Your profile → Credentials →</strong> your
-project <strong>→ Environment variables</strong>: set <code>DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN</code> to the same
-token, <strong>Save</strong>, then restart the Studio IDE.</p>
-<blockquote class="callout why">
-<p><strong>Why:</strong> in Studio, dbt runs with your personal development values, not the Production
-ones. Without this override, <code>dbt debug</code> fails the lakecompute check.</p>
 </blockquote>
 </li>
 <li>
@@ -461,8 +597,17 @@ connection, MDLS write and read-back, Snowflake propagation. The log ends with
 already configured as Iceberg tables, not views.</p>
 <ol>
 <li>
-<p>Open <code>dbt_project.yml</code>. Under <code>vars</code>, set <code>source_schema</code> to
-<code>&lt;firstname&gt;_&lt;lastname&gt;_pg_financial_services</code> and add <code>review_threshold: 15000</code>.</p>
+<p>Open <code>dbt_project.yml</code>. Under <code>vars</code>, set <code>source_schema</code> to your lake schema and add
+<code>review_threshold: 15000</code>. For Hicham Babahmed:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-yaml">vars:
+  source_schema: &#x27;hicham_babahmed_pg_financial_services&#x27;
+  review_threshold: 15000</code></pre></div>
+<blockquote class="callout tip">
+<p><strong>Good to know:</strong> if the build says a source is not found, the name in <code>source_schema</code> or
+your landing database doesn't match Snowflake. Ask dbt Wizard:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">dbt build --select staging fails because a source is not found. Compare source_schema in
+dbt_project.yml and the source database with what exists in Snowflake, and fix the names.</code></pre></div>
+</blockquote>
 </li>
 <li>
 <p>Open <code>models/staging/_financial_services__models.yml</code> and find the <code>loan</code> columns tagged
@@ -476,7 +621,7 @@ in Module 5.</p>
 <div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt build --select staging</code></pre></div>
 </li>
 </ol>
-<p><strong>Checkpoint:</strong> the staging models are Iceberg tables in <code>dbt_&lt;firstname&gt;_&lt;lastname&gt;_staging</code>
+<p><strong>Checkpoint:</strong> the staging models are Iceberg tables in <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_staging</code>
 in your Dev database, and their key tests pass.</p>
 <hr />
 <h2 id="module-4-build-the-marts-on-lake-compute-with-dbt-wizard-35-min">Module 4: Build the marts on Lake Compute with dbt Wizard (35 min)</h2>
@@ -563,8 +708,8 @@ personal-data column in the fact. Ask Wizard to fix anything before it edits.</l
 <h3 id="43-build-and-check">4.3 Build and check</h3>
 <div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt ls --select +mart_loan_review_summary --resource-type model --output json --output-keys name database schema alias
 dbt build --select +mart_loan_review_summary</code></pre></div>
-<p>Every model targets your Dev database: staging in <code>dbt_&lt;firstname&gt;_&lt;lastname&gt;_staging</code>, marts
-in <code>dbt_&lt;firstname&gt;_&lt;lastname&gt;</code>. Fix failures in the model, never by deleting a test. Wizard
+<p>Every model targets your Dev database: staging in <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_staging</code>, marts
+in <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code>. Fix failures in the model, never by deleting a test. Wizard
 can help you read a failing test.</p>
 <p>Record the aggregate:</p>
 <div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt show --inline &quot;select sum(loan_count) as loans, sum(measured_count) as measured, sum(missing_amount_count) as missing, sum(review_count) as flagged from {{ ref(&#x27;mart_loan_review_summary&#x27;) }}&quot; --limit 1</code></pre></div>
@@ -701,7 +846,7 @@ dbt show --inline &quot;select count(*) as narratives, count_if(was_redacted) as
 </li>
 <li>
 <p><strong>Orchestration → Jobs → Create job → Deploy job</strong>. Name
-<code>loan_review_&lt;firstname&gt;_&lt;lastname&gt;</code>, environment <strong>Production</strong>, command:</p>
+<code>loan_review_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code>, environment <strong>Production</strong>, command:</p>
 <div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt build</code></pre></div>
 <p>Turn off every trigger, <strong>Save</strong>, <strong>Run now</strong>.</p>
 <blockquote class="callout tip">
@@ -804,7 +949,7 @@ It starts with:</p>
 <p>Build it and query it from Snowflake:</p>
 <div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt build --select sv_loan_review</code></pre></div>
 <div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-sql">SELECT * FROM SEMANTIC_VIEW(
-  &lt;your Dev database&gt;.DBT_&lt;FIRSTNAME&gt;_&lt;LASTNAME&gt;_SEMANTIC.SV_LOAN_REVIEW
+  <mark class="ph">&lt;your Dev database&gt;</mark>.DBT_<mark class="ph">&lt;FIRSTNAME&gt;</mark>_<mark class="ph">&lt;LASTNAME&gt;</mark>_SEMANTIC.SV_LOAN_REVIEW
   DIMENSIONS loans.grade
   METRICS loans.loans, loans.review_share
 );</code></pre></div>
@@ -855,8 +1000,8 @@ USD size-review definition, and a refusal to return personal data.</p>
 <h3 id="72-step-a-a-cortex-agent-without-the-agents-schema-10-min">7.2 Step A: a Cortex Agent without the Agents Schema (10 min)</h3>
 <ol>
 <li>In Snowsight, open a new SQL worksheet. Paste
-<code>handouts/snowflake/agent_v1_without_context.sql</code> from your project, replace <code>&lt;PROD_DB&gt;</code>
-with your <strong>Snowflake Prod Database</strong> and <code>&lt;WAREHOUSE&gt;</code> with your <strong>Snowflake Warehouse</strong>,
+<code>handouts/snowflake/agent_v1_without_context.sql</code> from your project, replace <code><mark class="ph">&lt;PROD_DB&gt;</mark></code>
+with your <strong>Snowflake Prod Database</strong> and <code><mark class="ph">&lt;WAREHOUSE&gt;</mark></code> with your <strong>Snowflake Warehouse</strong>,
 and run it. It creates a Cortex Search service over your redacted narratives and an agent
 with two tools: <code>loan_metrics</code> (your semantic view) and <code>borrower_narratives</code>. The search
 service takes a minute to index.</li>
@@ -888,7 +1033,7 @@ editor; if paste does nothing, press <strong>CTRL + ALT + SHIFT</strong> for the
 </li>
 <li>
 <p><strong>Your project:</strong></p>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">cd ~ &amp;&amp; &lt;paste your Git Clone Command&gt;
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">cd ~ &amp;&amp; <mark class="ph">&lt;paste your Git Clone Command&gt;</mark>
 cd ~/lab-dbt &amp;&amp; git switch lab-work &amp;&amp; git pull
 code ~/lab-dbt</code></pre></div>
 <p>If VS Code asks for a keyring password, click <strong>Cancel</strong>; if it asks whether you trust the
@@ -912,7 +1057,7 @@ export SNOWFLAKE_DEFAULT_CONNECTION_NAME=lab_prod</code></pre></div>
 <p><strong>Publish:</strong></p>
 <div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbtf deps
 publish-agents-schema --target prod</code></pre></div>
-<p>It ends with <code>published to the AGENTS schema of &lt;your Prod database&gt;</code> and counts models,
+<p>It ends with <code>published to the AGENTS schema of <mark class="ph">&lt;your Prod database&gt;</mark></code> and counts models,
 columns and <code>skills: 2 skills</code>.</p>
 </li>
 <li>
@@ -927,7 +1072,7 @@ snow sql -q &quot;select column_name, description from AGENTS.DBT_COLUMN where m
 <ol>
 <li>
 <p>In Snowsight, paste <code>handouts/snowflake/agent_v2_with_agents_schema.sql</code>, replace
-<code>&lt;PROD_DB&gt;</code> and <code>&lt;WAREHOUSE&gt;</code>, and run it. It adds a Cortex Search service over the <code>AGENTS</code>
+<code><mark class="ph">&lt;PROD_DB&gt;</mark></code> and <code><mark class="ph">&lt;WAREHOUSE&gt;</mark></code>, and run it. It adds a Cortex Search service over the <code>AGENTS</code>
 schema and replaces the agent with three tools, plus one instruction: read the skills and
 definitions before answering.</p>
 <blockquote class="callout warn">
@@ -1058,11 +1203,11 @@ dct init skills</code></pre></div>
 <li>
 <p><strong>Point dbt Charts at your Production marts</strong> (values from 1Password; the account is the
 part of your <strong>Snowflake Hostname</strong> before <code>.snowflakecomputing.com</code>):</p>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">export SNOWFLAKE_ACCOUNT=&lt;account&gt;
-export SNOWFLAKE_USER=&lt;Snowflake User&gt;
-export SNOWFLAKE_ROLE=&lt;Snowflake Role&gt;
-export SNOWFLAKE_WAREHOUSE=&lt;Snowflake Warehouse&gt;
-export SNOWFLAKE_PROD_DATABASE=&lt;Snowflake Prod Database&gt;
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">export SNOWFLAKE_ACCOUNT=<mark class="ph">&lt;account&gt;</mark>
+export SNOWFLAKE_USER=<mark class="ph">&lt;Snowflake User&gt;</mark>
+export SNOWFLAKE_ROLE=<mark class="ph">&lt;Snowflake Role&gt;</mark>
+export SNOWFLAKE_WAREHOUSE=<mark class="ph">&lt;Snowflake Warehouse&gt;</mark>
+export SNOWFLAKE_PROD_DATABASE=<mark class="ph">&lt;Snowflake Prod Database&gt;</mark>
 export SNOWFLAKE_PRIVATE_KEY_PATH=~/.dbt/snowflake_key.p8
 dct query prod &quot;select count(*) from fct_loan_observations&quot;</code></pre></div>
 <p>The count matches your Production aggregate. dbt Charts reads Snowflake: Lake Compute built
@@ -1107,7 +1252,7 @@ Production aggregate.</p>
 <tr>
 <td><code>SHOW ICEBERG TABLES</code> returns nothing</td>
 <td>Namespace in the catalog integration doesn't match</td>
-<td>It is <code>&lt;firstname&gt;_&lt;lastname&gt;_pg_financial_services</code></td>
+<td>It is <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code></td>
 </tr>
 <tr>
 <td>A source is not found</td>
@@ -1145,14 +1290,19 @@ Production aggregate.</p>
 <td>Recreate the landing database with <code>ALLOWED_NAMESPACES</code> set to your namespace</td>
 </tr>
 <tr>
+<td>A database or schema name is wrong in Snowflake</td>
+<td>A typo in a placeholder, or a placeholder pasted as is</td>
+<td>Ask CoCo in Snowflake to list what exists and fix the SQL (2.3, step 6); ask dbt Wizard to fix <code>source_schema</code> (Module 3)</td>
+</tr>
+<tr>
 <td><code>dbt debug</code> fails the lakecompute test</td>
 <td>Token variable missing in Development</td>
-<td>Set your personal override (2.3, step 4), restart the IDE</td>
+<td>Set your personal override (2.2, step 3), restart the IDE</td>
 </tr>
 <tr>
 <td>Production job can't reach Lake Compute</td>
 <td>No Production value for the token</td>
-<td>Set it in the Production column (2.3, step 3)</td>
+<td>Set it in the Production column (2.2, step 2)</td>
 </tr>
 <tr>
 <td><code>dbt debug</code> fails Snowflake propagation</td>
@@ -1408,6 +1558,59 @@ proyecto dbt y tu propio repositorio de GitHub ya existen.</li>
 </table></div>
 <p>Mantén el enlace abierto en su propia pestaña. Nunca pegues una contraseña, clave o token en un
 archivo, un commit, un chat o un prompt.</p>
+<h3 id="tus-nombres-en-este-laboratorio-es">Tus nombres en este laboratorio</h3>
+<p>Todo valor entre <code><mark class="ph">&lt;corchetes angulares&gt;</mark></code> es un marcador, resaltado en amarillo en esta página.
+Sustitúyelo, corchetes incluidos, por tu propio valor. No pegues nunca un marcador tal cual: si
+copias un bloque que contiene uno, edítalo antes de ejecutarlo.</p>
+<p>Tus nombres se forman con tu nombre y tu apellido: en minúsculas, sin espacios, sin tildes y con
+un guion bajo entre ambos. Ana Muñoz pasa a ser <code>ana_munoz</code>. Si tienes un nombre o un apellido
+compuesto, elige una forma y úsala en todas partes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ves</th>
+<th>Regla</th>
+<th>Ejemplo para Hicham Babahmed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code></td>
+<td>tu nombre, como arriba</td>
+<td><code>hicham_babahmed</code></td>
+</tr>
+<tr>
+<td><code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg</code></td>
+<td>prefijo de esquema de Fivetran (1.2)</td>
+<td><code>hicham_babahmed_pg</code></td>
+</tr>
+<tr>
+<td><code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code></td>
+<td>el esquema de tu lago, lo crea Fivetran</td>
+<td><code>hicham_babahmed_pg_financial_services</code></td>
+</tr>
+<tr>
+<td><code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code></td>
+<td>tu esquema Dev de dbt (2.4)</td>
+<td><code>dbt_hicham_babahmed</code></td>
+</tr>
+<tr>
+<td><code><mark class="ph">&lt;your landing database&gt;</mark></code></td>
+<td><strong>Snowflake Dev Database</strong> cambiando <code>_DEV</code> por <code>_LANDING</code> (2.3)</td>
+<td><code>LAB_DB_ACME_AB12CD34_JDOE_LANDING</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="callout warn">
+<p><strong>Cuidado:</strong> el prefijo de esquema de Fivetran no se puede cambiar una vez creada la conexión,
+y todos los pasos siguientes lo reutilizan. Escríbelo una vez, revísalo y cópialo desde ahí.</p>
+</blockquote>
+<blockquote class="callout tip">
+<p><strong>Conviene saber:</strong> los nombres tienen que ser correctos en Snowflake. Si alguno está mal (no se
+encuentra una base de datos o un esquema, o una consulta no devuelve nada), no rehagas los objetos
+a mano. Pide a <strong>CoCo</strong> (Cortex Code, en Snowflake) que liste lo que existe y corrija el SQL, y
+pide a <strong>dbt Wizard</strong> que corrija los nombres en el lado de dbt. Los Módulos 2 y 3 te dan los prompts.</p>
+</blockquote>
 <h3 id="inicia-sesion-es">Inicia sesión</h3>
 <ol>
 <li><strong>Fivetran:</strong> inicia sesión en <code>https://fivetran.com/login</code> y cambia a la cuenta
@@ -1467,8 +1670,9 @@ Access, Fivetran Catalog Access, Bucket Region Test) y, después, <strong>View D
 tu destino.</p>
 </li>
 <li>
-<p><strong>Destination schema prefix:</strong> <code>&lt;firstname&gt;_&lt;lastname&gt;_pg</code>. Anótalo: el esquema de tu lago
-será <code>&lt;firstname&gt;_&lt;lastname&gt;_pg_financial_services</code>.</p>
+<p><strong>Destination schema prefix:</strong> <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg</code>, por ejemplo <code>hicham_babahmed_pg</code>.
+Anótalo: el esquema de tu lago será <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code>
+(<code>hicham_babahmed_pg_financial_services</code>).</p>
 </li>
 <li>
 <p><strong>Connection method:</strong> Connect directly.</p>
@@ -1501,11 +1705,58 @@ columnas.</p>
 </li>
 </ol>
 <p><strong>Punto de control:</strong> la sincronización inicial termina. Fivetran escribió cada tabla como Parquet con metadatos
-Iceberg en <code>s3://&lt;S3 Bucket&gt;/&lt;S3 Prefix Path&gt;/&lt;firstname&gt;_&lt;lastname&gt;_pg_financial_services/</code>.</p>
+Iceberg en <code>s3://<mark class="ph">&lt;S3 Bucket&gt;</mark>/<mark class="ph">&lt;S3 Prefix Path&gt;</mark>/<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services/</code>.</p>
 <hr />
 <h2 id="modulo-2-conecta-el-lago-20-min-es">Módulo 2: Conecta el lago (20 min)</h2>
-<h3 id="21-snowflake-lee-tu-lago-es">2.1 Snowflake lee tu lago</h3>
-<p>Fivetran genera el SQL que permite a Snowflake leer tu lago. Lo copias, ajustas dos nombres
+<p>El orden importa. Primero creas tu token de Lake Compute y lo guardas en la plataforma dbt;
+después dejas que Snowflake lea tu lago, y solo entonces configuras tus credenciales de dbt.</p>
+<blockquote class="callout why">
+<p><strong>Por qué:</strong> la configuración de conexión de tu proyecto lee el token de la variable
+<code>DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN</code>. Si la variable todavía no existe, la prueba de
+conexión y <code>dbt debug</code> fallan en la comprobación de lakecompute.</p>
+</blockquote>
+<h3 id="21-tu-token-de-lake-compute-es">2.1 Tu token de Lake Compute</h3>
+<ol>
+<li>En Fivetran, abre tu destino → pestaña <strong>Compute</strong> → <strong>Compute Token → + Generate Token</strong>.</li>
+<li><strong>Token name:</strong> <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_dbt</code>, por ejemplo <code>hicham_babahmed_dbt</code>. Mantén
+<strong>User-scoped token</strong>. Pon una <strong>Expiration</strong> que no sea posterior al final del laboratorio.</li>
+<li><strong>Generate</strong> y copia el token. Lo pegas dos veces en el apartado 2.2, dentro de unos minutos.</li>
+</ol>
+<h3 id="22-guarda-el-token-en-la-plataforma-dbt-es">2.2 Guarda el token en la plataforma dbt</h3>
+<ol>
+<li>
+<p>Mira, no cambies nada: <strong>Orchestration → Environments</strong>. LabStudios configuró <strong>Development</strong> y
+<strong>Production</strong> (Production ejecuta la rama <code>lab-work</code>) en <strong>v2 Stable</strong> (dbt Core v2, que
+necesita Lake Compute), añadió Lake Compute como segundo adaptador en <strong>Extended attributes</strong>:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-yaml">method: self_signed_jwt
+lakecompute:
+  method: fivetran
+  fivetran_credential: &quot;{{ env_var(&#x27;DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN&#x27;) }}&quot;</code></pre></div>
+<p>y puso <code>DBT_ALLOW_EXPERIMENTAL_ADAPTERS</code> y <code>DBT_ENGINE_EXPERIMENTAL_MULTI_ADAPTER</code> a
+<code>true</code> en <strong>Environment variables</strong>. La última línea de arriba es la que necesita tu token.</p>
+</li>
+<li>
+<p><strong>Añade tu token para Production.</strong> Sin salir de <strong>Orchestration → Environments</strong>, abre
+<strong>Environment variables → Add variable</strong>. Nombre, tal cual:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN</code></pre></div>
+<p>Pega tu token solo en la columna <strong>Production</strong> y, después, <strong>Save</strong>.</p>
+<blockquote class="callout why">
+<p><strong>Por qué:</strong> el job de Production lee este valor cuando ejecuta modelos de Lake Compute. Las variables
+que empiezan por <code>DBT_ENV_SECRET_</code> se enmascaran en los logs y en la interfaz.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Añade el mismo token para ti en Development.</strong> <strong>Your profile → Credentials →</strong> tu
+proyecto <strong>→ Environment variables</strong>: pon <code>DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN</code> con el mismo
+token y pulsa <strong>Save</strong>. Si Studio ya está abierto, reinicia el IDE.</p>
+<blockquote class="callout why">
+<p><strong>Por qué:</strong> en Studio, dbt se ejecuta con tus valores personales de desarrollo, no con los de
+Production. Sin este valor personal, <code>dbt debug</code> falla en la comprobación de lakecompute.</p>
+</blockquote>
+</li>
+</ol>
+<h3 id="23-snowflake-lee-tu-lago-es">2.3 Snowflake lee tu lago</h3>
+<p>Fivetran genera el SQL que permite a Snowflake leer tu lago. Lo copias, cambias dos nombres
 y lo ejecutas.</p>
 <ol>
 <li>
@@ -1520,8 +1771,8 @@ cualquier integración que use el anterior. Copia la sentencia; no la vuelvas a 
 </blockquote>
 </li>
 <li>
-<p>En Snowflake, <strong>Create → SQL Worksheet</strong>, llámala <code>&lt;firstname&gt;_&lt;lastname&gt;_agent_ready</code> y
-pega la sentencia. No la ejecutes todavía.</p>
+<p>En Snowflake, <strong>Create → SQL Worksheet</strong>, llámala <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_agent_ready</code>
+(por ejemplo <code>hicham_babahmed_agent_ready</code>) y pega la sentencia. No la ejecutes todavía.</p>
 <blockquote class="callout why">
 <p><strong>Por qué:</strong> la sentencia crea dos objetos: una <strong>catalog integration</strong> (cómo llega Snowflake
 al Fivetran Catalog) y una <strong>catalog-linked database</strong> (donde aparecen las tablas de tu lago).
@@ -1531,19 +1782,47 @@ external volume. Deja ambos tal como se generan.</p>
 </blockquote>
 </li>
 <li>
-<p><strong>Edita el nombre del esquema.</strong> Sustituye <code>{fivetran_delivered_schema_name}</code> por el esquema de tu lago
-del Módulo 1:</p>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">&lt;firstname&gt;_&lt;lastname&gt;_pg_financial_services</code></pre></div>
+<p><strong>Cambio 1 de 2, el nombre del esquema.</strong> Sustituye <code><mark class="ph">{fivetran_delivered_schema_name}</mark></code> por el
+esquema de tu lago del Módulo 1:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>En la sentencia</th>
+<th>Sustitúyelo por</th>
+<th>Ejemplo para Hicham Babahmed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><mark class="ph">{fivetran_delivered_schema_name}</mark></code></td>
+<td><code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code></td>
+<td><code>hicham_babahmed_pg_financial_services</code></td>
+</tr>
+</tbody>
+</table></div>
 <blockquote class="callout why">
 <p><strong>Por qué:</strong> limita la base de datos al esquema de tu propio lago, así que ves tus tablas y
 no las de nadie más.</p>
 </blockquote>
 </li>
 <li>
-<p><strong>Edita el nombre de la base de datos.</strong> En la línea <code>CREATE DATABASE</code>, cambia el nombre de la base de datos por
-tu <strong>base de datos de landing</strong>: copia <strong>Snowflake Dev Database</strong> de 1Password y sustituye
-<code>_DEV</code> al final por <code>_LANDING</code>. Por ejemplo, <code>LAB_DB_ACME_AB12CD34_JDOE_DEV</code> pasa a ser:</p>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">LAB_DB_ACME_AB12CD34_JDOE_LANDING</code></pre></div>
+<p><strong>Cambio 2 de 2, el nombre de la base de datos.</strong> En la línea <code>CREATE DATABASE</code>, cambia el
+nombre de la base de datos por tu <strong>base de datos de landing</strong>: copia <strong>Snowflake Dev Database</strong>
+de 1Password y sustituye <code>_DEV</code> al final por <code>_LANDING</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>1Password: Snowflake Dev Database</th>
+<th>Tu base de datos de landing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LAB_DB_ACME_AB12CD34_JDOE_DEV</code> (ejemplo)</td>
+<td><code>LAB_DB_ACME_AB12CD34_JDOE_LANDING</code></td>
+</tr>
+</tbody>
+</table></div>
 <blockquote class="callout why">
 <p><strong>Por qué:</strong> el proyecto dbt busca sus fuentes en una base de datos con el mismo nombre que
 aquella en la que construye, cambiando <code>_DEV</code> o <code>_PROD</code> por <code>_LANDING</code>. Si nombras la tuya así,
@@ -1552,65 +1831,70 @@ el mismo código funciona en Studio (Dev) y en el job de Production sin ningún 
 </li>
 <li>
 <p>Ejecuta ambas sentencias (<strong>Run All</strong>) y comprueba que tus tablas son visibles:</p>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-sql">SHOW ICEBERG TABLES IN DATABASE &lt;your landing database&gt;;</code></pre></div>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-sql">SHOW ICEBERG TABLES IN DATABASE <mark class="ph">&lt;your landing database&gt;</mark>;</code></pre></div>
 <p>Aparecen tus ocho tablas, incluida <code>LOAN</code>.</p>
+<blockquote class="callout warn">
+<p><strong>Cuidado:</strong> comprueba ahora los nombres en Snowflake, antes de seguir: tu base de datos de
+landing termina en <code>_LANDING</code> y contiene el esquema <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code>.
+Si un nombre está mal o no aparece nada, no lo rehagas a mano. Abre <strong>CoCo</strong> (Cortex Code)
+en Snowflake y pídele que encuentre y corrija los nombres:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">List my databases ending in _LANDING and the schemas inside them. My lake schema should
+be <mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services. If the database or the schema name
+doesn&#x27;t match, explain what is wrong and give me the SQL to fix it.</code></pre></div>
+</blockquote>
 </li>
 <li>
-<p>Observa la gobierno en el origen:</p>
+<p>Observa el gobierno en el origen:</p>
 <div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-sql">SELECT ssn, drivers_license, loan_amnt
-FROM &lt;your landing database&gt;.&quot;&lt;firstname&gt;_&lt;lastname&gt;_pg_financial_services&quot;.&quot;loan&quot;
+FROM <mark class="ph">&lt;your landing database&gt;</mark>.&quot;<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services&quot;.&quot;loan&quot;
 LIMIT 5;</code></pre></div>
 <p><code>ssn</code> y <code>drivers_license</code> son hashes, no valores reales.</p>
 </li>
 </ol>
-<h3 id="22-tu-token-de-lake-compute-es">2.2 Tu token de Lake Compute</h3>
-<ol>
-<li>En Fivetran, abre tu destino → pestaña <strong>Compute</strong> → <strong>Compute Token → + Generate Token</strong>.</li>
-<li><strong>Token name:</strong> <code>&lt;firstname&gt;_&lt;lastname&gt;_dbt</code>. Mantén <strong>User-scoped token</strong>. Establece una
-<strong>Expiration</strong> que no sea posterior al final del laboratorio.</li>
-<li><strong>Generate</strong> y copia el token. Guárdalo en un lugar privado hasta el paso 2.3.</li>
-</ol>
-<h3 id="23-la-plataforma-dbt-es">2.3 La plataforma dbt</h3>
+<h3 id="24-conecta-la-plataforma-dbt-a-snowflake-es">2.4 Conecta la plataforma dbt a Snowflake</h3>
 <ol>
 <li>
-<p><strong>Your profile → Credentials →</strong> tu proyecto. Configura las <strong>Development credentials</strong>:
-<strong>Auth method</strong> Key pair, <strong>Username</strong> = <strong>Snowflake User</strong>, <strong>Private key</strong> = la
-<strong>Snowflake Private Key</strong> completa (con las líneas <code>BEGIN</code> y <code>END</code>, sin passphrase),
-<strong>Database</strong> = <strong>Snowflake Dev Database</strong>, <strong>Schema</strong> = <code>dbt_&lt;firstname&gt;_&lt;lastname&gt;</code>.
-<strong>Test connection</strong> y, después, <strong>Save</strong>.</p>
+<p><strong>Your profile → Credentials →</strong> tu proyecto. Configura las <strong>Development credentials</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+<th>Ejemplo para Hicham Babahmed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auth method</strong></td>
+<td>Key pair</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Username</strong></td>
+<td><strong>Snowflake User</strong> de 1Password</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Private key</strong></td>
+<td>la <strong>Snowflake Private Key</strong> completa, con las líneas <code>BEGIN</code> y <code>END</code>, sin passphrase</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Database</strong></td>
+<td><strong>Snowflake Dev Database</strong> (termina en <code>_DEV</code>)</td>
+<td><code>LAB_DB_ACME_AB12CD34_JDOE_DEV</code></td>
+</tr>
+<tr>
+<td><strong>Schema</strong></td>
+<td><code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code></td>
+<td><code>dbt_hicham_babahmed</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Test connection</strong> y, después, <strong>Save</strong>.</p>
 <blockquote class="callout why">
 <p><strong>Por qué:</strong> usa el par de claves, no tu contraseña. Lake Compute escribe sus resultados de vuelta en Snowflake
 en tu nombre, y una credencial con contraseña falla en cuanto se ejecuta un modelo de Lake Compute.</p>
-</blockquote>
-</li>
-<li>
-<p>Mira, no cambies nada: <strong>Orchestration → Environments</strong>. LabStudios configuró <strong>Development</strong> y
-<strong>Production</strong> (Production ejecuta la rama <code>lab-work</code>) en <strong>v2 Stable</strong> (dbt Core v2, que
-necesita Lake Compute), añadió Lake Compute como segundo adaptador en <strong>Extended attributes</strong>:</p>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-yaml">method: self_signed_jwt
-lakecompute:
-  method: fivetran
-  fivetran_credential: &quot;{{ env_var(&#x27;DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN&#x27;) }}&quot;</code></pre></div>
-<p>y estableció <code>DBT_ALLOW_EXPERIMENTAL_ADAPTERS</code> y <code>DBT_ENGINE_EXPERIMENTAL_MULTI_ADAPTER</code> en
-<code>true</code> en <strong>Environment variables</strong>.</p>
-</li>
-<li>
-<p><strong>Añade tu token para Production.</strong> Sin salir de <strong>Orchestration → Environments</strong>, abre
-<strong>Environment variables → Add variable</strong>. Nombre:</p>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN</code></pre></div>
-<p>Pega tu token solo en la columna <strong>Production</strong> y, después, <strong>Save</strong>.</p>
-<blockquote class="callout why">
-<p><strong>Por qué:</strong> el job de Production lee este valor cuando ejecuta modelos de Lake Compute. Las variables
-que empiezan por <code>DBT_ENV_SECRET_</code> se enmascaran en los logs y en la interfaz.</p>
-</blockquote>
-</li>
-<li>
-<p><strong>Añade el mismo token para ti en Development.</strong> <strong>Your profile → Credentials →</strong> tu
-proyecto <strong>→ Environment variables</strong>: establece <code>DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN</code> con el mismo
-token, <strong>Save</strong> y, después, reinicia el IDE de Studio.</p>
-<blockquote class="callout why">
-<p><strong>Por qué:</strong> en Studio, dbt se ejecuta con tus valores personales de desarrollo, no con los de
-Production. Sin esta sustitución, <code>dbt debug</code> falla en la comprobación de lakecompute.</p>
 </blockquote>
 </li>
 <li>
@@ -1650,8 +1934,17 @@ lakecompute, escritura y relectura en MDLS, propagación a Snowflake. El log ter
 ya está configurada como tablas Iceberg, no como vistas.</p>
 <ol>
 <li>
-<p>Abre <code>dbt_project.yml</code>. En <code>vars</code>, establece <code>source_schema</code> en
-<code>&lt;firstname&gt;_&lt;lastname&gt;_pg_financial_services</code> y añade <code>review_threshold: 15000</code>.</p>
+<p>Abre <code>dbt_project.yml</code>. En <code>vars</code>, pon en <code>source_schema</code> el esquema de tu lago y añade
+<code>review_threshold: 15000</code>. Para Hicham Babahmed:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-yaml">vars:
+  source_schema: &#x27;hicham_babahmed_pg_financial_services&#x27;
+  review_threshold: 15000</code></pre></div>
+<blockquote class="callout tip">
+<p><strong>Conviene saber:</strong> si el build dice que no encuentra una fuente, el nombre de <code>source_schema</code> o
+el de tu base de datos de landing no coincide con Snowflake. Pregunta a dbt Wizard:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">dbt build --select staging fails because a source is not found. Compare source_schema in
+dbt_project.yml and the source database with what exists in Snowflake, and fix the names.</code></pre></div>
+</blockquote>
 </li>
 <li>
 <p>Abre <code>models/staging/_financial_services__models.yml</code> y busca las columnas de <code>loan</code> etiquetadas
@@ -1665,7 +1958,7 @@ Aplicarás esta etiqueta en el Módulo 5.</p>
 <div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt build --select staging</code></pre></div>
 </li>
 </ol>
-<p><strong>Punto de control:</strong> los modelos de staging son tablas Iceberg en <code>dbt_&lt;firstname&gt;_&lt;lastname&gt;_staging</code>
+<p><strong>Punto de control:</strong> los modelos de staging son tablas Iceberg en <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_staging</code>
 de tu base de datos Dev, y sus tests clave pasan.</p>
 <hr />
 <h2 id="modulo-4-construye-los-marts-en-lake-compute-con-dbt-wizard-35-min-es">Módulo 4: Construye los marts en Lake Compute con dbt Wizard (35 min)</h2>
@@ -1752,8 +2045,8 @@ no haya ninguna columna de datos personales en la tabla de hechos. Pide a Wizard
 <h3 id="43-haz-el-build-y-comprueba-es">4.3 Haz el build y comprueba</h3>
 <div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt ls --select +mart_loan_review_summary --resource-type model --output json --output-keys name database schema alias
 dbt build --select +mart_loan_review_summary</code></pre></div>
-<p>Todos los modelos apuntan a tu base de datos de Dev: staging en <code>dbt_&lt;firstname&gt;_&lt;lastname&gt;_staging</code> y los marts
-en <code>dbt_&lt;firstname&gt;_&lt;lastname&gt;</code>. Corrige los fallos en el modelo, nunca borrando un test. Wizard
+<p>Todos los modelos apuntan a tu base de datos de Dev: staging en <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_staging</code> y los marts
+en <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code>. Corrige los fallos en el modelo, nunca borrando un test. Wizard
 puede ayudarte a interpretar un test que falla.</p>
 <p>Anota el agregado:</p>
 <div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt show --inline &quot;select sum(loan_count) as loans, sum(measured_count) as measured, sum(missing_amount_count) as missing, sum(review_count) as flagged from {{ ref(&#x27;mart_loan_review_summary&#x27;) }}&quot; --limit 1</code></pre></div>
@@ -1890,7 +2183,7 @@ dbt show --inline &quot;select count(*) as narratives, count_if(was_redacted) as
 </li>
 <li>
 <p><strong>Orchestration → Jobs → Create job → Deploy job</strong>. Nombre
-<code>loan_review_&lt;firstname&gt;_&lt;lastname&gt;</code>, entorno <strong>Production</strong>, comando:</p>
+<code>loan_review_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code>, entorno <strong>Production</strong>, comando:</p>
 <div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt build</code></pre></div>
 <p>Desactiva todos los triggers, <strong>Save</strong>, <strong>Run now</strong>.</p>
 <blockquote class="callout tip">
@@ -1993,7 +2286,7 @@ Empieza con:</p>
 <p>Haz el build y consúltala desde Snowflake:</p>
 <div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt build --select sv_loan_review</code></pre></div>
 <div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-sql">SELECT * FROM SEMANTIC_VIEW(
-  &lt;your Dev database&gt;.DBT_&lt;FIRSTNAME&gt;_&lt;LASTNAME&gt;_SEMANTIC.SV_LOAN_REVIEW
+  <mark class="ph">&lt;your Dev database&gt;</mark>.DBT_<mark class="ph">&lt;FIRSTNAME&gt;</mark>_<mark class="ph">&lt;LASTNAME&gt;</mark>_SEMANTIC.SV_LOAN_REVIEW
   DIMENSIONS loans.grade
   METRICS loans.loans, loans.review_share
 );</code></pre></div>
@@ -2044,8 +2337,8 @@ definición de revisión por tamaño de 15.000 USD y una negativa a devolver dat
 <h3 id="72-paso-a-un-cortex-agent-sin-el-agents-schema-10-min-es">7.2 Paso A: un Cortex Agent sin el Agents Schema (10 min)</h3>
 <ol>
 <li>En Snowsight, abre una nueva SQL Worksheet. Pega
-<code>handouts/snowflake/agent_v1_without_context.sql</code> de tu proyecto, sustituye <code>&lt;PROD_DB&gt;</code>
-por tu <strong>Snowflake Prod Database</strong> y <code>&lt;WAREHOUSE&gt;</code> por tu <strong>Snowflake Warehouse</strong>,
+<code>handouts/snowflake/agent_v1_without_context.sql</code> de tu proyecto, sustituye <code><mark class="ph">&lt;PROD_DB&gt;</mark></code>
+por tu <strong>Snowflake Prod Database</strong> y <code><mark class="ph">&lt;WAREHOUSE&gt;</mark></code> por tu <strong>Snowflake Warehouse</strong>,
 y ejecútalo. Crea un servicio de Cortex Search sobre tus narrativas enmascaradas y un agente
 con dos herramientas: <code>loan_metrics</code> (tu vista semántica) y <code>borrower_narratives</code>. El servicio
 de búsqueda tarda un minuto en indexar.</li>
@@ -2080,7 +2373,7 @@ abrir el panel del portapapeles de Guacamole.</p>
 </li>
 <li>
 <p><strong>Tu proyecto:</strong></p>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">cd ~ &amp;&amp; &lt;paste your Git Clone Command&gt;
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">cd ~ &amp;&amp; <mark class="ph">&lt;paste your Git Clone Command&gt;</mark>
 cd ~/lab-dbt &amp;&amp; git switch lab-work &amp;&amp; git pull
 code ~/lab-dbt</code></pre></div>
 <p>Si VS Code te pide una contraseña del llavero, haz clic en <strong>Cancel</strong>; si te pregunta si
@@ -2105,7 +2398,7 @@ export SNOWFLAKE_DEFAULT_CONNECTION_NAME=lab_prod</code></pre></div>
 <p><strong>Publica:</strong></p>
 <div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbtf deps
 publish-agents-schema --target prod</code></pre></div>
-<p>Termina con <code>published to the AGENTS schema of &lt;your Prod database&gt;</code> y cuenta modelos,
+<p>Termina con <code>published to the AGENTS schema of <mark class="ph">&lt;your Prod database&gt;</mark></code> y cuenta modelos,
 columnas y <code>skills: 2 skills</code>.</p>
 </li>
 <li>
@@ -2121,7 +2414,7 @@ snow sql -q &quot;select column_name, description from AGENTS.DBT_COLUMN where m
 <ol>
 <li>
 <p>En Snowsight, pega <code>handouts/snowflake/agent_v2_with_agents_schema.sql</code>, sustituye
-<code>&lt;PROD_DB&gt;</code> y <code>&lt;WAREHOUSE&gt;</code>, y ejecútalo. Añade un servicio de Cortex Search sobre el esquema
+<code><mark class="ph">&lt;PROD_DB&gt;</mark></code> y <code><mark class="ph">&lt;WAREHOUSE&gt;</mark></code>, y ejecútalo. Añade un servicio de Cortex Search sobre el esquema
 <code>AGENTS</code> y sustituye el agente por uno con tres herramientas, más una instrucción: leer las
 skills y las definiciones antes de responder.</p>
 <blockquote class="callout warn">
@@ -2253,11 +2546,11 @@ dct init skills</code></pre></div>
 <li>
 <p><strong>Apunta dbt Charts a tus marts de Production</strong> (valores de 1Password; la cuenta es la
 parte de tu <strong>Snowflake Hostname</strong> anterior a <code>.snowflakecomputing.com</code>):</p>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">export SNOWFLAKE_ACCOUNT=&lt;account&gt;
-export SNOWFLAKE_USER=&lt;Snowflake User&gt;
-export SNOWFLAKE_ROLE=&lt;Snowflake Role&gt;
-export SNOWFLAKE_WAREHOUSE=&lt;Snowflake Warehouse&gt;
-export SNOWFLAKE_PROD_DATABASE=&lt;Snowflake Prod Database&gt;
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">export SNOWFLAKE_ACCOUNT=<mark class="ph">&lt;account&gt;</mark>
+export SNOWFLAKE_USER=<mark class="ph">&lt;Snowflake User&gt;</mark>
+export SNOWFLAKE_ROLE=<mark class="ph">&lt;Snowflake Role&gt;</mark>
+export SNOWFLAKE_WAREHOUSE=<mark class="ph">&lt;Snowflake Warehouse&gt;</mark>
+export SNOWFLAKE_PROD_DATABASE=<mark class="ph">&lt;Snowflake Prod Database&gt;</mark>
 export SNOWFLAKE_PRIVATE_KEY_PATH=~/.dbt/snowflake_key.p8
 dct query prod &quot;select count(*) from fct_loan_observations&quot;</code></pre></div>
 <p>El recuento coincide con tu agregado de Production. dbt Charts lee de Snowflake: Lake Compute
@@ -2303,7 +2596,7 @@ agregado de Production.</p>
 <tr>
 <td><code>SHOW ICEBERG TABLES</code> no devuelve nada</td>
 <td>El namespace de la integración de catálogo no coincide</td>
-<td>Es <code>&lt;firstname&gt;_&lt;lastname&gt;_pg_financial_services</code></td>
+<td>Es <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code></td>
 </tr>
 <tr>
 <td>No se encuentra una fuente</td>
@@ -2341,14 +2634,19 @@ agregado de Production.</p>
 <td>Recrea la base de datos de landing con <code>ALLOWED_NAMESPACES</code> limitado a tu namespace</td>
 </tr>
 <tr>
+<td>Un nombre de base de datos o de esquema está mal en Snowflake</td>
+<td>Una errata en un marcador, o un marcador pegado tal cual</td>
+<td>Pide a CoCo en Snowflake que liste lo que existe y corrija el SQL (2.3, paso 6); pide a dbt Wizard que corrija <code>source_schema</code> (Módulo 3)</td>
+</tr>
+<tr>
 <td><code>dbt debug</code> falla en la prueba de lakecompute</td>
 <td>Falta la variable del token en Development</td>
-<td>Configura tu valor personal (2.3, paso 4) y reinicia el IDE</td>
+<td>Configura tu valor personal (2.2, paso 3) y reinicia el IDE</td>
 </tr>
 <tr>
 <td>El job de Production no llega a Lake Compute</td>
 <td>No hay valor de Production para el token</td>
-<td>Configúralo en la columna de Production (2.3, paso 3)</td>
+<td>Configúralo en la columna de Production (2.2, paso 2)</td>
 </tr>
 <tr>
 <td><code>dbt debug</code> falla en la propagación a Snowflake</td>
