@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Agent Ready Lab</title>
-<meta name="description" content="Hands-on lab: from a PostgreSQL source to a governed, agent-ready data product in one session, with Fivetran Managed Data Lake Service, Lake Compute, Snowflake, the dbt platform, dbt Wizard, the Agents Schema and Snowflake Cortex.">
+<meta name="description" content="Hands-on lab: from a PostgreSQL source to a governed, agent-ready data product in one session, with Snowflake, the dbt platform, dbt Wizard and Snowflake Cortex, plus a live demo of Fivetran Managed Data Lake Service and Lake Compute.">
 <script>
 /* Language: ?lang= wins, then the saved choice, then the browser language. */
 (function () {
@@ -111,16 +111,17 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <header>
     <div class="eyebrow"><span class="en">Hands-on lab · Financial Services · half day</span><span class="es">Laboratorio práctico · Servicios financieros · media jornada</span></div>
     <h1><span class="en">Agent Ready: from Source to the Agent in One Day</span><span class="es">Agent Ready: del origen al agente en un solo día</span></h1>
-    <p class="lede en">Take 39,717 real loan records from an operational PostgreSQL database to AI agents you can trust. You land them in an open lake, build tested marts on Lake Compute, govern them in the dbt platform, add the context agents need, and watch a Snowflake Cortex Agent answer differently once that context is published.</p>
-    <p class="lede es">Lleva 39.717 registros reales de préstamos desde una base de datos operativa PostgreSQL hasta agentes de IA en los que puedes confiar. Los cargas en un lago abierto, construyes marts con tests en Lake Compute, los gobiernas en la plataforma dbt, añades el contexto que necesitan los agentes y ves cómo un Snowflake Cortex Agent responde de otra manera en cuanto ese contexto se publica.</p>
+    <p class="lede en">Take 39,717 real loan records from an operational PostgreSQL database to AI agents you can trust. You load them into your own Snowflake trial, build tested marts with dbt Wizard, govern them in the dbt platform, add the context agents need, and watch a Snowflake Cortex Agent answer differently once it has that context. Your instructor shows the Fivetran side live: hashing at the source, the Managed Data Lake and Lake Compute.</p>
+    <p class="lede es">Lleva 39.717 registros reales de préstamos desde una base de datos operativa PostgreSQL hasta agentes de IA en los que puedes confiar. Los cargas en tu propia prueba de Snowflake, construyes marts con tests con dbt Wizard, los gobiernas en la plataforma dbt, añades el contexto que necesitan los agentes y ves cómo un Snowflake Cortex Agent responde de otra manera en cuanto tiene ese contexto. Tu instructor enseña en directo la parte de Fivetran: el hash en el origen, el Managed Data Lake y Lake Compute.</p>
     <div class="facts">
-      <span class="en"><b>About 4 h 15 min</b></span><span class="es"><b>Unas 4 h 15 min</b></span>
+      <span class="en"><b>About 4 h</b></span><span class="es"><b>Unas 4 h</b></span>
       <span class="en"><b>Browser only</b>, nothing to install</span><span class="es"><b>Solo navegador</b>, sin instalar nada</span>
-      <span class="en">Access delivered by <b>LabStudios</b></span><span class="es">Accesos proporcionados por <b>LabStudios</b></span>
+      <span class="en">Your own <b>Snowflake trial</b></span><span class="es">Tu propia <b>prueba de Snowflake</b></span>
     </div>
     <div class="cta">
       <a class="btn primary" href="roadmap.html"><span class="en">Open the lab map</span><span class="es">Abrir el mapa del laboratorio</span></a>
       <a class="btn secondary" href="worksheet.html"><span class="en">Read the full worksheet</span><span class="es">Leer la hoja de trabajo completa</span></a>
+      <a class="btn secondary" href="setup.sql"><span class="en">setup.sql for your trial</span><span class="es">setup.sql para tu prueba</span></a>
     </div>
   </header>
 </div>
@@ -128,10 +129,10 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
 <div class="route" aria-label="The path your data takes">
   <div class="wrap">
     <ol>
-      <li style="--c:var(--t-fivetran)"><strong>PostgreSQL → Fivetran</strong><span class="en">Personal data hashed before it lands</span><span class="es">Datos personales con hash antes de llegar al lago</span></li>
-      <li style="--c:var(--t-lake)"><strong class="en">Iceberg on S3</strong><strong class="es">Iceberg en S3</strong><span class="en">Managed Data Lake Service, one open copy</span><span class="es">Managed Data Lake Service, una sola copia abierta</span></li>
-      <li style="--c:var(--t-dbt)"><strong class="en">dbt platform</strong><strong class="es">Plataforma dbt</strong><span class="en">Governance and control plane: Snowflake staging, Lake Compute marts</span><span class="es">Gobierno y plano de control: staging en Snowflake, marts en Lake Compute</span></li>
-      <li style="--c:var(--t-snowflake)"><strong class="en">Consuming the Semantic Layer and Agents Schema</strong><strong class="es">Consumo de la Semantic Layer y el Agents Schema</strong><span class="en">Governed metrics, semantic view, published context</span><span class="es">Métricas gobernadas, vista semántica, contexto publicado</span></li>
+      <li style="--c:var(--t-fivetran)"><strong>PostgreSQL → Fivetran</strong><span class="en">Personal data hashed at the source (instructor demo; today, a dbt seed)</span><span class="es">Datos personales con hash en el origen (demo del instructor; hoy, un seed de dbt)</span></li>
+      <li style="--c:var(--t-snowflake)"><strong>Snowflake</strong><span class="en">Your own 30-day trial, set up with one script</span><span class="es">Tu propia prueba de 30 días, preparada con un solo script</span></li>
+      <li style="--c:var(--t-dbt)"><strong class="en">dbt platform</strong><strong class="es">Plataforma dbt</strong><span class="en">Governance and control plane: staging, tested marts, contracts</span><span class="es">Gobierno y plano de control: staging, marts con tests, contratos</span></li>
+      <li style="--c:var(--t-lake)"><strong class="en">Semantic Layer and semantic view</strong><strong class="es">Semantic Layer y vista semántica</strong><span class="en">Governed metrics and business rules, one definition per number</span><span class="es">Métricas gobernadas y reglas de negocio, una definición por cifra</span></li>
       <li style="--c:var(--t-agent)"><strong>dbt Wizard + Cortex Agent</strong><span class="en">One builds, one answers the business</span><span class="es">Uno construye, el otro responde al negocio</span></li>
     </ol>
   </div>
@@ -140,48 +141,52 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
 <div class="wrap">
   <section aria-labelledby="mods">
     <h2 id="mods"><span class="en">What you will do</span><span class="es">Qué vas a hacer</span></h2>
-    <p class="sub en">Eight modules with a checkpoint each. The lab map tells you which tool to be in, where to click and what to type.</p>
-    <p class="sub es">Ocho módulos, cada uno con su punto de control. El mapa del laboratorio te dice en qué herramienta estar, dónde hacer clic y qué escribir.</p>
+    <p class="sub en">Nine modules with a checkpoint each. The lab map tells you which tool to be in, where to click and what to type.</p>
+    <p class="sub es">Nueve módulos, cada uno con su punto de control. El mapa del laboratorio te dice en qué herramienta estar, dónde hacer clic y qué escribir.</p>
     <div class="modules">
-      <div class="mod" style="--c:var(--t-fivetran)"><div class="row"><span class="num">0</span><span class="min">10 min</span></div>
+      <div class="mod" style="--c:var(--t-snowflake)"><div class="row"><span class="num">0</span><span class="min">15 min</span></div>
         <h3><span class="en">Access</span><span class="es">Acceso</span></h3>
-        <p class="en">Open your LabStudios 1Password link and sign in to Fivetran, Snowflake and the dbt platform.</p>
-        <p class="es">Abre tu enlace de 1Password de LabStudios e inicia sesión en Fivetran, Snowflake y la plataforma dbt.</p></div>
-      <div class="mod" style="--c:var(--t-fivetran)"><div class="row"><span class="num">1</span><span class="min">30 min</span></div>
+        <p class="en">Create your Snowflake trial, run one setup script and open your dbt project.</p>
+        <p class="es">Crea tu prueba de Snowflake, ejecuta un script de preparación y abre tu proyecto dbt.</p></div>
+      <div class="mod" style="--c:var(--t-dbt)"><div class="row"><span class="num">1</span><span class="min">15 min</span></div>
+        <h3><span class="en">Connect</span><span class="es">Conecta</span></h3>
+        <p class="en">Your instructor attaches your trial; you set Development and Production credentials and run dbt debug.</p>
+        <p class="es">Tu instructor conecta tu prueba; tú configuras las credenciales de Development y Production y ejecutas dbt debug.</p></div>
+      <div class="mod" style="--c:var(--t-fivetran)"><div class="row"><span class="num">2</span><span class="min">20 min</span></div>
         <h3><span class="en">Land the data</span><span class="es">Carga los datos</span></h3>
-        <p class="en">Finish your S3 lake destination with Lake Compute on, then sync PostgreSQL with SSNs and licences hashed.</p>
-        <p class="es">Termina tu destino de lago en S3 con Lake Compute activado y sincroniza PostgreSQL aplicando hash a los SSN y a los permisos de conducir.</p></div>
-      <div class="mod" style="--c:var(--t-snowflake)"><div class="row"><span class="num">2</span><span class="min">20 min</span></div>
-        <h3><span class="en">Connect the lake</span><span class="es">Conecta el lago</span></h3>
-        <p class="en">A catalog-linked database in Snowflake, your Lake Compute token, and the dbt platform wired to both.</p>
-        <p class="es">Una base de datos vinculada al catálogo en Snowflake, tu token de Lake Compute y la plataforma dbt conectada a ambos.</p></div>
+        <p class="en">Watch Fivetran hash personal data at the source, then load the same data with dbt seed.</p>
+        <p class="es">Mira cómo Fivetran aplica hash a los datos personales en el origen y carga los mismos datos con dbt seed.</p></div>
       <div class="mod" style="--c:var(--t-dbt)"><div class="row"><span class="num">3</span><span class="min">15 min</span></div>
         <h3><span class="en">Stage</span><span class="es">Staging</span></h3>
-        <p class="en">Staging on Snowflake as Iceberg tables, with personal-data columns already classified.</p>
-        <p class="es">Staging en Snowflake como tablas Iceberg, con las columnas de datos personales ya clasificadas.</p></div>
+        <p class="en">One staging model, with personal-data columns already classified.</p>
+        <p class="es">Un modelo de staging, con las columnas de datos personales ya clasificadas.</p></div>
       <div class="mod" style="--c:var(--t-dbt)"><div class="row"><span class="num">4</span><span class="min">35 min</span></div>
         <h3><span class="en">Build with dbt Wizard</span><span class="es">Construye con dbt Wizard</span></h3>
-        <p class="en">Wizard writes two tested marts that run on Lake Compute next to the lake. You review every file.</p>
-        <p class="es">Wizard escribe dos marts con tests que se ejecutan en Lake Compute, junto al lago. Tú revisas cada archivo.</p></div>
+        <p class="en">Wizard writes two tested marts on Snowflake. You review every file. Your instructor runs them on Lake Compute.</p>
+        <p class="es">Wizard escribe dos marts con tests en Snowflake. Tú revisas cada archivo. Tu instructor los ejecuta en Lake Compute.</p></div>
       <div class="mod" style="--c:var(--t-dbt)"><div class="row"><span class="num">5</span><span class="min">45 min</span></div>
         <h3><span class="en">Govern</span><span class="es">Gobierna</span></h3>
-        <p class="en">Groups, private staging, enforced contracts, a test that blocks personal data, and redacted borrower narratives.</p>
-        <p class="es">Grupos, staging privado, contratos obligatorios, un test que bloquea los datos personales y narrativas de prestatarios enmascaradas.</p></div>
+        <p class="en">Groups, private staging, enforced contracts, a test that blocks personal data, redacted narratives and a Production job.</p>
+        <p class="es">Grupos, staging privado, contratos obligatorios, un test que bloquea los datos personales, narrativas enmascaradas y un job de Production.</p></div>
       <div class="mod" style="--c:var(--t-snowflake)"><div class="row"><span class="num">6</span><span class="min">30 min</span></div>
         <h3><span class="en">Add context</span><span class="es">Añade contexto</span></h3>
         <p class="en">Descriptions, business rules, dbt Semantic Layer metrics and the same definitions as a Snowflake semantic view.</p>
         <p class="es">Descripciones, reglas de negocio, métricas de la dbt Semantic Layer y las mismas definiciones como vista semántica de Snowflake.</p></div>
-      <div class="mod" style="--c:var(--t-agent)"><div class="row"><span class="num">7</span><span class="min">50 min</span></div>
+      <div class="mod" style="--c:var(--t-agent)"><div class="row"><span class="num">7</span><span class="min">45 min</span></div>
         <h3><span class="en">To the agents</span><span class="es">Hacia los agentes</span></h3>
-        <p class="en">Ask Wizard again, then build a Cortex Agent before and after publishing the Agents Schema, and compare.</p>
-        <p class="es">Vuelve a preguntar a Wizard y después crea un Cortex Agent antes y después de publicar el Agents Schema, y compara.</p></div>
+        <p class="en">Ask Wizard again, then run a Cortex Agent before and after it gets the project's rules, and compare.</p>
+        <p class="es">Vuelve a preguntar a Wizard y después prueba un Cortex Agent antes y después de recibir las reglas del proyecto, y compara.</p></div>
+      <div class="mod" style="--c:var(--t-dbt)"><div class="row"><span class="num">8</span><span class="min">10 min</span></div>
+        <h3><span class="en">Wrap-up</span><span class="es">Cierre</span></h3>
+        <p class="en">Walk the lineage end to end and the value of each step.</p>
+        <p class="es">Recorre el linaje de principio a fin y el valor de cada paso.</p></div>
     </div>
   </section>
 
   <section aria-labelledby="ba">
     <h2 id="ba"><span class="en">The moment the context pays off</span><span class="es">El momento en que el contexto marca la diferencia</span></h2>
-    <p class="sub en">In Module 7 you ask a Snowflake Cortex Agent the same questions twice. The data and the semantic view stay the same. The only change is the context you published from dbt into the Agents Schema. You record what changes.</p>
-    <p class="sub es">En el Módulo 7 haces las mismas preguntas dos veces a un Snowflake Cortex Agent. Los datos y la vista semántica no cambian. Lo único que cambia es el contexto que has publicado desde dbt en el Agents Schema. Tú anotas qué cambia.</p>
+    <p class="sub en">In Module 7 you ask a Snowflake Cortex Agent the same questions twice. The data and the semantic view stay the same. The only change is the context from your dbt project: the skills and business rules. You record what changes.</p>
+    <p class="sub es">En el Módulo 7 haces las mismas preguntas dos veces a un Snowflake Cortex Agent. Los datos y la vista semántica no cambian. Lo único que cambia es el contexto de tu proyecto dbt: las skills y las reglas de negocio. Tú anotas qué cambia.</p>
     <div class="ba">
       <div class="panel"><span class="tag"><span class="en">Before</span><span class="es">Antes</span></span>
         <p class="q en">"Why do grade E borrowers say they need the money?"</p><p class="q es">«¿Por qué dicen los prestatarios de grado E que necesitan el dinero?»</p>
@@ -209,26 +214,26 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
         <h3><span class="en">You need</span><span class="es">Necesitas</span></h3>
         <ul class="en">
           <li>Chrome on a laptop. No local installation.</li>
-          <li>Network access to fivetran.com, snowflakecomputing.com, getdbt.com, github.com and your workstation's Gateway URL.</li>
-          <li>The LabStudios welcome email, with the worksheet and your personal 1Password link.</li>
+          <li>An email address for a free Snowflake trial (signup.snowflake.com, Enterprise edition, AWS).</li>
+          <li>Network access to snowflakecomputing.com, getdbt.com and github.com.</li>
         </ul>
         <ul class="es">
           <li>Chrome en un portátil. No hay que instalar nada en local.</li>
-          <li>Acceso de red a fivetran.com, snowflakecomputing.com, getdbt.com, github.com y a la Gateway URL de tu estación de trabajo.</li>
-          <li>El correo de bienvenida de LabStudios, con la hoja de trabajo y tu enlace personal de 1Password.</li>
+          <li>Una dirección de correo para una prueba gratuita de Snowflake (signup.snowflake.com, edición Enterprise, AWS).</li>
+          <li>Acceso de red a snowflakecomputing.com, getdbt.com y github.com.</li>
         </ul>
       </div>
       <div class="panel">
         <h3><span class="en">You receive</span><span class="es">Recibes</span></h3>
         <ul class="en">
-          <li>An invitation to the <code>MDLS_HANDS_ON_LAB</code> Fivetran account. Don't create a trial.</li>
           <li>An invitation to the dbt platform, with your own project and repository.</li>
-          <li>Your own Snowflake user, S3 prefix and a browser workstation. All of it is removed after the lab.</li>
+          <li>The sheet link where you paste your Snowflake account identifier, so your instructor can attach it.</li>
+          <li>A live demo of Fivetran, the Managed Data Lake and Lake Compute. Your trial stays yours for 30 days.</li>
         </ul>
         <ul class="es">
-          <li>Una invitación a la cuenta de Fivetran <code>MDLS_HANDS_ON_LAB</code>. No crees una cuenta de prueba.</li>
           <li>Una invitación a la plataforma dbt, con tu propio proyecto y repositorio.</li>
-          <li>Tu propio usuario de Snowflake, un prefijo de S3 y una estación de trabajo en el navegador. Todo se elimina al terminar el laboratorio.</li>
+          <li>El enlace de la hoja donde pegas el identificador de tu cuenta de Snowflake, para que tu instructor la conecte.</li>
+          <li>Una demo en directo de Fivetran, el Managed Data Lake y Lake Compute. Tu prueba sigue siendo tuya durante 30 días.</li>
         </ul>
       </div>
     </div>
@@ -244,20 +249,20 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
           <th><span class="en">Business value</span><span class="es">Valor de negocio</span></th>
         </tr></thead>
         <tbody>
-          <tr><td><span class="en">Landed into an open Iceberg lake</span><span class="es">Cargaste los datos en un lago Iceberg abierto</span></td>
-              <td><span class="en">One copy of the data, readable by any engine</span><span class="es">Una sola copia de los datos, legible por cualquier motor</span></td>
-              <td><span class="en">No lock-in; add engines without moving data</span><span class="es">Sin dependencia de un proveedor; añades motores sin mover datos</span></td></tr>
-          <tr><td><span class="en">Ran marts on Lake Compute</span><span class="es">Ejecutaste marts en Lake Compute</span></td>
-              <td><span class="en">Engine chosen model by model, one DAG</span><span class="es">Motor elegido modelo a modelo, en un solo DAG</span></td>
-              <td><span class="en">Warehouse compute kept for what needs it</span><span class="es">El cómputo del warehouse se reserva para lo que de verdad lo necesita</span></td></tr>
+          <tr><td><span class="en">Landed data with personal data hashed at the source</span><span class="es">Cargaste los datos con los datos personales con hash desde el origen</span></td>
+              <td><span class="en">Governance starts before the warehouse</span><span class="es">El gobierno empieza antes del warehouse</span></td>
+              <td><span class="en">Personal data never travels in clear</span><span class="es">Los datos personales nunca viajan en claro</span></td></tr>
+          <tr><td><span class="en">Built marts with dbt Wizard</span><span class="es">Construiste marts con dbt Wizard</span></td>
+              <td><span class="en">Tested models, one ref() graph</span><span class="es">Modelos con tests, un solo grafo de ref()</span></td>
+              <td><span class="en">Faster delivery, with a human in control</span><span class="es">Entrega más rápida, con una persona al mando</span></td></tr>
           <tr><td><span class="en">Governed in the dbt platform</span><span class="es">Gobernaste en la plataforma dbt</span></td>
               <td><span class="en">Unsafe changes fail the build</span><span class="es">Los cambios inseguros hacen fallar el build</span></td>
               <td><span class="en">Audit-ready by default; personal data stays out</span><span class="es">Listo para auditoría por defecto; los datos personales se quedan fuera</span></td></tr>
           <tr><td><span class="en">Added docs, rules, metrics and a semantic view</span><span class="es">Añadiste documentación, reglas, métricas y una vista semántica</span></td>
               <td><span class="en">One definition per number, in every tool</span><span class="es">Una sola definición por cifra, en todas las herramientas</span></td>
               <td><span class="en">Agents and people get the same answer</span><span class="es">Agentes y personas obtienen la misma respuesta</span></td></tr>
-          <tr><td><span class="en">Published the Agents Schema</span><span class="es">Publicaste el Agents Schema</span></td>
-              <td><span class="en">Context as open tables next to the data</span><span class="es">El contexto como tablas abiertas junto a los datos</span></td>
+          <tr><td><span class="en">Gave the agent the project's rules</span><span class="es">Diste al agente las reglas del proyecto</span></td>
+              <td><span class="en">Context written once in dbt, reviewed like code</span><span class="es">Contexto escrito una vez en dbt, revisado como código</span></td>
               <td><span class="en">Fix a wrong answer once; every agent gets the fix</span><span class="es">Corriges una respuesta errónea una vez y todos los agentes reciben la corrección</span></td></tr>
         </tbody>
       </table>
@@ -265,17 +270,17 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   </section>
 
   <footer>
-    <p>Fivetran Managed Data Lake Service · Fivetran Lake Compute · Snowflake · dbt platform · dbt Wizard · Agents Schema · Snowflake Cortex</p>
-    <p class="en">Lab environments are provisioned and removed by LabStudios. Never paste a password, key or token anywhere except the field the worksheet names.</p>
-    <p class="es">LabStudios aprovisiona y elimina los entornos del laboratorio. No pegues nunca una contraseña, clave o token en ningún sitio salvo en el campo que indica la hoja de trabajo.</p>
+    <p>Snowflake · dbt platform · dbt Wizard · Snowflake Cortex · Fivetran Managed Data Lake Service and Lake Compute (instructor demo)</p>
+    <p class="en">Your Snowflake trial and your token are yours. Never paste the token anywhere except the password fields the worksheet names. <a href="labstudios/roadmap.html">Archived LabStudios edition</a>.</p>
+    <p class="es">Tu prueba de Snowflake y tu token son tuyos. No pegues nunca el token en ningún sitio salvo en los campos de contraseña que indica la hoja de trabajo. <a href="labstudios/roadmap.html">Edición LabStudios archivada</a>.</p>
   </footer>
 </div>
 <script>
 (function () {
   var TITLE = { en: "Agent Ready Lab", es: "Laboratorio Agent Ready" };
   var DESC = {
-    en: "Hands-on lab: from a PostgreSQL source to a governed, agent-ready data product in one session, with Fivetran Managed Data Lake Service, Lake Compute, Snowflake, the dbt platform, dbt Wizard, the Agents Schema and Snowflake Cortex.",
-    es: "Laboratorio práctico: de un origen PostgreSQL a un producto de datos gobernado y listo para agentes en una sola sesión, con Fivetran Managed Data Lake Service, Lake Compute, Snowflake, la plataforma dbt, dbt Wizard, el Agents Schema y Snowflake Cortex."
+    en: "Hands-on lab: from a PostgreSQL source to a governed, agent-ready data product in one session, with Snowflake, the dbt platform, dbt Wizard and Snowflake Cortex, plus a live demo of Fivetran Managed Data Lake Service and Lake Compute.",
+    es: "Laboratorio práctico: de un origen PostgreSQL a un producto de datos gobernado y listo para agentes en una sola sesión, con Snowflake, la plataforma dbt, dbt Wizard y Snowflake Cortex, más una demo en directo de Fivetran Managed Data Lake Service y Lake Compute."
   };
   function apply(l, persist) {
     document.documentElement.lang = l;

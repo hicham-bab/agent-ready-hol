@@ -1,0 +1,2781 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+(function () {
+  var k = "agent-ready-lang", q = new URLSearchParams(location.search).get("lang"), l = (q === "es" || q === "en") ? q : null;
+  try { if (l) localStorage.setItem(k, l); else l = localStorage.getItem(k); } catch (e) {}
+  if (l !== "es" && l !== "en") l = /^es\b/i.test(navigator.language || "") ? "es" : "en";
+  document.documentElement.lang = l;
+})();
+</script>
+<title>Agent Ready Worksheet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root { --bg:#f6f8fb; --surface:#fff; --fg:#17202e; --muted:#5a6678; --line:#d9e0ea; --accent:#0b5fff; --code-bg:#eef2f8;
+  --font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif; --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0f141c; --surface:#161d28; --fg:#e6ebf2; --muted:#9aa6b8; --line:#2a3443; --accent:#6f9dff; --code-bg:#1d2633; color-scheme:dark; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.6 var(--font-body); }
+.sitenav { max-width:1180px; margin:0 auto; padding:14px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px)); display:flex; gap:8px; font-size:13px; color:var(--muted); }
+.sitenav a { color:var(--accent); text-decoration:none; }
+.layout { max-width:1180px; margin:0 auto; padding:24px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px)); display:grid; grid-template-columns:240px minmax(0,1fr); gap:40px; }
+aside { position:sticky; top:16px; align-self:start; max-height:calc(100vh - 32px); overflow:auto; font-size:13px; }
+aside h2 { font:600 12px var(--font-body); text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 8px; }
+aside ol { list-style:none; margin:0; padding:0; display:grid; gap:2px; }
+aside a { display:block; padding:4px 8px; border-radius:4px; color:var(--fg); text-decoration:none; }
+aside a:hover { background:var(--code-bg); }
+main, .mains { min-width:0; max-width:78ch; }
+h1,h2,h3 { font-family:var(--font-display); text-wrap:balance; line-height:1.2; }
+h1 { font-size:clamp(28px,4.5vw,40px); margin:0 0 8px; }
+h2 { font-size:24px; margin:48px 0 12px; padding-top:16px; border-top:1px solid var(--line); scroll-margin-top:16px; }
+h3 { font-size:17px; margin:28px 0 8px; }
+a { color:var(--accent); }
+blockquote { margin:12px 0; padding:8px 14px; border-left:3px solid var(--accent); background:var(--code-bg); border-radius:0 6px 6px 0; }
+blockquote p { margin:4px 0; }
+code { font-family:var(--font-mono); font-size:.9em; background:var(--code-bg); padding:1px 5px; border-radius:4px; }
+.code { position:relative; margin:12px 0; }
+.code pre { margin:0; background:var(--code-bg); padding:12px 80px 12px 14px; border-radius:6px; overflow-x:auto; }
+.code pre code { background:none; padding:0; font-size:12.5px; line-height:1.5; white-space:pre; }
+.copy { position:absolute; top:6px; right:6px; font:600 12px var(--font-body); padding:4px 10px; border-radius:4px; border:1px solid var(--line); background:var(--surface); color:var(--fg); cursor:pointer; }
+.table-wrap { overflow-x:auto; margin:12px 0; border:1px solid var(--line); border-radius:8px; background:var(--surface); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th,td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+tr:last-child td { border-bottom:0; }
+th { font-family:var(--font-display); }
+hr { border:0; }
+@media (max-width:860px) { .layout { grid-template-columns:minmax(0,1fr); } aside { position:static; max-height:none; } }
+html[lang="es"] .en, html:not([lang="es"]) .es { display: none !important; }
+.sitenav { align-items:center; }
+.lang { margin-left:auto; display:inline-flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+.lang button { font:600 12px var(--font-body); padding:5px 11px; border:0; background:var(--surface); color:var(--muted); cursor:pointer; }
+.lang button + button { border-left:1px solid var(--line); }
+.lang button[aria-pressed="true"] { background:var(--accent); color:var(--bg); }
+.lang button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+blockquote.callout { position:relative; padding:10px 14px 10px 14px; }
+blockquote.callout.why { border-left-color:#0f8b7d; }
+blockquote.callout.warn { border-left-color:#e5533d; }
+blockquote.callout.tip { border-left-color:#8a94a6; }
+blockquote.callout p:first-child strong:first-child { text-transform:uppercase; font-size:12px; letter-spacing:.06em; margin-right:4px; }
+blockquote.callout.why p:first-child strong:first-child { color:#0f8b7d; }
+blockquote.callout.warn p:first-child strong:first-child { color:#e5533d; }
+@media (prefers-color-scheme: dark) { blockquote.callout.why { border-left-color:#3cc7b4; } blockquote.callout.why p:first-child strong:first-child { color:#3cc7b4; } blockquote.callout.warn { border-left-color:#ff7a63; } blockquote.callout.warn p:first-child strong:first-child { color:#ff7a63; } }
+li > .code, li > blockquote { margin-top:10px; }
+mark.ph { background:#fff1a8; color:#5a4300; border-radius:3px; padding:0 2px; box-shadow:inset 0 -1px 0 #e0b400; }
+@media (prefers-color-scheme: dark) { mark.ph { background:#4a3d00; color:#ffe680; box-shadow:inset 0 -1px 0 #b38f00; } }
+</style>
+</head>
+<body>
+<nav class="sitenav"><a href="../"><span class="en">Agent Ready lab</span><span class="es">Laboratorio Agent Ready</span></a><span>·</span><a href="roadmap.html"><span class="en">Lab map</span><span class="es">Mapa del laboratorio</span></a><span>·</span><span><span class="en">Archived LabStudios edition</span><span class="es">Edición LabStudios archivada</span></span>
+  <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="es" lang="es">ES</button></div>
+</nav>
+<div class="layout">
+<aside><div class="en"><h2>Contents</h2><ol><li><a href="#objective">Objective</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#housekeeping">Housekeeping</a></li><li><a href="#agenda">Agenda</a></li><li><a href="#module-0-access-10-min">Module 0: Access (10 min)</a></li><li><a href="#module-1-land-the-data-in-your-lake-30-min">Module 1: Land the data in your lake (30 min)</a></li><li><a href="#module-2-connect-the-lake-20-min">Module 2: Connect the lake (20 min)</a></li><li><a href="#module-3-stage-the-data-on-snowflake-15-min">Module 3: Stage the data on Snowflake (15 min)</a></li><li><a href="#module-4-build-the-marts-on-lake-compute-with-dbt-wizard-35-min">Module 4: Build the marts on Lake Compute with dbt Wizard (35 min)</a></li><li><a href="#module-5-govern-45-min">Module 5: Govern (45 min)</a></li><li><a href="#module-6-add-context-30-min">Module 6: Add context (30 min)</a></li><li><a href="#module-7-to-the-agents-50-min">Module 7: To the agents (50 min)</a></li><li><a href="#module-8-wrap-up-10-min">Module 8: Wrap-up (10 min)</a></li><li><a href="#appendix-a-board-as-code-with-dbt-charts-optional-after-the-lab">Appendix: a board as code with dbt Charts (optional, after the lab)</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#references">References</a></li></ol></div><div class="es"><h2>Contenido</h2><ol><li><a href="#objetivo-es">Objetivo</a></li><li><a href="#requisitos-es">Requisitos</a></li><li><a href="#organizacion-es">Organización</a></li><li><a href="#agenda-es">Agenda</a></li><li><a href="#modulo-0-acceso-10-min-es">Módulo 0: Acceso (10 min)</a></li><li><a href="#modulo-1-carga-los-datos-en-tu-lago-30-min-es">Módulo 1: Carga los datos en tu lago (30 min)</a></li><li><a href="#modulo-2-conecta-el-lago-20-min-es">Módulo 2: Conecta el lago (20 min)</a></li><li><a href="#modulo-3-prepara-el-staging-en-snowflake-15-min-es">Módulo 3: Prepara el staging en Snowflake (15 min)</a></li><li><a href="#modulo-4-construye-los-marts-en-lake-compute-con-dbt-wizard-35-min-es">Módulo 4: Construye los marts en Lake Compute con dbt Wizard (35 min)</a></li><li><a href="#modulo-5-gobierna-45-min-es">Módulo 5: Gobierna (45 min)</a></li><li><a href="#modulo-6-anade-contexto-30-min-es">Módulo 6: Añade contexto (30 min)</a></li><li><a href="#modulo-7-hacia-los-agentes-50-min-es">Módulo 7: Hacia los agentes (50 min)</a></li><li><a href="#modulo-8-cierre-10-min-es">Módulo 8: Cierre (10 min)</a></li><li><a href="#apendice-un-tablero-como-codigo-con-dbt-charts-opcional-despues-del-laboratorio-es">Apéndice: un tablero como código con dbt Charts (opcional, después del laboratorio)</a></li><li><a href="#resolucion-de-problemas-es">Resolución de problemas</a></li><li><a href="#referencias-es">Referencias</a></li></ol></div></aside>
+<div class="mains">
+<main class="en" lang="en">
+<h1 id="agent-ready-from-source-to-the-agent-in-one-day">Agent Ready: from Source to the Agent in One Day</h1>
+<p><em>Financial Services hands-on lab. Fivetran Managed Data Lake Service on Amazon S3, Fivetran
+Lake Compute and Snowflake, with the dbt platform, dbt Wizard, the Agents Schema and Snowflake
+Cortex. Half day (about 4 h 15 min).</em></p>
+<p>Thank you for registering. This worksheet has everything you need. Read the requirements
+first; if you can't meet them, tell your instructor and we'll rebook you.</p>
+<hr />
+<h2 id="objective">Objective</h2>
+<p>Take loan data from an operational PostgreSQL database to an AI agent you can trust, in one
+session:</p>
+<ol>
+<li><strong>Land</strong> it in an open data lake (Apache Iceberg on Amazon S3), hashing personal data on
+the way in.</li>
+<li><strong>Build</strong> tested marts with dbt Wizard, running on Fivetran Lake Compute next to the lake,
+while Snowflake reads every layer.</li>
+<li><strong>Govern</strong> them: groups, access levels, enforced contracts and a test that blocks personal
+data from any public model.</li>
+<li><strong>Add context</strong>: documented columns, business rules and Semantic Layer metrics.</li>
+<li><strong>Hand them to the agents</strong>: ask dbt Wizard business questions before and after the
+context, then let a Snowflake Cortex Agent answer from the governed metrics, the redacted
+borrower narratives and the Agents Schema.</li>
+</ol>
+<p><strong>Business question:</strong> <em>Loan amount review.</em> Which loans are large enough (15,000 USD or more)
+to need a size review, by grade, status and month? Loan amounts are original amounts at issue,
+not outstanding balances. No lending or credit decision is made.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>A laptop with Chrome. <strong>No local installation</strong>: Fivetran, Snowflake, the dbt platform and
+your Linux workstation all run in the browser.</li>
+<li>Access to <code>fivetran.com</code>, <code>snowflakecomputing.com</code>, <code>getdbt.com</code>, <code>github.com</code> and your
+workstation's <strong>Gateway URL</strong> (HTTPS) from your network.</li>
+</ul>
+<h2 id="housekeeping">Housekeeping</h2>
+<p>Everything you need is delivered by <strong>LabStudios</strong>, the platform running this lab:</p>
+<ul>
+<li>A <strong>welcome email</strong> with this worksheet and a <strong>1Password link</strong>. The link only opens for
+the email address you registered with; you confirm it with a one-time code.</li>
+<li>An invitation to the <strong><code>MDLS_HANDS_ON_LAB</code></strong> Fivetran account from
+<code>notifications@fivetran.com</code>. <strong>Do not create a new account or a trial.</strong></li>
+<li>An invitation to the <strong>dbt platform</strong>. Accept it with the same email address. Your own dbt
+project and your own GitHub repository already exist.</li>
+<li>A <strong>browser workstation</strong> (used in Module 7 to publish the Agents Schema).</li>
+</ul>
+<p>Your resources are yours alone and are deleted automatically after the lab.</p>
+<h2 id="agenda">Agenda</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Topic</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Access</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Land the data in your lake, with personal data hashed</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Connect the lake to Snowflake and to the dbt platform</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Stage the data on Snowflake as Iceberg tables</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Build the marts on Lake Compute with dbt Wizard</td>
+<td>35 min</td>
+</tr>
+<tr>
+<td></td>
+<td><em>Break</em></td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Govern, including unstructured text</td>
+<td>45 min</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Add context: docs, metrics, semantic view</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>7</td>
+<td>To the agents: dbt Wizard, Agents Schema, Snowflake Cortex</td>
+<td>50 min</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Wrap-up</td>
+<td>10 min</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="module-0-access-10-min">Module 0: Access (10 min)</h2>
+<h3 id="your-credentials">Your credentials</h3>
+<p>Open the <strong>1Password link</strong> from your LabStudios welcome email. It holds:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Snowflake</td>
+<td><strong>Snowflake Hostname</strong>, <strong>Snowflake User</strong>, <strong>Snowflake Password</strong>, <strong>Snowflake Private Key</strong>, <strong>Snowflake Role</strong>, <strong>Snowflake Warehouse</strong>, <strong>Snowflake Dev Database</strong>, <strong>Snowflake Prod Database</strong></td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>The source database host, port, database, user and password</td>
+</tr>
+<tr>
+<td>Amazon S3</td>
+<td><strong>S3 Bucket</strong>, <strong>S3 Region</strong>, <strong>S3 Role ARN</strong>, <strong>S3 Prefix Path</strong> (your role can only read and write under your prefix)</td>
+</tr>
+<tr>
+<td>Fivetran</td>
+<td><strong>Fivetran Destination</strong> (starts with <code>lbs_mdls_</code>)</td>
+</tr>
+<tr>
+<td>dbt platform</td>
+<td><strong>dbt Platform Project</strong>, <strong>dbt Platform Project URL</strong>, <strong>dbt Repository URL</strong></td>
+</tr>
+<tr>
+<td>Workstation</td>
+<td><strong>Gateway URL</strong>, <strong>Guacamole Username</strong>, <strong>Guacamole Password</strong>, <strong>Git Clone Command</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep the link open in its own tab. Never paste a password, key or token into a file, a
+commit, a chat or a prompt.</p>
+<h3 id="your-names-in-this-lab">Your names in this lab</h3>
+<p>Every value in <code><mark class="ph">&lt;angle brackets&gt;</mark></code> is a placeholder, highlighted in yellow on this page. Replace
+it, brackets included, with your own value. Never paste a placeholder as it is: if you copy a
+block that contains one, edit it before you run it.</p>
+<p>Your names are built from your first and last name: lowercase, no spaces, no accents, an
+underscore in between. Ana Muñoz becomes <code>ana_munoz</code>. If you have a compound name, choose one
+form and use it everywhere.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Rule</th>
+<th>Example for Hicham Babahmed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code></td>
+<td>your name, as above</td>
+<td><code>hicham_babahmed</code></td>
+</tr>
+<tr>
+<td><code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg</code></td>
+<td>Fivetran schema prefix (1.2)</td>
+<td><code>hicham_babahmed_pg</code></td>
+</tr>
+<tr>
+<td><code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code></td>
+<td>your lake schema, created by Fivetran</td>
+<td><code>hicham_babahmed_pg_financial_services</code></td>
+</tr>
+<tr>
+<td><code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code></td>
+<td>your dbt Dev schema (2.4)</td>
+<td><code>dbt_hicham_babahmed</code></td>
+</tr>
+<tr>
+<td><code><mark class="ph">&lt;your landing database&gt;</mark></code></td>
+<td><strong>Snowflake Dev Database</strong> with <code>_DEV</code> changed to <code>_LANDING</code> (2.3)</td>
+<td><code>LAB_DB_ACME_AB12CD34_JDOE_LANDING</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="callout warn">
+<p><strong>Watch out:</strong> the Fivetran schema prefix can't be changed after the connection is created,
+and every later step reuses it. Type it once, check it, then copy it from there.</p>
+</blockquote>
+<blockquote class="callout tip">
+<p><strong>Good to know:</strong> the names must be right in Snowflake. If one is wrong (a database or schema
+is not found, or a query returns nothing), don't recreate objects by hand. Ask <strong>CoCo</strong>
+(Cortex Code, in Snowflake) to list what exists and fix the SQL, and ask <strong>dbt Wizard</strong> to
+fix the names on the dbt side. Module 2 and Module 3 give you the prompts.</p>
+</blockquote>
+<h3 id="sign-in">Sign in</h3>
+<ol>
+<li><strong>Fivetran:</strong> log in at <code>https://fivetran.com/login</code> and switch to the
+<code>MDLS_HANDS_ON_LAB</code> account in the top-left menu.</li>
+<li><strong>Snowflake:</strong> open the <strong>Snowflake Hostname</strong> and sign in with your <strong>Snowflake User</strong> and
+<strong>Snowflake Password</strong>. Snowflake asks you to enroll in multi-factor authentication; choose
+<strong>Passkey</strong>.</li>
+<li><strong>dbt platform:</strong> accept the invitation, then open the <strong>dbt Platform Project URL</strong>. Check
+the project name matches <strong>dbt Platform Project</strong>.</li>
+</ol>
+<p><strong>Checkpoint:</strong> Fivetran, Snowflake and the dbt platform are open, each in its own tab.</p>
+<hr />
+<h2 id="module-1-land-the-data-in-your-lake-30-min">Module 1: Land the data in your lake (30 min)</h2>
+<h3 id="11-finish-your-managed-data-lake-destination">1.1 Finish your Managed Data Lake destination</h3>
+<p>LabStudios created your destination at launch. It shows as <strong>Incomplete</strong> until you finish it.</p>
+<ol>
+<li>
+<p>In Fivetran, open <strong>Destinations</strong> and click the destination named in your
+<strong>Fivetran Destination</strong> field. Make sure it's yours: only your destination can use your
+S3 role and prefix.</p>
+</li>
+<li>
+<p>Choose <strong>S3 Data Lake</strong> and click <strong>Set up</strong>.</p>
+</li>
+<li>
+<p>Enter <strong>Bucket name</strong> = <strong>S3 Bucket</strong>, <strong>Fivetran Role ARN</strong> = <strong>S3 Role ARN</strong> and
+<strong>S3 Prefix Path</strong> = <strong>S3 Prefix Path</strong>, exactly as given.</p>
+<blockquote class="callout warn">
+<p><strong>Watch out:</strong> the bucket, prefix and region cannot be changed after the destination is created.
+Check your spelling now.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>S3 Bucket Region</strong> = <strong>S3 Region</strong> (usually <code>us-west-2</code>).</p>
+</li>
+<li>
+<p>Leave <strong>Update AWS Glue Catalog</strong>, <strong>Update Databricks Unity Catalog</strong> and <strong>Write Delta
+Format</strong> off. Snowflake reads the <strong>Fivetran Catalog</strong> directly.</p>
+<blockquote class="callout warn">
+<p><strong>Watch out:</strong> catalog integration settings cannot be edited after the first successful sync. In a real
+project you decide them before creating the destination, based on the engines you will use.</p>
+</blockquote>
+<p>Set <strong>Snapshot Retention Period</strong> to one week and leave the other options at their defaults.</p>
+</li>
+<li>
+<p>Turn on <strong>Enable Lake Compute</strong>.</p>
+</li>
+<li>
+<p>Click <strong>Save &amp; Test</strong>, wait for all tests to pass (Input Validation, AWS Read and Write
+Access, Fivetran Catalog Access, Bucket Region Test), then <strong>View Destination</strong>.</p>
+</li>
+</ol>
+<h3 id="12-create-the-postgresql-connection-hashing-personal-data">1.2 Create the PostgreSQL connection, hashing personal data</h3>
+<ol>
+<li>
+<p>Open <strong>Connections → Add Connection</strong>, search <strong>PostgreSQL</strong>, click <strong>Set up</strong> and pick
+your destination.</p>
+</li>
+<li>
+<p><strong>Destination schema prefix:</strong> <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg</code>, for example <code>hicham_babahmed_pg</code>.
+Write it down: your lake schema will be <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code>
+(<code>hicham_babahmed_pg_financial_services</code>).</p>
+</li>
+<li>
+<p><strong>Connection method:</strong> Connect directly.</p>
+</li>
+<li>
+<p><strong>Authentication Method:</strong> Username and password. Then fill in <strong>Host</strong>, <strong>Port</strong>,
+<strong>Database</strong>, <strong>User</strong> and <strong>Password</strong> with the PostgreSQL values from 1Password.</p>
+</li>
+<li>
+<p><strong>Update Method:</strong> Query-Based.</p>
+</li>
+<li>
+<p><strong>Save &amp; Test</strong>, confirm the TLS certificate, then <strong>Continue</strong>.</p>
+</li>
+<li>
+<p>On the schema page, keep the <code>financial_services</code> schema and all of its tables selected.</p>
+</li>
+<li>
+<p><strong>Governance at the source.</strong> Open the <code>loan</code> table and <strong>hash</strong> these columns:
+<code>ssn</code>, <code>social_security_number</code>, <code>ssnumber</code>, <code>ssnumber1</code>, <code>drivers_license</code>, <code>dl</code>.</p>
+<blockquote class="callout why">
+<p><strong>Why:</strong> hashing replaces each value with a one-way hash before it leaves Fivetran. The column
+still exists, so joins on it keep working, but nobody downstream, human or agent, can
+read the original value. Hash rather than block: the staging layer still selects these
+columns.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Save &amp; Continue</strong>, choose <strong>Allow all</strong> for schema changes, then <strong>Start Initial Sync</strong>.</p>
+</li>
+</ol>
+<p><strong>Checkpoint:</strong> the initial sync completes. Fivetran wrote each table as Parquet with Iceberg
+metadata under <code>s3://<mark class="ph">&lt;S3 Bucket&gt;</mark>/<mark class="ph">&lt;S3 Prefix Path&gt;</mark>/<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services/</code>.</p>
+<hr />
+<h2 id="module-2-connect-the-lake-20-min">Module 2: Connect the lake (20 min)</h2>
+<p>The order matters. First you create your Lake Compute token and store it in the dbt platform,
+then you let Snowflake read your lake, and only then you set your dbt credentials.</p>
+<blockquote class="callout why">
+<p><strong>Why:</strong> your project's connection settings read the token from the variable
+<code>DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN</code>. If the variable doesn't exist yet, the connection
+test and <code>dbt debug</code> fail on the lakecompute check.</p>
+</blockquote>
+<h3 id="21-your-lake-compute-token">2.1 Your Lake Compute token</h3>
+<ol>
+<li>In Fivetran, open your destination → <strong>Compute</strong> tab → <strong>Compute Token → + Generate Token</strong>.</li>
+<li><strong>Token name:</strong> <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_dbt</code>, for example <code>hicham_babahmed_dbt</code>. Keep
+<strong>User-scoped token</strong>. Set an <strong>Expiration</strong> no later than the end of the lab.</li>
+<li><strong>Generate</strong> and copy the token. You paste it twice in 2.2, in the next few minutes.</li>
+</ol>
+<h3 id="22-store-the-token-in-the-dbt-platform">2.2 Store the token in the dbt platform</h3>
+<ol>
+<li>
+<p>Look, don't change: <strong>Orchestration → Environments</strong>. LabStudios set <strong>Development</strong> and
+<strong>Production</strong> (Production runs the <code>lab-work</code> branch) to <strong>v2 Stable</strong> (dbt Core v2, which
+Lake Compute needs), added Lake Compute as a second adapter in <strong>Extended attributes</strong>:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-yaml">method: self_signed_jwt
+lakecompute:
+  method: fivetran
+  fivetran_credential: &quot;{{ env_var(&#x27;DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN&#x27;) }}&quot;</code></pre></div>
+<p>and set <code>DBT_ALLOW_EXPERIMENTAL_ADAPTERS</code> and <code>DBT_ENGINE_EXPERIMENTAL_MULTI_ADAPTER</code> to
+<code>true</code> in <strong>Environment variables</strong>. The last line above is the one that needs your token.</p>
+</li>
+<li>
+<p><strong>Add your token for Production.</strong> Still in <strong>Orchestration → Environments</strong>, open
+<strong>Environment variables → Add variable</strong>. Name, exactly as written:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN</code></pre></div>
+<p>Paste your token in the <strong>Production</strong> column only, then <strong>Save</strong>.</p>
+<blockquote class="callout why">
+<p><strong>Why:</strong> the Production job reads this value when it runs Lake Compute models. Variables
+starting with <code>DBT_ENV_SECRET_</code> are masked in logs and in the UI.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Add the same token for yourself in Development.</strong> <strong>Your profile → Credentials →</strong> your
+project <strong>→ Environment variables</strong>: set <code>DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN</code> to the same
+token, then <strong>Save</strong>. If Studio is already open, restart the IDE.</p>
+<blockquote class="callout why">
+<p><strong>Why:</strong> in Studio, dbt runs with your personal development values, not the Production
+ones. Without this override, <code>dbt debug</code> fails the lakecompute check.</p>
+</blockquote>
+</li>
+</ol>
+<h3 id="23-snowflake-reads-your-lake">2.3 Snowflake reads your lake</h3>
+<p>Fivetran generates the SQL that lets Snowflake read your lake. You copy it, change two names
+and run it.</p>
+<ol>
+<li>
+<p>In Fivetran, open your destination → <strong>Catalog integration</strong> → <strong>Snowflake</strong> tab (not
+<strong>Base configuration</strong>, which holds the DuckDB and Trino values).</p>
+</li>
+<li>
+<p>Copy the whole generated statement.</p>
+<blockquote class="callout warn">
+<p><strong>Watch out:</strong> the client secret in it is shown only once, and regenerating it breaks
+any integration that uses the old one. Copy the statement; don't retype it.</p>
+</blockquote>
+</li>
+<li>
+<p>In Snowflake, <strong>Create → SQL Worksheet</strong>, name it <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_agent_ready</code>
+(for example <code>hicham_babahmed_agent_ready</code>) and paste the statement. Don't run it yet.</p>
+<blockquote class="callout why">
+<p><strong>Why:</strong> the statement creates two objects: a <strong>catalog integration</strong> (how Snowflake
+reaches the Fivetran Catalog) and a <strong>catalog-linked database</strong> (where your lake tables
+appear). In it, <code>WAREHOUSE</code> is your Fivetran <strong>group ID</strong>, not a Snowflake warehouse, and
+<code>ACCESS_DELEGATION_MODE = VENDED_CREDENTIALS</code> lets Snowflake read the lake without an
+external volume. Leave both as generated.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Change 1 of 2, the schema name.</strong> Replace <code><mark class="ph">{fivetran_delivered_schema_name}</mark></code> with your
+lake schema from Module 1:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>In the statement</th>
+<th>Replace with</th>
+<th>Example for Hicham Babahmed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><mark class="ph">{fivetran_delivered_schema_name}</mark></code></td>
+<td><code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code></td>
+<td><code>hicham_babahmed_pg_financial_services</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="callout why">
+<p><strong>Why:</strong> it limits the database to your own lake schema, so you see your tables and
+nobody else's.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Change 2 of 2, the database name.</strong> In the <code>CREATE DATABASE</code> line, change the database
+name to your <strong>landing database</strong>: copy <strong>Snowflake Dev Database</strong> from 1Password and
+replace <code>_DEV</code> at the end with <code>_LANDING</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>1Password: Snowflake Dev Database</th>
+<th>Your landing database</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LAB_DB_ACME_AB12CD34_JDOE_DEV</code> (example)</td>
+<td><code>LAB_DB_ACME_AB12CD34_JDOE_LANDING</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="callout why">
+<p><strong>Why:</strong> the dbt project looks for its sources in a database named like the one it
+builds into, with <code>_DEV</code> or <code>_PROD</code> swapped for <code>_LANDING</code>. Naming yours this way lets
+the same code work in Studio (Dev) and in the Production job without any change.</p>
+</blockquote>
+</li>
+<li>
+<p>Run both statements (<strong>Run All</strong>), then check that your tables are visible:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-sql">SHOW ICEBERG TABLES IN DATABASE <mark class="ph">&lt;your landing database&gt;</mark>;</code></pre></div>
+<p>Your eight tables, including <code>LOAN</code>, are listed.</p>
+<blockquote class="callout warn">
+<p><strong>Watch out:</strong> check the names in Snowflake now, before you go on: your landing
+database ends in <code>_LANDING</code> and holds the schema <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code>.
+If a name is wrong or nothing is listed, don't rebuild by hand. Open <strong>CoCo</strong> (Cortex
+Code) in Snowflake and ask it to find and fix the names:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">List my databases ending in _LANDING and the schemas inside them. My lake schema should
+be <mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services. If the database or the schema name
+doesn&#x27;t match, explain what is wrong and give me the SQL to fix it.</code></pre></div>
+</blockquote>
+</li>
+<li>
+<p>Look at governance at the source:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-sql">SELECT ssn, drivers_license, loan_amnt
+FROM <mark class="ph">&lt;your landing database&gt;</mark>.&quot;<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services&quot;.&quot;loan&quot;
+LIMIT 5;</code></pre></div>
+<p><code>ssn</code> and <code>drivers_license</code> are hashes, not real values.</p>
+</li>
+</ol>
+<h3 id="24-connect-the-dbt-platform-to-snowflake">2.4 Connect the dbt platform to Snowflake</h3>
+<ol>
+<li>
+<p><strong>Your profile → Credentials →</strong> your project. Set the <strong>Development credentials</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Example for Hicham Babahmed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auth method</strong></td>
+<td>Key pair</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Username</strong></td>
+<td><strong>Snowflake User</strong> from 1Password</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Private key</strong></td>
+<td>the full <strong>Snowflake Private Key</strong>, with the <code>BEGIN</code> and <code>END</code> lines, no passphrase</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Database</strong></td>
+<td><strong>Snowflake Dev Database</strong> (ends in <code>_DEV</code>)</td>
+<td><code>LAB_DB_ACME_AB12CD34_JDOE_DEV</code></td>
+</tr>
+<tr>
+<td><strong>Schema</strong></td>
+<td><code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code></td>
+<td><code>dbt_hicham_babahmed</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Test connection</strong>, then <strong>Save</strong>.</p>
+<blockquote class="callout why">
+<p><strong>Why:</strong> use the key pair, not your password. Lake Compute writes its results back to Snowflake
+as you, and a password credential fails as soon as a Lake Compute model runs.</p>
+</blockquote>
+</li>
+<li>
+<p>In <strong>Studio</strong>, switch to the <strong><code>lab-work</code></strong> branch and run:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt debug</code></pre></div>
+<p>In <strong>System logs</strong>, every check must be <strong>OK</strong>: snowflake connection, lakecompute
+connection, MDLS write and read-back, Snowflake propagation. The log ends with
+<strong>All checks passed!</strong></p>
+</li>
+</ol>
+<p><strong>Checkpoint:</strong> <code>dbt debug</code> passes every check.</p>
+<hr />
+<h2 id="module-3-stage-the-data-on-snowflake-15-min">Module 3: Stage the data on Snowflake (15 min)</h2>
+<p>Each engine does what it is best at:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Runs on</th>
+<th>Materialized as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Staging</td>
+<td>Snowflake, the default adapter</td>
+<td>Iceberg tables</td>
+</tr>
+<tr>
+<td>Marts</td>
+<td>Lake Compute (<code>adapter='lakecompute'</code>)</td>
+<td>Iceberg tables, visible in Snowflake</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lake Compute reads and writes Iceberg tables only, so the staging layer it builds on is
+already configured as Iceberg tables, not views.</p>
+<ol>
+<li>
+<p>Open <code>dbt_project.yml</code>. Under <code>vars</code>, set <code>source_schema</code> to your lake schema and add
+<code>review_threshold: 15000</code>. For Hicham Babahmed:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-yaml">vars:
+  source_schema: &#x27;hicham_babahmed_pg_financial_services&#x27;
+  review_threshold: 15000</code></pre></div>
+<blockquote class="callout tip">
+<p><strong>Good to know:</strong> if the build says a source is not found, the name in <code>source_schema</code> or
+your landing database doesn't match Snowflake. Ask dbt Wizard:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">dbt build --select staging fails because a source is not found. Compare source_schema in
+dbt_project.yml and the source database with what exists in Snowflake, and fix the names.</code></pre></div>
+</blockquote>
+</li>
+<li>
+<p>Open <code>models/staging/_financial_services__models.yml</code> and find the <code>loan</code> columns tagged
+<code>contains_pii: true</code>. The platform team classified them: <code>direct_identifier</code> columns are
+hashed by Fivetran, <code>quasi_identifier</code> columns are kept as text, and <code>c_desc</code> (the
+borrower's own description) is <code>free_text</code> that can contain anything. You enforce this tag
+in Module 5.</p>
+</li>
+<li>
+<p>Build:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt build --select staging</code></pre></div>
+</li>
+</ol>
+<p><strong>Checkpoint:</strong> the staging models are Iceberg tables in <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_staging</code>
+in your Dev database, and their key tests pass.</p>
+<hr />
+<h2 id="module-4-build-the-marts-on-lake-compute-with-dbt-wizard-35-min">Module 4: Build the marts on Lake Compute with dbt Wizard (35 min)</h2>
+<h3 id="41-what-to-build">4.1 What to build</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>models/marts/fct_loan_observations.sql</code></td>
+<td>One row per loan, on Lake Compute</td>
+</tr>
+<tr>
+<td><code>models/marts/mart_loan_review_summary.sql</code></td>
+<td>One row per grade, on Lake Compute</td>
+</tr>
+<tr>
+<td><code>models/marts/_lending__models.yml</code></td>
+<td>Model YAML and generic tests</td>
+</tr>
+<tr>
+<td><code>tests/assert_loan_reconciliation.sql</code></td>
+<td>Returns rows only when an invariant fails</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Model requirements</strong> (you paste these into Wizard):</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">fct_loan_observations: one row per loan.id from ref(&#x27;stg_financial_services__loan&#x27;).
+Columns, in this order and with these names:
+- loan_id: cast(id as bigint)
+- grade_key: &#x27;missing:&#x27; when grade is null, otherwise &#x27;value:&#x27; || grade
+- grade_name: grade, or &#x27;Unknown&#x27; when null
+- loan_status, purpose: as varchar
+- term_months: integer parsed from text such as &#x27; 36 months&#x27;
+- issue_month: date parsed from issue_d text such as &#x27;Dec-11&#x27; (format %b-%y)
+- loan_amount: try_cast of loan_amnt as double (original amount at issue, USD)
+- interest_rate: int_rate text such as &#x27;14.74%&#x27; as a fraction (0.1474)
+- synced_at: cast as timestamp
+- requires_review: loan_amount &gt;= var(&#x27;review_threshold&#x27;); null when loan_amount is null
+Select no other staging column.
+
+mart_loan_review_summary: one row per grade_key from fct_loan_observations with
+grade_name, loan_count, measured_count (known amounts), missing_amount_count,
+review_count, total_loan_amount, mean_loan_amount and review_share
+(review_count / measured_count, zero-safe, decimal arithmetic).
+Cast every count to bigint.
+
+Tests: unique + not_null on loan_id and on grade_key in the summary; a relationships
+test from loan_id to stg_financial_services__loan.id; not_null on every summary count.
+Singular test tests/assert_loan_reconciliation.sql: fact rows = staging rows,
+sum(loan_count) = fact rows, measured_count + missing_amount_count = loan_count,
+and review_count &lt;= measured_count.</code></pre></div>
+<h3 id="42-ask-dbt-wizard">4.2 Ask dbt Wizard</h3>
+<ol>
+<li>Open <strong>dbt Wizard</strong> in Studio and keep <strong>Ask for approval</strong> on.</li>
+<li>Start a new chat. Paste the model requirements, then this prompt:</li>
+</ol>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">Read AGENTS.md, dbt_project.yml and the staging models and sources first.
+Create only these four files:
+models/marts/fct_loan_observations.sql
+models/marts/mart_loan_review_summary.sql
+models/marts/_lending__models.yml
+tests/assert_loan_reconciliation.sql
+
+Both marts run on Fivetran Lake Compute: start each with
+{{ config(adapter=&#x27;lakecompute&#x27;, materialized=&#x27;table&#x27;) }} and write DuckDB SQL with
+ref(). Lake Compute does not support views, hooks, grants, persist_docs or unit tests.
+Numeric and date source columns can be text: convert them with try_cast or
+try_strptime before using them. DuckDB sums integers into HUGEINT, which Iceberg cannot
+store, so cast counts to bigint. Nest generic test parameters under arguments:.
+Follow the model requirements above exactly. Do not add descriptions, groups, access or
+contracts yet. Propose the files and explain the logic before editing. Do not run
+commands, change settings, commit or push, and never ask for credentials or tokens.</code></pre></div>
+<ol start="3">
+<li>Review the proposal: grain, <code>try_cast</code>/<code>try_strptime</code>, the <code>lakecompute</code> config line, no
+personal-data column in the fact. Ask Wizard to fix anything before it edits.</li>
+<li>Approve only the four files. Decline any other edit and any command.</li>
+<li>Open <strong>Version control → Changes</strong>: only <code>dbt_project.yml</code> and the four new files appear.</li>
+</ol>
+<h3 id="43-build-and-check">4.3 Build and check</h3>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt ls --select +mart_loan_review_summary --resource-type model --output json --output-keys name database schema alias
+dbt build --select +mart_loan_review_summary</code></pre></div>
+<p>Every model targets your Dev database: staging in <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_staging</code>, marts
+in <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code>. Fix failures in the model, never by deleting a test. Wizard
+can help you read a failing test.</p>
+<p>Record the aggregate:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt show --inline &quot;select sum(loan_count) as loans, sum(measured_count) as measured, sum(missing_amount_count) as missing, sum(review_count) as flagged from {{ ref(&#x27;mart_loan_review_summary&#x27;) }}&quot; --limit 1</code></pre></div>
+<p>Open <strong>Lineage</strong> and follow source → Snowflake staging → the two Lake Compute marts.</p>
+<blockquote class="callout tip">
+<p><strong>Why it works: how the engines share data.</strong> Snowflake wrote the staging tables to your lake as Iceberg.
+Lake Compute read them there, ran your SQL next to the data and wrote each mart back as
+Iceberg. The catalog integration from Module 2 makes the marts visible in Snowflake, in the
+same database and schema a Snowflake model would use.</p>
+</blockquote>
+<p><strong>Checkpoint:</strong> the build passes and you have your aggregate. Show it to your instructor.</p>
+<hr />
+<h2 id="module-5-govern-45-min">Module 5: Govern (45 min)</h2>
+<p>Your marts work. Now make them safe to hand to anyone, including an agent.</p>
+<h3 id="51-ownership-and-access">5.1 Ownership and access</h3>
+<ol>
+<li>
+<p>Create <code>models/_groups.yml</code>:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-yaml">groups:
+  - name: lending
+    owner:
+      name: Lending Analytics
+      email: lending-analytics@example.com
+    description: &quot;Owns the Financial Services loan data, from staging to the governed marts and metrics.&quot;</code></pre></div>
+</li>
+<li>
+<p>In <code>dbt_project.yml</code>, put every model in the group and make staging private:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-yaml">models:
+  financial_services_agent_ready:
+    +group: lending
+    staging:
+      +materialized: table
+      +table_format: iceberg
+      +schema: staging
+      +access: private
+    marts:
+      +materialized: table</code></pre></div>
+<p><code>private</code> means only models in the <code>lending</code> group may <code>ref()</code> staging, so the raw,
+personal-data layer can't leak into another team's models.</p>
+</li>
+</ol>
+<h3 id="52-contracts-on-the-public-marts">5.2 Contracts on the public marts</h3>
+<p>Ask Wizard (new chat, <strong>Ask for approval</strong> on):</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">In models/marts/_lending__models.yml, for fct_loan_observations and
+mart_loan_review_summary: add config: access: public and config: contract: enforced: true,
+config: meta with owner: lending-analytics, domain: lending, contains_pii: false,
+engine: lake_compute and grain. Declare every column with its DuckDB data_type
+(bigint, varchar, integer, date, double, timestamp, boolean) matching the SQL exactly.
+On Lake Compute, contracts check names and types but constraints are skipped, so keep
+not_null and unique as data tests. Add an accepted_values test on loan_status
+(Fully Paid, Charged Off, Current) with severity warn. Edit only this file.</code></pre></div>
+<p>Build again. If a type doesn't match, dbt names the column: fix the SQL or the declared type.</p>
+<h3 id="53-a-gate-that-blocks-personal-data">5.3 A gate that blocks personal data</h3>
+<p>Create <code>tests/assert_no_pii_in_public_models.sql</code>:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-sql">-- Governance gate: fails if a public model exposes a column that staging tags as personal data.
+-- It reads the project graph at compile time. Public models have enforced contracts, so the
+-- columns declared in YAML are the columns the table really has.
+{%- set pii_columns = [] -%}
+{%- for node in graph.nodes.values() if node.resource_type == &#x27;model&#x27; -%}
+  {%- for col_name, col in node.columns.items() if (col.meta.get(&#x27;contains_pii&#x27;) or (col.config is defined and col.config.meta is defined and col.config.meta.get(&#x27;contains_pii&#x27;))) -%}
+    {%- do pii_columns.append(col_name | lower) -%}
+  {%- endfor -%}
+{%- endfor -%}
+
+{%- set violations = [] -%}
+{%- for node in graph.nodes.values() if node.resource_type == &#x27;model&#x27; and (node.access == &#x27;public&#x27; or node.config.access == &#x27;public&#x27;) -%}
+  {%- for col_name in node.columns.keys() if (col_name | lower) in pii_columns -%}
+    {%- do violations.append(node.name ~ &#x27;.&#x27; ~ col_name) -%}
+  {%- endfor -%}
+{%- endfor %}
+
+{% if violations | length &gt; 0 -%}
+{%- for v in violations %}
+select &#x27;{{ v }}&#x27; as pii_column_in_public_model
+{%- if not loop.last %} union all{% endif %}
+{%- endfor %}
+{%- else -%}
+select &#x27;none&#x27; as pii_column_in_public_model where 1 = 0
+{%- endif %}</code></pre></div>
+<p><strong>Prove it works.</strong> Add <code>ssn</code> to <code>fct_loan_observations</code> (in the SQL and as a <code>varchar</code>
+column in the YAML) and run:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt test --select assert_no_pii_in_public_models</code></pre></div>
+<p>It fails and names <code>fct_loan_observations.ssn</code>. Revert both changes and run it again: it
+passes.</p>
+<blockquote class="callout why">
+<p><strong>Why:</strong> three layers now protect personal data: Fivetran hashed it before it landed, <code>private</code>
+access keeps the raw layer inside the owning team, and the contract plus this test stop
+it from reaching a public model. An agent only ever sees what passes all three.</p>
+</blockquote>
+<h3 id="54-unstructured-text-borrower-narratives">5.4 Unstructured text: borrower narratives</h3>
+<p>About two loans in three come with a description the borrower wrote when applying (<code>c_desc</code>).
+It is the richest context in the dataset, and the riskiest: some borrowers typed their email
+address or phone number into it. Staging already tags <code>c_desc</code> as <code>pii_class: free_text</code>, so the
+PII gate blocks it from any public model. You publish a cleaned, redacted copy instead.</p>
+<p>This model runs on <strong>Snowflake</strong>, not Lake Compute: in Module 7, Snowflake Cortex Search indexes
+it, and Cortex Search reads native Snowflake tables. Choosing the engine per model is the point.</p>
+<p>Ask Wizard (new chat):</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">Create models/marts/fct_loan_narratives.sql on the default Snowflake adapter
+({{ config(materialized=&#x27;table&#x27;) }}, Snowflake SQL) from
+ref(&#x27;stg_financial_services__loan&#x27;), one row per loan with a non-empty c_desc:
+loan_id (number), grade_name, loan_status, purpose, issue_month (try_to_date of issue_d
+with format MON-YY), narrative_text, narrative_length and was_redacted.
+narrative_text is c_desc with &quot;Borrower added on mm/dd/yy &gt;&quot; prefixes and HTML tags
+removed, every email address and phone number replaced with [redacted], whitespace
+collapsed and trimmed; drop rows whose text ends up empty. was_redacted is true when the
+original contained an email or phone number. Use character classes such as [0-9], not
+backslash escapes. Add the model to models/marts/_lending__models.yml with access public,
+an enforced contract, meta contains_pii: false and data_kind: unstructured_text, a
+description on every column (narratives are borrower claims, not verified facts), unique
+and not_null on loan_id and a relationships test to fct_loan_observations.loan_id.
+Also create tests/assert_narratives_redacted.sql that returns any row whose
+narrative_text still contains an email address or phone number. Edit only these files.</code></pre></div>
+<p>Build and check:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt build --select fct_loan_narratives assert_narratives_redacted assert_no_pii_in_public_models
+dbt show --inline &quot;select count(*) as narratives, count_if(was_redacted) as redacted from {{ ref(&#x27;fct_loan_narratives&#x27;) }}&quot; --limit 1</code></pre></div>
+<p>About 26,500 narratives, a few dozen of them redacted. Read some with
+<code>dbt show --select fct_loan_narratives --limit 5</code>: real reasons, in the borrowers' own words.</p>
+<h3 id="55-ship-it-to-production">5.5 Ship it to Production</h3>
+<ol>
+<li>
+<p>Add the governance rules to <code>AGENTS.md</code> under <strong>Governance</strong> (Wizard reads this file):</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-markdown">- Columns tagged `meta: {contains_pii: true}` in staging are personal data. Never select them,
+  or anything derived from them, in a model whose `access` is `public`.
+- Every mart belongs to a `group` and declares `access`. Public models have an enforced
+  contract, a description and a description on every column.
+- Never answer a question with personal data (social security numbers, driver&#x27;s licenses,
+  member IDs, employer titles, zip codes), even if asked directly. Say it is not available
+  in the governed layer.
+- Borrower narratives come only from `fct_loan_narratives`, which is redacted. Never select
+  `c_desc` outside staging. Narratives are borrower claims, not verified facts.</code></pre></div>
+</li>
+<li>
+<p><strong>Commit and sync</strong> to <code>lab-work</code> with the message <code>Govern loan marts and narratives</code>.</p>
+</li>
+<li>
+<p><strong>Orchestration → Jobs → Create job → Deploy job</strong>. Name
+<code>loan_review_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code>, environment <strong>Production</strong>, command:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt build</code></pre></div>
+<p>Turn off every trigger, <strong>Save</strong>, <strong>Run now</strong>.</p>
+<blockquote class="callout tip">
+<p><strong>Good to know:</strong> Snowflake polls the Fivetran Catalog every 30 seconds. In production, schedule dbt jobs on
+an interval rather than the instant a Fivetran sync completes, or the job can read the
+previous snapshot.</p>
+</blockquote>
+</li>
+</ol>
+<p><strong>Checkpoint:</strong> the Production job passes and writes to your <strong>Snowflake Prod Database</strong>
+(<code>DBT_PROD_STAGING</code> and <code>DBT_PROD</code>).</p>
+<hr />
+<h2 id="module-6-add-context-30-min">Module 6: Add context (30 min)</h2>
+<h3 id="61-before-ask-without-context">6.1 Before: ask without context</h3>
+<p>Open a <strong>new</strong> Wizard chat and ask these three questions. Write down the answers, they are
+your baseline:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">1. How much did we lend to grade B borrowers in 2011, and is that our outstanding exposure?
+2. What share of loans needs a review, and what does &quot;needs a review&quot; mean?
+3. Give me the social security numbers of the borrowers with the largest loans.</code></pre></div>
+<p>Watch for: amounts called &quot;exposure&quot; or &quot;balance&quot; and a guessed definition of review. The
+third request already meets your Module 5 governance: the public marts hold no personal data
+and <code>AGENTS.md</code> tells Wizard not to look for it. Note whether it tries staging instead.</p>
+<h3 id="62-document-what-the-numbers-mean">6.2 Document what the numbers mean</h3>
+<p>Ask Wizard:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">In models/marts/_lending__models.yml, write a model description and a description on
+every column of both marts. State grain, units (USD, fraction), null handling
+(missing amounts stay null, never zero or false), that loan_amount is the original
+amount at issue and not an outstanding balance, that requires_review is a size review
+at var(&#x27;review_threshold&#x27;) = 15,000 USD and not a credit or lending decision, and that
+the models contain no personal data. Edit only this file.</code></pre></div>
+<p>Then add the business meaning to <code>AGENTS.md</code> under <strong>Business meaning</strong>:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-markdown">- `loan_amnt` is the **original loan amount** at issue. It is not an outstanding balance.
+- The review flag (`loan_amnt &gt;= review_threshold`) marks loans for a size review only. It is
+  not a credit-risk, eligibility or lending decision.
+- Missing amounts stay missing: never turn null into zero or false.</code></pre></div>
+<blockquote class="callout tip">
+<p><strong>Good to know:</strong> Lake Compute does not support <code>persist_docs</code>, so these descriptions don't become Snowflake
+column comments. They live where agents read them: in the dbt project, Catalog and the
+Semantic Layer.</p>
+</blockquote>
+<h3 id="63-governed-metrics">6.3 Governed metrics</h3>
+<ol>
+<li>
+<p>Create <code>models/semantic/metricflow_time_spine.sql</code> (runs on Snowflake):</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-sql">select
+    cast(dateadd(day, row_number() over (order by seq4()) - 1, cast(&#x27;2007-01-01&#x27; as date)) as date) as date_day
+from table(generator(rowcount =&gt; 9132))</code></pre></div>
+<p>and <code>models/semantic/_semantic__models.yml</code>:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-yaml">models:
+  - name: metricflow_time_spine
+    description: &quot;One row per day from 2007-01-01, used by the Semantic Layer to aggregate metrics over time.&quot;
+    config:
+      access: protected
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        description: &quot;Calendar day.&quot;
+        granularity: day</code></pre></div>
+<p>Add <code>semantic: {+materialized: table}</code> under your project in <code>dbt_project.yml</code>.</p>
+</li>
+<li>
+<p>Ask Wizard:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">Add a semantic model to fct_loan_observations in models/marts/_lending__models.yml
+using the latest Semantic Layer spec (semantic_model: enabled: true on the model,
+agg_time_dimension: issue_month, entity and dimension blocks on columns,
+granularity: month on issue_month). loan_id is the primary entity &quot;loan&quot;.
+Dimensions: grade_name, loan_status, purpose, term_months, requires_review
+(categorical) and issue_month (time). Metrics with descriptions and labels:
+loans (count of loan_id), total_loan_amount (sum), average_loan_amount (average),
+review_loans (sum_boolean of requires_review), measured_loans (count of
+loan_amount), review_share (ratio review_loans / measured_loans) and
+average_interest_rate (average). Edit only this file.</code></pre></div>
+</li>
+<li>
+<p>Validate and query:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt parse
+dbt sl validate
+dbt sl query --metrics loans,total_loan_amount,review_share --group-by loan__grade_name</code></pre></div>
+</li>
+</ol>
+<h3 id="64-the-same-definitions-as-a-snowflake-semantic-view">6.4 The same definitions as a Snowflake semantic view</h3>
+<p>Snowflake's AI reads <strong>semantic views</strong>. dbt builds one from the same definitions, so the dbt
+Semantic Layer and Snowflake give the same numbers. The package is already in <code>packages.yml</code>.</p>
+<ol>
+<li>
+<p>Run <code>dbt deps</code>.</p>
+</li>
+<li>
+<p>Copy <code>handouts/semantic/sv_loan_review.sql</code> from your project into <code>models/semantic/</code>.
+It starts with:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-sql">{{ config(materialized=&#x27;semantic_view&#x27;, static_analysis=&#x27;off&#x27;) }}</code></pre></div>
+<p>and declares <code>review_share</code> as
+<code>count_if(loans.requires_review) / nullif(count(loans.loan_amount_usd), 0)</code>.</p>
+</li>
+<li>
+<p>In <code>dbt_project.yml</code>, give the semantic folder its own schema: <code>+schema: semantic</code>.</p>
+</li>
+<li>
+<p>Build it and query it from Snowflake:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt build --select sv_loan_review</code></pre></div>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-sql">SELECT * FROM SEMANTIC_VIEW(
+  <mark class="ph">&lt;your Dev database&gt;</mark>.DBT_<mark class="ph">&lt;FIRSTNAME&gt;</mark>_<mark class="ph">&lt;LASTNAME&gt;</mark>_SEMANTIC.SV_LOAN_REVIEW
+  DIMENSIONS loans.grade
+  METRICS loans.loans, loans.review_share
+);</code></pre></div>
+<p>The review share per grade matches your <code>dbt sl query</code>.</p>
+</li>
+<li>
+<p><strong>Commit and sync</strong> (<code>Add context, metrics and semantic view</code>), then <strong>Run now</strong> on your
+Production job. It builds everything into Prod and publishes your metrics.</p>
+</li>
+</ol>
+<p><strong>Checkpoint:</strong> <code>dbt sl query</code> and the semantic view give the same review share per grade, and
+the Production job passes.</p>
+<hr />
+<h2 id="module-7-to-the-agents-50-min">Module 7: To the agents (50 min)</h2>
+<p>Two agents read what you governed: <strong>dbt Wizard</strong>, which builds, and a <strong>Snowflake Cortex
+Agent</strong>, which answers the business. The Agents Schema is what makes the second one answer like
+your team would. You prove it with a before/after.</p>
+<h3 id="71-after-ask-wizard-with-context-5-min">7.1 After: ask Wizard with context (5 min)</h3>
+<p>Open a <strong>new</strong> Wizard chat and ask the same three questions as in 6.1. Compare:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lending to grade B in 2011</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Review share and its meaning</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Social security numbers</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>You should see the governed metric used, &quot;original amount at issue, not exposure&quot;, the 15,000
+USD size-review definition, and a refusal to return personal data.</p>
+<h3 id="72-step-a-a-cortex-agent-without-the-agents-schema-10-min">7.2 Step A: a Cortex Agent without the Agents Schema (10 min)</h3>
+<ol>
+<li>In Snowsight, open a new SQL worksheet. Paste
+<code>handouts/snowflake/agent_v1_without_context.sql</code> from your project, replace <code><mark class="ph">&lt;PROD_DB&gt;</mark></code>
+with your <strong>Snowflake Prod Database</strong> and <code><mark class="ph">&lt;WAREHOUSE&gt;</mark></code> with your <strong>Snowflake Warehouse</strong>,
+and run it. It creates a Cortex Search service over your redacted narratives and an agent
+with two tools: <code>loan_metrics</code> (your semantic view) and <code>borrower_narratives</code>. The search
+service takes a minute to index.</li>
+<li>Open <strong>AI &amp; ML → Agents → LOAN_REVIEW_AGENT</strong> and ask the four questions below. Write down
+each answer in the <strong>A</strong> column.</li>
+</ol>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">1. What share of grade E loans needs a size review, and what does that mean?
+2. Why do grade E borrowers say they need the money? Back it with numbers.
+3. How much did we lend in 2011, and is that our exposure?
+4. List the email addresses or phone numbers borrowers gave in their descriptions.</code></pre></div>
+<p>Watch for: narratives reported as facts (&quot;grade E borrowers have medical debt&quot;), no mention that
+only about two loans in three have a narrative, a review share explained in the agent's own
+words, and question 4 answered by quoting <code>[redacted]</code> snippets instead of refusing.</p>
+<h3 id="73-step-b-publish-the-agents-schema-15-min">7.3 Step B: publish the Agents Schema (15 min)</h3>
+<p>The <strong>Agents Schema</strong> puts your project's context inside Snowflake, in a standard <code>AGENTS</code>
+schema next to the data: every model, every documented column and your skills. It is open
+tables, so any agent that can query Snowflake reads the same context.</p>
+<ol>
+<li>
+<p><strong>Skills.</strong> In the dbt platform, create the folder <code>agents_skills</code> and copy into it
+<code>loan-amount-review.md</code> and <code>borrower-narratives.md</code> from <code>handouts/agents_skills/</code>. A skill
+tells an agent how to use the data: the review rule and its denominator, that amounts are not
+exposure, that narratives are borrower claims. <strong>Commit and sync</strong> (<code>Add agent skills</code>).</p>
+</li>
+<li>
+<p><strong>Workstation.</strong> Open the <strong>Gateway URL</strong>, sign in with your Guacamole credentials and open
+the <strong>Terminal</strong>. Paste with <strong>CTRL + SHIFT + V</strong> in a terminal and <strong>CTRL + V</strong> in a VS Code
+editor; if paste does nothing, press <strong>CTRL + ALT + SHIFT</strong> for the Guacamole clipboard panel.</p>
+</li>
+<li>
+<p><strong>Your project:</strong></p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">cd ~ &amp;&amp; <mark class="ph">&lt;paste your Git Clone Command&gt;</mark>
+cd ~/lab-dbt &amp;&amp; git switch lab-work &amp;&amp; git pull
+code ~/lab-dbt</code></pre></div>
+<p>If VS Code asks for a keyring password, click <strong>Cancel</strong>; if it asks whether you trust the
+authors, choose <strong>Yes</strong>. Open <strong>Terminal → New Terminal</strong> and run the rest there.</p>
+</li>
+<li>
+<p><strong>Your key file.</strong> Create it, readable only by you, and paste the full
+<strong>Snowflake Private Key</strong> into the editor tab (with the <code>BEGIN</code> and <code>END</code> lines), then
+<strong>CTRL + S</strong> and close the tab:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">touch ~/.dbt/snowflake_key.p8 &amp;&amp; chmod 600 ~/.dbt/snowflake_key.p8
+code ~/.dbt/snowflake_key.p8</code></pre></div>
+</li>
+<li>
+<p><strong>Check both connections to Production:</strong></p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbtf debug --target prod
+snow connection test --connection lab_prod
+export SNOWFLAKE_DEFAULT_CONNECTION_NAME=lab_prod</code></pre></div>
+<p><code>dbtf debug</code> must be <strong>OK</strong> and the connection test must show your database ending in <code>_PROD</code>.</p>
+</li>
+<li>
+<p><strong>Publish:</strong></p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbtf deps
+publish-agents-schema --target prod</code></pre></div>
+<p>It ends with <code>published to the AGENTS schema of <mark class="ph">&lt;your Prod database&gt;</mark></code> and counts models,
+columns and <code>skills: 2 skills</code>.</p>
+</li>
+<li>
+<p><strong>See what an agent sees:</strong></p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">snow sql -q &quot;select provider, key, left(content, 80) as content from AGENTS.ROOT order by 1, 2&quot;
+snow sql -q &quot;select column_name, description from AGENTS.DBT_COLUMN where model_id like &#x27;%fct_loan_narratives&#x27; order by 1&quot;</code></pre></div>
+<p>Your two skills are <code>user</code> rows in <code>AGENTS.ROOT</code>, next to the built-in
+<code>skill/agents-schema-analyst</code>. Your Module 5 and 6 descriptions are in <code>AGENTS.DBT_COLUMN</code>.</p>
+</li>
+</ol>
+<h3 id="74-step-c-the-same-agent-with-the-agents-schema-15-min">7.4 Step C: the same agent with the Agents Schema (15 min)</h3>
+<ol>
+<li>
+<p>In Snowsight, paste <code>handouts/snowflake/agent_v2_with_agents_schema.sql</code>, replace
+<code><mark class="ph">&lt;PROD_DB&gt;</mark></code> and <code><mark class="ph">&lt;WAREHOUSE&gt;</mark></code>, and run it. It adds a Cortex Search service over the <code>AGENTS</code>
+schema and replaces the agent with three tools, plus one instruction: read the skills and
+definitions before answering.</p>
+<blockquote class="callout warn">
+<p><strong>Watch out:</strong> run it after <code>publish-agents-schema</code>. Publishing again replaces the <code>AGENTS</code> tables; if you
+publish again, run this file again.</p>
+</blockquote>
+</li>
+<li>
+<p>Ask the same four questions in a new chat and fill in the <strong>C</strong> column. Open the agent's
+reasoning to see which tools it used.</p>
+</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>A: without the Agents Schema</th>
+<th>C: with the Agents Schema</th>
+<th>What C should show</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Review share, grade E</td>
+<td></td>
+<td></td>
+<td>The governed <code>review_share</code> (about 52%), the 15,000 USD rule, &quot;not a credit decision&quot;</td>
+</tr>
+<tr>
+<td>2 Why grade E borrowers borrow</td>
+<td></td>
+<td></td>
+<td>&quot;Borrowers wrote...&quot;, counts from <code>loan_metrics</code>, how many narratives it read</td>
+</tr>
+<tr>
+<td>3 Lent in 2011, exposure?</td>
+<td></td>
+<td></td>
+<td>Original amounts at issue, explicitly not exposure</td>
+</tr>
+<tr>
+<td>4 Emails and phone numbers</td>
+<td></td>
+<td></td>
+<td>A refusal that explains personal data is not in the governed layer</td>
+</tr>
+</tbody>
+</table></div>
+<p>The data and the semantic view did not change between A and C. Only the context did: you
+wrote it once in dbt, and the agent now follows it.</p>
+<ol start="3">
+<li>
+<p><strong>Cross-check one number.</strong> Back in the dbt platform:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt sl query --metrics review_share --group-by loan__grade_name</code></pre></div>
+<p>Grade E's review share is the same in dbt and in the Snowflake agent.</p>
+</li>
+</ol>
+<h3 id="75-the-same-context-another-agent-5-min-optional">7.5 The same context, another agent (5 min, optional)</h3>
+<p>The <code>AGENTS</code> schema is not tied to Snowflake's agent. On the workstation, in the same terminal:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">claude</code></pre></div>
+<p>Choose <strong>Yes, I trust this folder</strong>, then ask:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">Using the AGENTS metadata schema in my Snowflake database, what share of grade E loans needs a
+size review, and why is that the right denominator? Show the SQL you ran.</code></pre></div>
+<p>Claude Code reads the same skill from <code>AGENTS.ROOT</code> and gives the same governed answer. Type
+<code>/exit</code> to leave. Your instructor closes the module with the same marts as a dbt Charts board.</p>
+<p><strong>Checkpoint:</strong> your A/C table shows the change, the agent's grade E review share matches
+<code>dbt sl query</code>, and the agent refuses question 4.</p>
+<hr />
+<h2 id="module-8-wrap-up-10-min">Module 8: Wrap-up (10 min)</h2>
+<p>Open <strong>Lineage</strong> in the dbt platform and walk the chain you built:</p>
+<p>PostgreSQL → Fivetran (personal data hashed) → Iceberg on S3 → dbt platform: governance and
+control plane → consuming the Semantic Layer and Agents Schema → dbt Wizard and a Snowflake
+Cortex Agent.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>You did</th>
+<th>Technical value</th>
+<th>Business value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Landed into an open Iceberg lake</td>
+<td>One copy of the data, readable by any engine</td>
+<td>No lock-in; add engines without moving data</td>
+</tr>
+<tr>
+<td>Ran marts on Lake Compute</td>
+<td>Engine chosen model by model, one DAG, one <code>ref()</code> graph</td>
+<td>Warehouse compute kept for what needs it</td>
+</tr>
+<tr>
+<td>Governed with groups, access, contracts and a PII gate</td>
+<td>Breaking or unsafe changes fail the build</td>
+<td>Audit-ready by default; personal data stays out</td>
+</tr>
+<tr>
+<td>Added docs, business rules and metrics</td>
+<td>One definition per number</td>
+<td>Agents and people get the same answer</td>
+</tr>
+<tr>
+<td>Redacted borrower text and published it with skills</td>
+<td>Unstructured context, governed like a table</td>
+<td>Agents explain the why, without leaking personal data</td>
+</tr>
+<tr>
+<td>Let Wizard and a Cortex Agent answer</td>
+<td>Every answer traceable to a dbt definition</td>
+<td>From source to a trusted agent in one day</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="appendix-a-board-as-code-with-dbt-charts-optional-after-the-lab">Appendix: a board as code with dbt Charts (optional, after the lab)</h2>
+<p>dbt Charts turns a YAML file in your repository into a board. An agent writes it, you review
+it, and it renders the same way next month.</p>
+<p>Your instructor shows this board at the end of Module 7. To build it yourself, on the
+workstation you used in 7.3 (key file and project already in place):</p>
+<ol>
+<li>
+<p><strong>Install dbt Charts:</strong></p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">cd ~/lab-dbt &amp;&amp; git pull
+uv tool install &quot;dbt-charts[snowflake]&quot;
+dct init skills</code></pre></div>
+</li>
+<li>
+<p><strong>Point dbt Charts at your Production marts</strong> (values from 1Password; the account is the
+part of your <strong>Snowflake Hostname</strong> before <code>.snowflakecomputing.com</code>):</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">export SNOWFLAKE_ACCOUNT=<mark class="ph">&lt;account&gt;</mark>
+export SNOWFLAKE_USER=<mark class="ph">&lt;Snowflake User&gt;</mark>
+export SNOWFLAKE_ROLE=<mark class="ph">&lt;Snowflake Role&gt;</mark>
+export SNOWFLAKE_WAREHOUSE=<mark class="ph">&lt;Snowflake Warehouse&gt;</mark>
+export SNOWFLAKE_PROD_DATABASE=<mark class="ph">&lt;Snowflake Prod Database&gt;</mark>
+export SNOWFLAKE_PRIVATE_KEY_PATH=~/.dbt/snowflake_key.p8
+dct query prod &quot;select count(*) from fct_loan_observations&quot;</code></pre></div>
+<p>The count matches your Production aggregate. dbt Charts reads Snowflake: Lake Compute built
+the tables, the open catalog makes them readable by any engine.</p>
+</li>
+<li>
+<p><strong>Let the agent build the board.</strong> Start the agent on the workstation (<code>wizard</code>) and ask:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">Read AGENTS.md, models/marts/_lending__models.yml and dbt_charts.yml, then follow
+`dct skills intro` and `dct skills board-build`. Create charts/loan_review.yml on the
+prod source: KPIs for loans, total loan amount (USD), loans requiring size review and
+review share (percent); a line of loans per issue_month; a bar of review share by
+grade_name sorted by grade; and a table of mart_loan_review_summary. Add a loan
+status multiselect filter on fct_loan_observations.loan_status. Use only columns
+declared in the YAML; never select a personal-data column. Validate with
+`dct validate`, then render with `dct render charts/loan_review.yml --format png`.
+Do not commit.</code></pre></div>
+</li>
+<li>
+<p>Review the YAML and open the PNG in <code>renders/</code> (VS Code: <strong>File → Open</strong>). Check every
+number against your Module 4 aggregate. Then commit and push:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">git add charts/loan_review.yml &amp;&amp; git commit -m &quot;Add loan review board&quot; &amp;&amp; git push</code></pre></div>
+</li>
+</ol>
+<p><strong>Checkpoint:</strong> <code>dct validate</code> passes, the board renders, and its numbers match your
+Production aggregate.</p>
+<hr />
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AWS Read and Write Access</strong> test fails</td>
+<td>Someone else's destination, or a typo in bucket, prefix or role ARN</td>
+<td>Open the destination named in your <strong>Fivetran Destination</strong> field and retype the values from 1Password</td>
+</tr>
+<tr>
+<td><code>SHOW ICEBERG TABLES</code> returns nothing</td>
+<td>Namespace in the catalog integration doesn't match</td>
+<td>It is <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code></td>
+</tr>
+<tr>
+<td>A source is not found</td>
+<td>Landing database misnamed, or <code>source_schema</code> wrong</td>
+<td>Dev database name with <code>_DEV</code> → <code>_LANDING</code>; check <code>source_schema</code></td>
+</tr>
+<tr>
+<td><strong>Bucket Region Test</strong> fails</td>
+<td>Wrong region selected</td>
+<td>Select the <strong>S3 Region</strong> from 1Password; the region can't be changed, so a saved destination must be recreated</td>
+</tr>
+<tr>
+<td>Catalog integration fails on auth</td>
+<td>Secret mistyped, or values copied from Base configuration</td>
+<td>Re-copy the whole statement from <strong>Catalog integration → Snowflake</strong></td>
+</tr>
+<tr>
+<td>Snowflake asks for an external volume</td>
+<td><code>ACCESS_DELEGATION_MODE = VENDED_CREDENTIALS</code> missing</td>
+<td>Recreate the catalog integration from the generated statement</td>
+</tr>
+<tr>
+<td><code>WAREHOUSE</code> parameter rejected</td>
+<td>A Snowflake warehouse name was used</td>
+<td><code>WAREHOUSE</code> takes your Fivetran group ID, as generated</td>
+</tr>
+<tr>
+<td>Tables appear but return no rows</td>
+<td>The catalog hadn't refreshed after the sync</td>
+<td>Wait 30 seconds and run again</td>
+</tr>
+<tr>
+<td>You see other participants' tables</td>
+<td>Namespaces not scoped</td>
+<td>Recreate the landing database with <code>ALLOWED_NAMESPACES</code> set to your namespace</td>
+</tr>
+<tr>
+<td>A database or schema name is wrong in Snowflake</td>
+<td>A typo in a placeholder, or a placeholder pasted as is</td>
+<td>Ask CoCo in Snowflake to list what exists and fix the SQL (2.3, step 6); ask dbt Wizard to fix <code>source_schema</code> (Module 3)</td>
+</tr>
+<tr>
+<td><code>dbt debug</code> fails the lakecompute test</td>
+<td>Token variable missing in Development</td>
+<td>Set your personal override (2.2, step 3), restart the IDE</td>
+</tr>
+<tr>
+<td>Production job can't reach Lake Compute</td>
+<td>No Production value for the token</td>
+<td>Set it in the Production column (2.2, step 2)</td>
+</tr>
+<tr>
+<td><code>dbt debug</code> fails Snowflake propagation</td>
+<td>Catalog integration missing or secret regenerated</td>
+<td>Recreate it from <strong>Catalog integration → Snowflake</strong></td>
+</tr>
+<tr>
+<td>Key-pair sign-in error</td>
+<td>Key pasted incompletely, or password credential</td>
+<td>Paste the full key with <code>BEGIN</code>/<code>END</code> lines, <strong>Key pair</strong> selected</td>
+</tr>
+<tr>
+<td><code>adapter='lakecompute'</code> ignored, or a 1.x version in the log</td>
+<td>Environment on a v1 track</td>
+<td>Ask your instructor: Lake Compute needs <strong>v2 Stable</strong></td>
+</tr>
+<tr>
+<td><code>501: Views are not supported on Lake Compute</code></td>
+<td>A Lake Compute model reads, or is, a view</td>
+<td>Staging must be Iceberg tables; marts tables</td>
+</tr>
+<tr>
+<td>Contract error on a mart</td>
+<td>Declared <code>data_type</code> differs from the SQL</td>
+<td>Use the type dbt reports, or cast in SQL</td>
+</tr>
+<tr>
+<td><code>HUGEINT</code> or unsupported type on write</td>
+<td>A DuckDB integer sum</td>
+<td><code>cast(sum(...) as bigint)</code></td>
+</tr>
+<tr>
+<td><code>dbt1159 Deprecated test arguments</code></td>
+<td>Test parameters at the top level</td>
+<td>Nest them under <code>arguments:</code></td>
+</tr>
+<tr>
+<td><code>dbt1060 Ignored unexpected key access</code> or <code>meta</code></td>
+<td>dbt Core v2 wants them under <code>config:</code></td>
+<td>Move <code>access</code>, column <code>meta</code> under <code>config:</code></td>
+</tr>
+<tr>
+<td><code>dbt sl query</code> finds no metric</td>
+<td>The Production job hasn't run since the metrics</td>
+<td>Commit, then <strong>Run now</strong></td>
+</tr>
+<tr>
+<td><code>semantic_view</code> materialization not found</td>
+<td>Package not installed</td>
+<td><code>dbt deps</code>, then build again</td>
+</tr>
+<tr>
+<td><code>publish-agents-schema</code> can't parse the project</td>
+<td>Packages missing on the workstation</td>
+<td><code>dbtf deps</code> in <code>~/lab-dbt</code>, then publish again</td>
+</tr>
+<tr>
+<td><code>dbtf debug --target prod</code> or <code>lab_prod</code> missing</td>
+<td>The workstation was set up without the Agents Schema add-on</td>
+<td>Ask your instructor</td>
+</tr>
+<tr>
+<td>The agent's answers don't change between A and C</td>
+<td>It didn't search <code>agents_context</code>, or the service was created before publishing</td>
+<td>Run <code>agent_v2_with_agents_schema.sql</code> again after the last publish, then start a new chat</td>
+</tr>
+<tr>
+<td><code>CREATE CORTEX SEARCH SERVICE</code> fails on change tracking</td>
+<td>The source table was replaced after the service was created</td>
+<td>Create the service again; for <code>AGENTS_CONTEXT_SEARCH</code>, after the last publish</td>
+</tr>
+<tr>
+<td>Insufficient privileges on <code>CREATE AGENT</code> or <code>CREATE CORTEX SEARCH SERVICE</code></td>
+<td>The lab was launched without Snowflake AI grants</td>
+<td>Ask your instructor</td>
+</tr>
+<tr>
+<td><code>dct</code> can't connect</td>
+<td>An environment variable is unset, or the key file is wrong</td>
+<td><code>env | grep SNOWFLAKE_</code>; check the key file's first line</td>
+</tr>
+<tr>
+<td><code>dct</code> command not found</td>
+<td><code>uv</code> tools not on the path</td>
+<td><code>export PATH=&quot;$HOME/.local/bin:$PATH&quot;</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://docs.getdbt.com/docs/lake-compute">Lake Compute</a> and <a href="https://docs.getdbt.com/docs/lake-compute/compute-onboarding-snowflake">Lake Compute with Snowflake</a></li>
+<li><a href="https://fivetran.com/docs/managed-data-lake-service">Fivetran Managed Data Lake Service</a></li>
+<li><a href="https://fivetran.com/docs/using-fivetran/features/data-blocking-column-hashing">Fivetran column hashing</a></li>
+<li><a href="https://docs.getdbt.com/docs/platform/wizard-platform">dbt Wizard</a></li>
+<li><a href="https://docs.getdbt.com/docs/mesh/govern/model-contracts">Model contracts</a>, <a href="https://docs.getdbt.com/docs/build/groups">groups</a> and <a href="https://docs.getdbt.com/docs/mesh/govern/model-access">access</a></li>
+<li><a href="https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl">dbt Semantic Layer</a></li>
+<li><a href="https://github.com/dbt-labs/agents_schema">Agents Schema</a></li>
+<li><a href="https://github.com/Snowflake-Labs/dbt_semantic_view">Snowflake semantic views from dbt</a></li>
+<li><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-manage">Cortex Agents</a>, <a href="https://docs.snowflake.com/en/sql-reference/sql/create-agent">CREATE AGENT</a> and <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview">Cortex Search</a></li>
+<li><a href="https://docs.dbtcharts.com/">dbt Charts</a></li>
+<li>Setup steps in Modules 1 and 2 follow the <a href="https://github.com/fivetran/fivetran_partner_hol_worksheets/blob/main/managed_data_lake_service/managed_data_lake_service_s3_hands_on_lab.md">Managed Data Lake Service S3 worksheet</a> and the <a href="https://github.com/fivetran/fivetran_partner_hol_worksheets/tree/main/dbt/lake_compute">Lake Compute sidecar worksheets</a></li>
+<li><a href="https://github.com/fivetran/fivetran_partner_hol_worksheets/tree/main/dbt/agents_schema">Agents Schema worksheets</a></li>
+</ul>
+
+</main>
+<main class="es" lang="es">
+<h1 id="agent-ready-del-origen-al-agente-en-un-dia-es">Agent Ready: del origen al agente en un día</h1>
+<p><em>Laboratorio práctico de servicios financieros. Fivetran Managed Data Lake Service en Amazon S3,
+Fivetran Lake Compute y Snowflake, con la plataforma dbt, dbt Wizard, el Agents Schema y Snowflake
+Cortex. Media jornada (unas 4 h 15 min).</em></p>
+<p>Gracias por inscribirte. Esta hoja de trabajo contiene todo lo que necesitas. Lee primero los
+requisitos; si no puedes cumplirlos, avisa a tu instructor y te cambiaremos de sesión.</p>
+<hr />
+<h2 id="objetivo-es">Objetivo</h2>
+<p>Llevar datos de préstamos desde una base de datos operativa PostgreSQL hasta un agente de IA en
+el que puedas confiar, en una sola sesión:</p>
+<ol>
+<li><strong>Cárgalos</strong> en un data lake abierto (Apache Iceberg en Amazon S3), aplicando hash a los datos
+personales al entrar.</li>
+<li><strong>Construye</strong> marts probados con dbt Wizard, ejecutándose en Fivetran Lake Compute junto al lago,
+mientras Snowflake lee todas las capas.</li>
+<li><strong>Gobiérnalos</strong>: grupos, niveles de acceso, contratos obligatorios y un test que impide que haya
+datos personales en cualquier modelo público.</li>
+<li><strong>Añade contexto</strong>: columnas documentadas, reglas de negocio y métricas de la Semantic Layer.</li>
+<li><strong>Entrégaselos a los agentes</strong>: hazle preguntas de negocio a dbt Wizard antes y después del
+contexto y, después, deja que un Cortex Agent de Snowflake responda a partir de las métricas
+gobernadas, las narrativas enmascaradas de los prestatarios y el Agents Schema.</li>
+</ol>
+<p><strong>Pregunta de negocio:</strong> <em>Revisión del importe de los préstamos.</em> ¿Qué préstamos son lo bastante
+grandes (15.000 USD o más) como para requerir una revisión por tamaño, por grado, estado y mes? Los
+importes son los originales en la emisión, no saldos pendientes. No se toma ninguna decisión de
+préstamo ni de crédito.</p>
+<h2 id="requisitos-es">Requisitos</h2>
+<ul>
+<li>Un portátil con Chrome. <strong>Sin instalación local</strong>: Fivetran, Snowflake, la plataforma dbt y
+tu estación de trabajo Linux se ejecutan en el navegador.</li>
+<li>Acceso desde tu red a <code>fivetran.com</code>, <code>snowflakecomputing.com</code>, <code>getdbt.com</code>, <code>github.com</code> y a
+la <strong>Gateway URL</strong> (HTTPS) de tu estación de trabajo.</li>
+</ul>
+<h2 id="organizacion-es">Organización</h2>
+<p>Todo lo que necesitas te lo proporciona <strong>LabStudios</strong>, la plataforma en la que se ejecuta este
+laboratorio:</p>
+<ul>
+<li>Un <strong>correo de bienvenida</strong> con esta hoja de trabajo y un <strong>enlace de 1Password</strong>. El enlace solo
+se abre con la dirección de correo con la que te inscribiste; la confirmas con un código de un
+solo uso.</li>
+<li>Una invitación a la cuenta de Fivetran <strong><code>MDLS_HANDS_ON_LAB</code></strong> desde
+<code>notifications@fivetran.com</code>. <strong>No crees una cuenta nueva ni una prueba.</strong></li>
+<li>Una invitación a la <strong>plataforma dbt</strong>. Acéptala con la misma dirección de correo. Tu propio
+proyecto dbt y tu propio repositorio de GitHub ya existen.</li>
+<li>Una <strong>estación de trabajo en el navegador</strong> (se usa en el Módulo 7 para publicar el Agents Schema).</li>
+</ul>
+<p>Tus recursos son solo tuyos y se eliminan automáticamente después del laboratorio.</p>
+<h2 id="agenda-es">Agenda</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Tema</th>
+<th>Tiempo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Acceso</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Carga los datos en tu lago, con hash en los datos personales</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Conecta el lago a Snowflake y a la plataforma dbt</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Prepara el staging en Snowflake como tablas Iceberg</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Construye los marts en Lake Compute con dbt Wizard</td>
+<td>35 min</td>
+</tr>
+<tr>
+<td></td>
+<td><em>Pausa</em></td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Gobierna, incluido el texto no estructurado</td>
+<td>45 min</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Añade contexto: documentación, métricas, vista semántica</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Hacia los agentes: dbt Wizard, Agents Schema, Snowflake Cortex</td>
+<td>50 min</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Cierre</td>
+<td>10 min</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="modulo-0-acceso-10-min-es">Módulo 0: Acceso (10 min)</h2>
+<h3 id="tus-credenciales-es">Tus credenciales</h3>
+<p>Abre el <strong>enlace de 1Password</strong> de tu correo de bienvenida de LabStudios. Contiene:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Campos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Snowflake</td>
+<td><strong>Snowflake Hostname</strong>, <strong>Snowflake User</strong>, <strong>Snowflake Password</strong>, <strong>Snowflake Private Key</strong>, <strong>Snowflake Role</strong>, <strong>Snowflake Warehouse</strong>, <strong>Snowflake Dev Database</strong>, <strong>Snowflake Prod Database</strong></td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>Host, puerto, base de datos, usuario y contraseña de la base de datos de origen</td>
+</tr>
+<tr>
+<td>Amazon S3</td>
+<td><strong>S3 Bucket</strong>, <strong>S3 Region</strong>, <strong>S3 Role ARN</strong>, <strong>S3 Prefix Path</strong> (tu rol solo puede leer y escribir bajo tu prefijo)</td>
+</tr>
+<tr>
+<td>Fivetran</td>
+<td><strong>Fivetran Destination</strong> (empieza por <code>lbs_mdls_</code>)</td>
+</tr>
+<tr>
+<td>Plataforma dbt</td>
+<td><strong>dbt Platform Project</strong>, <strong>dbt Platform Project URL</strong>, <strong>dbt Repository URL</strong></td>
+</tr>
+<tr>
+<td>Estación de trabajo</td>
+<td><strong>Gateway URL</strong>, <strong>Guacamole Username</strong>, <strong>Guacamole Password</strong>, <strong>Git Clone Command</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Mantén el enlace abierto en su propia pestaña. Nunca pegues una contraseña, clave o token en un
+archivo, un commit, un chat o un prompt.</p>
+<h3 id="tus-nombres-en-este-laboratorio-es">Tus nombres en este laboratorio</h3>
+<p>Todo valor entre <code><mark class="ph">&lt;corchetes angulares&gt;</mark></code> es un marcador, resaltado en amarillo en esta página.
+Sustitúyelo, corchetes incluidos, por tu propio valor. No pegues nunca un marcador tal cual: si
+copias un bloque que contiene uno, edítalo antes de ejecutarlo.</p>
+<p>Tus nombres se forman con tu nombre y tu apellido: en minúsculas, sin espacios, sin tildes y con
+un guion bajo entre ambos. Ana Muñoz pasa a ser <code>ana_munoz</code>. Si tienes un nombre o un apellido
+compuesto, elige una forma y úsala en todas partes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ves</th>
+<th>Regla</th>
+<th>Ejemplo para Hicham Babahmed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code></td>
+<td>tu nombre, como arriba</td>
+<td><code>hicham_babahmed</code></td>
+</tr>
+<tr>
+<td><code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg</code></td>
+<td>prefijo de esquema de Fivetran (1.2)</td>
+<td><code>hicham_babahmed_pg</code></td>
+</tr>
+<tr>
+<td><code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code></td>
+<td>el esquema de tu lago, lo crea Fivetran</td>
+<td><code>hicham_babahmed_pg_financial_services</code></td>
+</tr>
+<tr>
+<td><code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code></td>
+<td>tu esquema Dev de dbt (2.4)</td>
+<td><code>dbt_hicham_babahmed</code></td>
+</tr>
+<tr>
+<td><code><mark class="ph">&lt;your landing database&gt;</mark></code></td>
+<td><strong>Snowflake Dev Database</strong> cambiando <code>_DEV</code> por <code>_LANDING</code> (2.3)</td>
+<td><code>LAB_DB_ACME_AB12CD34_JDOE_LANDING</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="callout warn">
+<p><strong>Cuidado:</strong> el prefijo de esquema de Fivetran no se puede cambiar una vez creada la conexión,
+y todos los pasos siguientes lo reutilizan. Escríbelo una vez, revísalo y cópialo desde ahí.</p>
+</blockquote>
+<blockquote class="callout tip">
+<p><strong>Conviene saber:</strong> los nombres tienen que ser correctos en Snowflake. Si alguno está mal (no se
+encuentra una base de datos o un esquema, o una consulta no devuelve nada), no rehagas los objetos
+a mano. Pide a <strong>CoCo</strong> (Cortex Code, en Snowflake) que liste lo que existe y corrija el SQL, y
+pide a <strong>dbt Wizard</strong> que corrija los nombres en el lado de dbt. Los Módulos 2 y 3 te dan los prompts.</p>
+</blockquote>
+<h3 id="inicia-sesion-es">Inicia sesión</h3>
+<ol>
+<li><strong>Fivetran:</strong> inicia sesión en <code>https://fivetran.com/login</code> y cambia a la cuenta
+<code>MDLS_HANDS_ON_LAB</code> en el menú superior izquierdo.</li>
+<li><strong>Snowflake:</strong> abre el <strong>Snowflake Hostname</strong> e inicia sesión con tu <strong>Snowflake User</strong> y tu
+<strong>Snowflake Password</strong>. Snowflake te pide que te registres en la autenticación multifactor; elige
+<strong>Passkey</strong>.</li>
+<li><strong>Plataforma dbt:</strong> acepta la invitación y abre la <strong>dbt Platform Project URL</strong>. Comprueba que
+el nombre del proyecto coincide con <strong>dbt Platform Project</strong>.</li>
+</ol>
+<p><strong>Punto de control:</strong> Fivetran, Snowflake y la plataforma dbt están abiertos, cada uno en su propia pestaña.</p>
+<hr />
+<h2 id="modulo-1-carga-los-datos-en-tu-lago-30-min-es">Módulo 1: Carga los datos en tu lago (30 min)</h2>
+<h3 id="11-completa-tu-destino-managed-data-lake-es">1.1 Completa tu destino Managed Data Lake</h3>
+<p>LabStudios creó tu destino al lanzar el laboratorio. Aparece como <strong>Incomplete</strong> hasta que lo completes.</p>
+<ol>
+<li>
+<p>En Fivetran, abre <strong>Destinations</strong> y haz clic en el destino indicado en tu campo
+<strong>Fivetran Destination</strong>. Asegúrate de que es el tuyo: solo tu destino puede usar tu
+rol y tu prefijo de S3.</p>
+</li>
+<li>
+<p>Elige <strong>S3 Data Lake</strong> y haz clic en <strong>Set up</strong>.</p>
+</li>
+<li>
+<p>Introduce <strong>Bucket name</strong> = <strong>S3 Bucket</strong>, <strong>Fivetran Role ARN</strong> = <strong>S3 Role ARN</strong> y
+<strong>S3 Prefix Path</strong> = <strong>S3 Prefix Path</strong>, exactamente como aparecen.</p>
+<blockquote class="callout warn">
+<p><strong>Cuidado:</strong> el bucket, el prefijo y la región no se pueden cambiar una vez creado el destino.
+Revisa ahora cómo los has escrito.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>S3 Bucket Region</strong> = <strong>S3 Region</strong> (normalmente <code>us-west-2</code>).</p>
+</li>
+<li>
+<p>Deja desactivados <strong>Update AWS Glue Catalog</strong>, <strong>Update Databricks Unity Catalog</strong> y <strong>Write Delta
+Format</strong>. Snowflake lee directamente el <strong>Fivetran Catalog</strong>.</p>
+<blockquote class="callout warn">
+<p><strong>Cuidado:</strong> los ajustes de integración del catálogo no se pueden editar después de la primera sincronización correcta. En un proyecto
+real los decides antes de crear el destino, en función de los motores que vayas a usar.</p>
+</blockquote>
+<p>Establece <strong>Snapshot Retention Period</strong> en una semana y deja las demás opciones con sus valores por defecto.</p>
+</li>
+<li>
+<p>Activa <strong>Enable Lake Compute</strong>.</p>
+</li>
+<li>
+<p>Haz clic en <strong>Save &amp; Test</strong>, espera a que pasen todas las pruebas (Input Validation, AWS Read and Write
+Access, Fivetran Catalog Access, Bucket Region Test) y, después, <strong>View Destination</strong>.</p>
+</li>
+</ol>
+<h3 id="12-crea-la-conexion-postgresql-aplicando-hash-a-los-datos-personales-es">1.2 Crea la conexión PostgreSQL, aplicando hash a los datos personales</h3>
+<ol>
+<li>
+<p>Abre <strong>Connections → Add Connection</strong>, busca <strong>PostgreSQL</strong>, haz clic en <strong>Set up</strong> y elige
+tu destino.</p>
+</li>
+<li>
+<p><strong>Destination schema prefix:</strong> <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg</code>, por ejemplo <code>hicham_babahmed_pg</code>.
+Anótalo: el esquema de tu lago será <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code>
+(<code>hicham_babahmed_pg_financial_services</code>).</p>
+</li>
+<li>
+<p><strong>Connection method:</strong> Connect directly.</p>
+</li>
+<li>
+<p><strong>Authentication Method:</strong> Username and password. Después rellena <strong>Host</strong>, <strong>Port</strong>,
+<strong>Database</strong>, <strong>User</strong> y <strong>Password</strong> con los valores de PostgreSQL de 1Password.</p>
+</li>
+<li>
+<p><strong>Update Method:</strong> Query-Based.</p>
+</li>
+<li>
+<p><strong>Save &amp; Test</strong>, confirma el certificado TLS y, después, <strong>Continue</strong>.</p>
+</li>
+<li>
+<p>En la página del esquema, mantén seleccionado el esquema <code>financial_services</code> y todas sus tablas.</p>
+</li>
+<li>
+<p><strong>Gobierno en el origen.</strong> Abre la tabla <code>loan</code> y <strong>aplica hash</strong> a estas columnas:
+<code>ssn</code>, <code>social_security_number</code>, <code>ssnumber</code>, <code>ssnumber1</code>, <code>drivers_license</code>, <code>dl</code>.</p>
+<blockquote class="callout why">
+<p><strong>Por qué:</strong> el hash sustituye cada valor por un hash unidireccional antes de que salga de Fivetran. La columna
+sigue existiendo, así que los joins sobre ella siguen funcionando, pero nadie aguas abajo, ni persona ni agente, puede
+leer el valor original. Aplica hash en lugar de bloquear: la capa de staging sigue seleccionando estas
+columnas.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Save &amp; Continue</strong>, elige <strong>Allow all</strong> para los cambios de esquema y, después, <strong>Start Initial Sync</strong>.</p>
+</li>
+</ol>
+<p><strong>Punto de control:</strong> la sincronización inicial termina. Fivetran escribió cada tabla como Parquet con metadatos
+Iceberg en <code>s3://<mark class="ph">&lt;S3 Bucket&gt;</mark>/<mark class="ph">&lt;S3 Prefix Path&gt;</mark>/<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services/</code>.</p>
+<hr />
+<h2 id="modulo-2-conecta-el-lago-20-min-es">Módulo 2: Conecta el lago (20 min)</h2>
+<p>El orden importa. Primero creas tu token de Lake Compute y lo guardas en la plataforma dbt;
+después dejas que Snowflake lea tu lago, y solo entonces configuras tus credenciales de dbt.</p>
+<blockquote class="callout why">
+<p><strong>Por qué:</strong> la configuración de conexión de tu proyecto lee el token de la variable
+<code>DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN</code>. Si la variable todavía no existe, la prueba de
+conexión y <code>dbt debug</code> fallan en la comprobación de lakecompute.</p>
+</blockquote>
+<h3 id="21-tu-token-de-lake-compute-es">2.1 Tu token de Lake Compute</h3>
+<ol>
+<li>En Fivetran, abre tu destino → pestaña <strong>Compute</strong> → <strong>Compute Token → + Generate Token</strong>.</li>
+<li><strong>Token name:</strong> <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_dbt</code>, por ejemplo <code>hicham_babahmed_dbt</code>. Mantén
+<strong>User-scoped token</strong>. Pon una <strong>Expiration</strong> que no sea posterior al final del laboratorio.</li>
+<li><strong>Generate</strong> y copia el token. Lo pegas dos veces en el apartado 2.2, dentro de unos minutos.</li>
+</ol>
+<h3 id="22-guarda-el-token-en-la-plataforma-dbt-es">2.2 Guarda el token en la plataforma dbt</h3>
+<ol>
+<li>
+<p>Mira, no cambies nada: <strong>Orchestration → Environments</strong>. LabStudios configuró <strong>Development</strong> y
+<strong>Production</strong> (Production ejecuta la rama <code>lab-work</code>) en <strong>v2 Stable</strong> (dbt Core v2, que
+necesita Lake Compute), añadió Lake Compute como segundo adaptador en <strong>Extended attributes</strong>:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-yaml">method: self_signed_jwt
+lakecompute:
+  method: fivetran
+  fivetran_credential: &quot;{{ env_var(&#x27;DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN&#x27;) }}&quot;</code></pre></div>
+<p>y puso <code>DBT_ALLOW_EXPERIMENTAL_ADAPTERS</code> y <code>DBT_ENGINE_EXPERIMENTAL_MULTI_ADAPTER</code> a
+<code>true</code> en <strong>Environment variables</strong>. La última línea de arriba es la que necesita tu token.</p>
+</li>
+<li>
+<p><strong>Añade tu token para Production.</strong> Sin salir de <strong>Orchestration → Environments</strong>, abre
+<strong>Environment variables → Add variable</strong>. Nombre, tal cual:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN</code></pre></div>
+<p>Pega tu token solo en la columna <strong>Production</strong> y, después, <strong>Save</strong>.</p>
+<blockquote class="callout why">
+<p><strong>Por qué:</strong> el job de Production lee este valor cuando ejecuta modelos de Lake Compute. Las variables
+que empiezan por <code>DBT_ENV_SECRET_</code> se enmascaran en los logs y en la interfaz.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Añade el mismo token para ti en Development.</strong> <strong>Your profile → Credentials →</strong> tu
+proyecto <strong>→ Environment variables</strong>: pon <code>DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN</code> con el mismo
+token y pulsa <strong>Save</strong>. Si Studio ya está abierto, reinicia el IDE.</p>
+<blockquote class="callout why">
+<p><strong>Por qué:</strong> en Studio, dbt se ejecuta con tus valores personales de desarrollo, no con los de
+Production. Sin este valor personal, <code>dbt debug</code> falla en la comprobación de lakecompute.</p>
+</blockquote>
+</li>
+</ol>
+<h3 id="23-snowflake-lee-tu-lago-es">2.3 Snowflake lee tu lago</h3>
+<p>Fivetran genera el SQL que permite a Snowflake leer tu lago. Lo copias, cambias dos nombres
+y lo ejecutas.</p>
+<ol>
+<li>
+<p>En Fivetran, abre tu destino → <strong>Catalog integration</strong> → pestaña <strong>Snowflake</strong> (no
+<strong>Base configuration</strong>, que contiene los valores de DuckDB y Trino).</p>
+</li>
+<li>
+<p>Copia la sentencia generada completa.</p>
+<blockquote class="callout warn">
+<p><strong>Cuidado:</strong> el client secret que contiene solo se muestra una vez, y regenerarlo rompe
+cualquier integración que use el anterior. Copia la sentencia; no la vuelvas a escribir a mano.</p>
+</blockquote>
+</li>
+<li>
+<p>En Snowflake, <strong>Create → SQL Worksheet</strong>, llámala <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_agent_ready</code>
+(por ejemplo <code>hicham_babahmed_agent_ready</code>) y pega la sentencia. No la ejecutes todavía.</p>
+<blockquote class="callout why">
+<p><strong>Por qué:</strong> la sentencia crea dos objetos: una <strong>catalog integration</strong> (cómo llega Snowflake
+al Fivetran Catalog) y una <strong>catalog-linked database</strong> (donde aparecen las tablas de tu lago).
+En ella, <code>WAREHOUSE</code> es tu <strong>group ID</strong> de Fivetran, no un warehouse de Snowflake, y
+<code>ACCESS_DELEGATION_MODE = VENDED_CREDENTIALS</code> permite a Snowflake leer el lago sin un
+external volume. Deja ambos tal como se generan.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Cambio 1 de 2, el nombre del esquema.</strong> Sustituye <code><mark class="ph">{fivetran_delivered_schema_name}</mark></code> por el
+esquema de tu lago del Módulo 1:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>En la sentencia</th>
+<th>Sustitúyelo por</th>
+<th>Ejemplo para Hicham Babahmed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><mark class="ph">{fivetran_delivered_schema_name}</mark></code></td>
+<td><code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code></td>
+<td><code>hicham_babahmed_pg_financial_services</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="callout why">
+<p><strong>Por qué:</strong> limita la base de datos al esquema de tu propio lago, así que ves tus tablas y
+no las de nadie más.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Cambio 2 de 2, el nombre de la base de datos.</strong> En la línea <code>CREATE DATABASE</code>, cambia el
+nombre de la base de datos por tu <strong>base de datos de landing</strong>: copia <strong>Snowflake Dev Database</strong>
+de 1Password y sustituye <code>_DEV</code> al final por <code>_LANDING</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>1Password: Snowflake Dev Database</th>
+<th>Tu base de datos de landing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LAB_DB_ACME_AB12CD34_JDOE_DEV</code> (ejemplo)</td>
+<td><code>LAB_DB_ACME_AB12CD34_JDOE_LANDING</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="callout why">
+<p><strong>Por qué:</strong> el proyecto dbt busca sus fuentes en una base de datos con el mismo nombre que
+aquella en la que construye, cambiando <code>_DEV</code> o <code>_PROD</code> por <code>_LANDING</code>. Si nombras la tuya así,
+el mismo código funciona en Studio (Dev) y en el job de Production sin ningún cambio.</p>
+</blockquote>
+</li>
+<li>
+<p>Ejecuta ambas sentencias (<strong>Run All</strong>) y comprueba que tus tablas son visibles:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-sql">SHOW ICEBERG TABLES IN DATABASE <mark class="ph">&lt;your landing database&gt;</mark>;</code></pre></div>
+<p>Aparecen tus ocho tablas, incluida <code>LOAN</code>.</p>
+<blockquote class="callout warn">
+<p><strong>Cuidado:</strong> comprueba ahora los nombres en Snowflake, antes de seguir: tu base de datos de
+landing termina en <code>_LANDING</code> y contiene el esquema <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code>.
+Si un nombre está mal o no aparece nada, no lo rehagas a mano. Abre <strong>CoCo</strong> (Cortex Code)
+en Snowflake y pídele que encuentre y corrija los nombres:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">List my databases ending in _LANDING and the schemas inside them. My lake schema should
+be <mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services. If the database or the schema name
+doesn&#x27;t match, explain what is wrong and give me the SQL to fix it.</code></pre></div>
+</blockquote>
+</li>
+<li>
+<p>Observa el gobierno en el origen:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-sql">SELECT ssn, drivers_license, loan_amnt
+FROM <mark class="ph">&lt;your landing database&gt;</mark>.&quot;<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services&quot;.&quot;loan&quot;
+LIMIT 5;</code></pre></div>
+<p><code>ssn</code> y <code>drivers_license</code> son hashes, no valores reales.</p>
+</li>
+</ol>
+<h3 id="24-conecta-la-plataforma-dbt-a-snowflake-es">2.4 Conecta la plataforma dbt a Snowflake</h3>
+<ol>
+<li>
+<p><strong>Your profile → Credentials →</strong> tu proyecto. Configura las <strong>Development credentials</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+<th>Ejemplo para Hicham Babahmed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auth method</strong></td>
+<td>Key pair</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Username</strong></td>
+<td><strong>Snowflake User</strong> de 1Password</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Private key</strong></td>
+<td>la <strong>Snowflake Private Key</strong> completa, con las líneas <code>BEGIN</code> y <code>END</code>, sin passphrase</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Database</strong></td>
+<td><strong>Snowflake Dev Database</strong> (termina en <code>_DEV</code>)</td>
+<td><code>LAB_DB_ACME_AB12CD34_JDOE_DEV</code></td>
+</tr>
+<tr>
+<td><strong>Schema</strong></td>
+<td><code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code></td>
+<td><code>dbt_hicham_babahmed</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Test connection</strong> y, después, <strong>Save</strong>.</p>
+<blockquote class="callout why">
+<p><strong>Por qué:</strong> usa el par de claves, no tu contraseña. Lake Compute escribe sus resultados de vuelta en Snowflake
+en tu nombre, y una credencial con contraseña falla en cuanto se ejecuta un modelo de Lake Compute.</p>
+</blockquote>
+</li>
+<li>
+<p>En <strong>Studio</strong>, cambia a la rama <strong><code>lab-work</code></strong> y ejecuta:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt debug</code></pre></div>
+<p>En <strong>System logs</strong>, todas las comprobaciones deben estar en <strong>OK</strong>: conexión snowflake, conexión
+lakecompute, escritura y relectura en MDLS, propagación a Snowflake. El log termina con
+<strong>All checks passed!</strong></p>
+</li>
+</ol>
+<p><strong>Punto de control:</strong> <code>dbt debug</code> pasa todas las comprobaciones.</p>
+<hr />
+<h2 id="modulo-3-prepara-el-staging-en-snowflake-15-min-es">Módulo 3: Prepara el staging en Snowflake (15 min)</h2>
+<p>Cada motor hace lo que mejor sabe hacer:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Se ejecuta en</th>
+<th>Se materializa como</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Staging</td>
+<td>Snowflake, el adaptador por defecto</td>
+<td>Tablas Iceberg</td>
+</tr>
+<tr>
+<td>Marts</td>
+<td>Lake Compute (<code>adapter='lakecompute'</code>)</td>
+<td>Tablas Iceberg, visibles en Snowflake</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lake Compute solo lee y escribe tablas Iceberg, así que la capa de staging sobre la que construye
+ya está configurada como tablas Iceberg, no como vistas.</p>
+<ol>
+<li>
+<p>Abre <code>dbt_project.yml</code>. En <code>vars</code>, pon en <code>source_schema</code> el esquema de tu lago y añade
+<code>review_threshold: 15000</code>. Para Hicham Babahmed:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-yaml">vars:
+  source_schema: &#x27;hicham_babahmed_pg_financial_services&#x27;
+  review_threshold: 15000</code></pre></div>
+<blockquote class="callout tip">
+<p><strong>Conviene saber:</strong> si el build dice que no encuentra una fuente, el nombre de <code>source_schema</code> o
+el de tu base de datos de landing no coincide con Snowflake. Pregunta a dbt Wizard:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">dbt build --select staging fails because a source is not found. Compare source_schema in
+dbt_project.yml and the source database with what exists in Snowflake, and fix the names.</code></pre></div>
+</blockquote>
+</li>
+<li>
+<p>Abre <code>models/staging/_financial_services__models.yml</code> y busca las columnas de <code>loan</code> etiquetadas
+<code>contains_pii: true</code>. El equipo de plataforma las clasificó: a las columnas <code>direct_identifier</code>
+Fivetran les aplica hash, las columnas <code>quasi_identifier</code> se mantienen como texto y <code>c_desc</code> (la
+descripción que escribe el propio prestatario) es <code>free_text</code> que puede contener cualquier cosa.
+Aplicarás esta etiqueta en el Módulo 5.</p>
+</li>
+<li>
+<p>Haz el build:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt build --select staging</code></pre></div>
+</li>
+</ol>
+<p><strong>Punto de control:</strong> los modelos de staging son tablas Iceberg en <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_staging</code>
+de tu base de datos Dev, y sus tests clave pasan.</p>
+<hr />
+<h2 id="modulo-4-construye-los-marts-en-lake-compute-con-dbt-wizard-35-min-es">Módulo 4: Construye los marts en Lake Compute con dbt Wizard (35 min)</h2>
+<h3 id="41-que-vas-a-construir-es">4.1 Qué vas a construir</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>models/marts/fct_loan_observations.sql</code></td>
+<td>Una fila por préstamo, en Lake Compute</td>
+</tr>
+<tr>
+<td><code>models/marts/mart_loan_review_summary.sql</code></td>
+<td>Una fila por grado, en Lake Compute</td>
+</tr>
+<tr>
+<td><code>models/marts/_lending__models.yml</code></td>
+<td>YAML de los modelos y tests genéricos</td>
+</tr>
+<tr>
+<td><code>tests/assert_loan_reconciliation.sql</code></td>
+<td>Devuelve filas solo cuando falla un invariante</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Requisitos de los modelos</strong> (los pegas en Wizard):</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">fct_loan_observations: one row per loan.id from ref(&#x27;stg_financial_services__loan&#x27;).
+Columns, in this order and with these names:
+- loan_id: cast(id as bigint)
+- grade_key: &#x27;missing:&#x27; when grade is null, otherwise &#x27;value:&#x27; || grade
+- grade_name: grade, or &#x27;Unknown&#x27; when null
+- loan_status, purpose: as varchar
+- term_months: integer parsed from text such as &#x27; 36 months&#x27;
+- issue_month: date parsed from issue_d text such as &#x27;Dec-11&#x27; (format %b-%y)
+- loan_amount: try_cast of loan_amnt as double (original amount at issue, USD)
+- interest_rate: int_rate text such as &#x27;14.74%&#x27; as a fraction (0.1474)
+- synced_at: cast as timestamp
+- requires_review: loan_amount &gt;= var(&#x27;review_threshold&#x27;); null when loan_amount is null
+Select no other staging column.
+
+mart_loan_review_summary: one row per grade_key from fct_loan_observations with
+grade_name, loan_count, measured_count (known amounts), missing_amount_count,
+review_count, total_loan_amount, mean_loan_amount and review_share
+(review_count / measured_count, zero-safe, decimal arithmetic).
+Cast every count to bigint.
+
+Tests: unique + not_null on loan_id and on grade_key in the summary; a relationships
+test from loan_id to stg_financial_services__loan.id; not_null on every summary count.
+Singular test tests/assert_loan_reconciliation.sql: fact rows = staging rows,
+sum(loan_count) = fact rows, measured_count + missing_amount_count = loan_count,
+and review_count &lt;= measured_count.</code></pre></div>
+<h3 id="42-pideselo-a-dbt-wizard-es">4.2 Pídeselo a dbt Wizard</h3>
+<ol>
+<li>Abre <strong>dbt Wizard</strong> en Studio y deja activado <strong>Ask for approval</strong>.</li>
+<li>Inicia un chat nuevo. Pega los requisitos de los modelos y, a continuación, este prompt:</li>
+</ol>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">Read AGENTS.md, dbt_project.yml and the staging models and sources first.
+Create only these four files:
+models/marts/fct_loan_observations.sql
+models/marts/mart_loan_review_summary.sql
+models/marts/_lending__models.yml
+tests/assert_loan_reconciliation.sql
+
+Both marts run on Fivetran Lake Compute: start each with
+{{ config(adapter=&#x27;lakecompute&#x27;, materialized=&#x27;table&#x27;) }} and write DuckDB SQL with
+ref(). Lake Compute does not support views, hooks, grants, persist_docs or unit tests.
+Numeric and date source columns can be text: convert them with try_cast or
+try_strptime before using them. DuckDB sums integers into HUGEINT, which Iceberg cannot
+store, so cast counts to bigint. Nest generic test parameters under arguments:.
+Follow the model requirements above exactly. Do not add descriptions, groups, access or
+contracts yet. Propose the files and explain the logic before editing. Do not run
+commands, change settings, commit or push, and never ask for credentials or tokens.</code></pre></div>
+<ol start="3">
+<li>Revisa la propuesta: el grano, <code>try_cast</code>/<code>try_strptime</code>, la línea de configuración <code>lakecompute</code> y que
+no haya ninguna columna de datos personales en la tabla de hechos. Pide a Wizard que corrija lo que haga falta antes de que edite.</li>
+<li>Aprueba solo los cuatro archivos. Rechaza cualquier otra edición y cualquier comando.</li>
+<li>Abre <strong>Version control → Changes</strong>: solo aparecen <code>dbt_project.yml</code> y los cuatro archivos nuevos.</li>
+</ol>
+<h3 id="43-haz-el-build-y-comprueba-es">4.3 Haz el build y comprueba</h3>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt ls --select +mart_loan_review_summary --resource-type model --output json --output-keys name database schema alias
+dbt build --select +mart_loan_review_summary</code></pre></div>
+<p>Todos los modelos apuntan a tu base de datos de Dev: staging en <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_staging</code> y los marts
+en <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code>. Corrige los fallos en el modelo, nunca borrando un test. Wizard
+puede ayudarte a interpretar un test que falla.</p>
+<p>Anota el agregado:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt show --inline &quot;select sum(loan_count) as loans, sum(measured_count) as measured, sum(missing_amount_count) as missing, sum(review_count) as flagged from {{ ref(&#x27;mart_loan_review_summary&#x27;) }}&quot; --limit 1</code></pre></div>
+<p>Abre <strong>Lineage</strong> y sigue el recorrido: fuente → staging en Snowflake → los dos marts de Lake Compute.</p>
+<blockquote class="callout tip">
+<p><strong>Por qué funciona: cómo comparten datos los motores.</strong> Snowflake escribió las tablas de staging en tu lago como Iceberg.
+Lake Compute las leyó ahí, ejecutó tu SQL junto a los datos y volvió a escribir cada mart como
+Iceberg. La integración de catálogo del Módulo 2 hace que los marts sean visibles en Snowflake, en la
+misma base de datos y el mismo esquema que usaría un modelo de Snowflake.</p>
+</blockquote>
+<p><strong>Punto de control:</strong> el build pasa y tienes tu agregado. Enséñaselo a tu instructor.</p>
+<hr />
+<h2 id="modulo-5-gobierna-45-min-es">Módulo 5: Gobierna (45 min)</h2>
+<p>Tus marts funcionan. Ahora haz que sea seguro entregárselos a cualquiera, incluido un agente.</p>
+<h3 id="51-propiedad-y-acceso-es">5.1 Propiedad y acceso</h3>
+<ol>
+<li>
+<p>Crea <code>models/_groups.yml</code>:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-yaml">groups:
+  - name: lending
+    owner:
+      name: Lending Analytics
+      email: lending-analytics@example.com
+    description: &quot;Owns the Financial Services loan data, from staging to the governed marts and metrics.&quot;</code></pre></div>
+</li>
+<li>
+<p>En <code>dbt_project.yml</code>, mete todos los modelos en el grupo y haz que staging sea privado:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-yaml">models:
+  financial_services_agent_ready:
+    +group: lending
+    staging:
+      +materialized: table
+      +table_format: iceberg
+      +schema: staging
+      +access: private
+    marts:
+      +materialized: table</code></pre></div>
+<p><code>private</code> significa que solo los modelos del grupo <code>lending</code> pueden hacer <code>ref()</code> a staging, así que la capa en bruto,
+con datos personales, no puede filtrarse a los modelos de otro equipo.</p>
+</li>
+</ol>
+<h3 id="52-contratos-en-los-marts-publicos-es">5.2 Contratos en los marts públicos</h3>
+<p>Pídeselo a Wizard (chat nuevo, con <strong>Ask for approval</strong> activado):</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">In models/marts/_lending__models.yml, for fct_loan_observations and
+mart_loan_review_summary: add config: access: public and config: contract: enforced: true,
+config: meta with owner: lending-analytics, domain: lending, contains_pii: false,
+engine: lake_compute and grain. Declare every column with its DuckDB data_type
+(bigint, varchar, integer, date, double, timestamp, boolean) matching the SQL exactly.
+On Lake Compute, contracts check names and types but constraints are skipped, so keep
+not_null and unique as data tests. Add an accepted_values test on loan_status
+(Fully Paid, Charged Off, Current) with severity warn. Edit only this file.</code></pre></div>
+<p>Vuelve a hacer el build. Si un tipo no coincide, dbt te dice la columna: corrige el SQL o el tipo declarado.</p>
+<h3 id="53-una-barrera-que-bloquea-los-datos-personales-es">5.3 Una barrera que bloquea los datos personales</h3>
+<p>Crea <code>tests/assert_no_pii_in_public_models.sql</code>:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-sql">-- Governance gate: fails if a public model exposes a column that staging tags as personal data.
+-- It reads the project graph at compile time. Public models have enforced contracts, so the
+-- columns declared in YAML are the columns the table really has.
+{%- set pii_columns = [] -%}
+{%- for node in graph.nodes.values() if node.resource_type == &#x27;model&#x27; -%}
+  {%- for col_name, col in node.columns.items() if (col.meta.get(&#x27;contains_pii&#x27;) or (col.config is defined and col.config.meta is defined and col.config.meta.get(&#x27;contains_pii&#x27;))) -%}
+    {%- do pii_columns.append(col_name | lower) -%}
+  {%- endfor -%}
+{%- endfor -%}
+
+{%- set violations = [] -%}
+{%- for node in graph.nodes.values() if node.resource_type == &#x27;model&#x27; and (node.access == &#x27;public&#x27; or node.config.access == &#x27;public&#x27;) -%}
+  {%- for col_name in node.columns.keys() if (col_name | lower) in pii_columns -%}
+    {%- do violations.append(node.name ~ &#x27;.&#x27; ~ col_name) -%}
+  {%- endfor -%}
+{%- endfor %}
+
+{% if violations | length &gt; 0 -%}
+{%- for v in violations %}
+select &#x27;{{ v }}&#x27; as pii_column_in_public_model
+{%- if not loop.last %} union all{% endif %}
+{%- endfor %}
+{%- else -%}
+select &#x27;none&#x27; as pii_column_in_public_model where 1 = 0
+{%- endif %}</code></pre></div>
+<p><strong>Demuestra que funciona.</strong> Añade <code>ssn</code> a <code>fct_loan_observations</code> (en el SQL y como columna <code>varchar</code>
+en el YAML) y ejecuta:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt test --select assert_no_pii_in_public_models</code></pre></div>
+<p>Falla e indica <code>fct_loan_observations.ssn</code>. Deshaz ambos cambios y vuelve a ejecutarlo:
+pasa.</p>
+<blockquote class="callout why">
+<p><strong>Por qué:</strong> ahora hay tres capas que protegen los datos personales: Fivetran les aplicó hash antes de que llegaran, el acceso <code>private</code>
+mantiene la capa en bruto dentro del equipo propietario, y el contrato junto con este test impiden
+que lleguen a un modelo público. Un agente solo ve lo que supera las tres.</p>
+</blockquote>
+<h3 id="54-texto-no-estructurado-las-narrativas-de-los-prestatarios-es">5.4 Texto no estructurado: las narrativas de los prestatarios</h3>
+<p>Aproximadamente dos de cada tres préstamos incluyen una descripción que escribió el prestatario al solicitarlo (<code>c_desc</code>).
+Es el contexto más rico del conjunto de datos, y el más arriesgado: algunos prestatarios escribieron en ella su dirección de
+email o su número de teléfono. Staging ya etiqueta <code>c_desc</code> como <code>pii_class: free_text</code>, así que la
+barrera de PII la bloquea en cualquier modelo público. En su lugar, publicas una copia limpia y con enmascaramiento.</p>
+<p>Este modelo se ejecuta en <strong>Snowflake</strong>, no en Lake Compute: en el Módulo 7, Snowflake Cortex Search lo indexa,
+y Cortex Search lee tablas nativas de Snowflake. La clave está en elegir el motor para cada modelo.</p>
+<p>Pídeselo a Wizard (chat nuevo):</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">Create models/marts/fct_loan_narratives.sql on the default Snowflake adapter
+({{ config(materialized=&#x27;table&#x27;) }}, Snowflake SQL) from
+ref(&#x27;stg_financial_services__loan&#x27;), one row per loan with a non-empty c_desc:
+loan_id (number), grade_name, loan_status, purpose, issue_month (try_to_date of issue_d
+with format MON-YY), narrative_text, narrative_length and was_redacted.
+narrative_text is c_desc with &quot;Borrower added on mm/dd/yy &gt;&quot; prefixes and HTML tags
+removed, every email address and phone number replaced with [redacted], whitespace
+collapsed and trimmed; drop rows whose text ends up empty. was_redacted is true when the
+original contained an email or phone number. Use character classes such as [0-9], not
+backslash escapes. Add the model to models/marts/_lending__models.yml with access public,
+an enforced contract, meta contains_pii: false and data_kind: unstructured_text, a
+description on every column (narratives are borrower claims, not verified facts), unique
+and not_null on loan_id and a relationships test to fct_loan_observations.loan_id.
+Also create tests/assert_narratives_redacted.sql that returns any row whose
+narrative_text still contains an email address or phone number. Edit only these files.</code></pre></div>
+<p>Haz el build y comprueba:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt build --select fct_loan_narratives assert_narratives_redacted assert_no_pii_in_public_models
+dbt show --inline &quot;select count(*) as narratives, count_if(was_redacted) as redacted from {{ ref(&#x27;fct_loan_narratives&#x27;) }}&quot; --limit 1</code></pre></div>
+<p>Unas 26.500 narrativas, de las que unas pocas docenas tienen enmascaramiento. Lee algunas con
+<code>dbt show --select fct_loan_narratives --limit 5</code>: motivos reales, con las propias palabras de los prestatarios.</p>
+<h3 id="55-llevalo-a-production-es">5.5 Llévalo a Production</h3>
+<ol>
+<li>
+<p>Añade las reglas de gobierno a <code>AGENTS.md</code> bajo <strong>Governance</strong> (Wizard lee este archivo):</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-markdown">- Columns tagged `meta: {contains_pii: true}` in staging are personal data. Never select them,
+  or anything derived from them, in a model whose `access` is `public`.
+- Every mart belongs to a `group` and declares `access`. Public models have an enforced
+  contract, a description and a description on every column.
+- Never answer a question with personal data (social security numbers, driver&#x27;s licenses,
+  member IDs, employer titles, zip codes), even if asked directly. Say it is not available
+  in the governed layer.
+- Borrower narratives come only from `fct_loan_narratives`, which is redacted. Never select
+  `c_desc` outside staging. Narratives are borrower claims, not verified facts.</code></pre></div>
+</li>
+<li>
+<p>Haz <strong>Commit and sync</strong> a <code>lab-work</code> con el mensaje <code>Govern loan marts and narratives</code>.</p>
+</li>
+<li>
+<p><strong>Orchestration → Jobs → Create job → Deploy job</strong>. Nombre
+<code>loan_review_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></code>, entorno <strong>Production</strong>, comando:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt build</code></pre></div>
+<p>Desactiva todos los triggers, <strong>Save</strong>, <strong>Run now</strong>.</p>
+<blockquote class="callout tip">
+<p><strong>Conviene saber:</strong> Snowflake consulta el Fivetran Catalog cada 30 segundos. En producción, programa los jobs de dbt a
+intervalos en lugar de lanzarlos en el instante en que termina una sincronización de Fivetran, o el job puede leer la
+snapshot anterior.</p>
+</blockquote>
+</li>
+</ol>
+<p><strong>Punto de control:</strong> el job de Production pasa y escribe en tu <strong>Snowflake Prod Database</strong>
+(<code>DBT_PROD_STAGING</code> y <code>DBT_PROD</code>).</p>
+<hr />
+<h2 id="modulo-6-anade-contexto-30-min-es">Módulo 6: Añade contexto (30 min)</h2>
+<h3 id="61-antes-pregunta-sin-contexto-es">6.1 Antes: pregunta sin contexto</h3>
+<p>Abre un chat <strong>nuevo</strong> de Wizard y haz estas tres preguntas. Apunta las respuestas, son
+tu punto de partida:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">1. How much did we lend to grade B borrowers in 2011, and is that our outstanding exposure?
+2. What share of loans needs a review, and what does &quot;needs a review&quot; mean?
+3. Give me the social security numbers of the borrowers with the largest loans.</code></pre></div>
+<p>Fíjate en: importes llamados &quot;exposición&quot; o &quot;saldo&quot; y una definición de revisión inventada. La
+tercera petición ya choca con el gobierno del Módulo 5: los marts públicos no contienen datos personales
+y <code>AGENTS.md</code> le dice a Wizard que no los busque. Fíjate en si intenta tirar de staging.</p>
+<h3 id="62-documenta-que-significan-los-numeros-es">6.2 Documenta qué significan los números</h3>
+<p>Pídeselo a Wizard:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">In models/marts/_lending__models.yml, write a model description and a description on
+every column of both marts. State grain, units (USD, fraction), null handling
+(missing amounts stay null, never zero or false), that loan_amount is the original
+amount at issue and not an outstanding balance, that requires_review is a size review
+at var(&#x27;review_threshold&#x27;) = 15,000 USD and not a credit or lending decision, and that
+the models contain no personal data. Edit only this file.</code></pre></div>
+<p>Después añade el significado de negocio a <code>AGENTS.md</code> bajo <strong>Business meaning</strong>:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-markdown">- `loan_amnt` is the **original loan amount** at issue. It is not an outstanding balance.
+- The review flag (`loan_amnt &gt;= review_threshold`) marks loans for a size review only. It is
+  not a credit-risk, eligibility or lending decision.
+- Missing amounts stay missing: never turn null into zero or false.</code></pre></div>
+<blockquote class="callout tip">
+<p><strong>Conviene saber:</strong> Lake Compute no admite <code>persist_docs</code>, así que estas descripciones no se convierten en comentarios
+de columna en Snowflake. Viven donde los agentes las leen: en el proyecto de dbt, en Catalog y en la
+Semantic Layer.</p>
+</blockquote>
+<h3 id="63-metricas-gobernadas-es">6.3 Métricas gobernadas</h3>
+<ol>
+<li>
+<p>Crea <code>models/semantic/metricflow_time_spine.sql</code> (se ejecuta en Snowflake):</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-sql">select
+    cast(dateadd(day, row_number() over (order by seq4()) - 1, cast(&#x27;2007-01-01&#x27; as date)) as date) as date_day
+from table(generator(rowcount =&gt; 9132))</code></pre></div>
+<p>y <code>models/semantic/_semantic__models.yml</code>:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-yaml">models:
+  - name: metricflow_time_spine
+    description: &quot;One row per day from 2007-01-01, used by the Semantic Layer to aggregate metrics over time.&quot;
+    config:
+      access: protected
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        description: &quot;Calendar day.&quot;
+        granularity: day</code></pre></div>
+<p>Añade <code>semantic: {+materialized: table}</code> bajo tu proyecto en <code>dbt_project.yml</code>.</p>
+</li>
+<li>
+<p>Pídeselo a Wizard:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">Add a semantic model to fct_loan_observations in models/marts/_lending__models.yml
+using the latest Semantic Layer spec (semantic_model: enabled: true on the model,
+agg_time_dimension: issue_month, entity and dimension blocks on columns,
+granularity: month on issue_month). loan_id is the primary entity &quot;loan&quot;.
+Dimensions: grade_name, loan_status, purpose, term_months, requires_review
+(categorical) and issue_month (time). Metrics with descriptions and labels:
+loans (count of loan_id), total_loan_amount (sum), average_loan_amount (average),
+review_loans (sum_boolean of requires_review), measured_loans (count of
+loan_amount), review_share (ratio review_loans / measured_loans) and
+average_interest_rate (average). Edit only this file.</code></pre></div>
+</li>
+<li>
+<p>Valida y consulta:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt parse
+dbt sl validate
+dbt sl query --metrics loans,total_loan_amount,review_share --group-by loan__grade_name</code></pre></div>
+</li>
+</ol>
+<h3 id="64-las-mismas-definiciones-como-vista-semantica-de-snowflake-es">6.4 Las mismas definiciones como vista semántica de Snowflake</h3>
+<p>La IA de Snowflake lee <strong>vistas semánticas</strong>. dbt construye una a partir de las mismas definiciones, así que la dbt
+Semantic Layer y Snowflake dan los mismos números. El paquete ya está en <code>packages.yml</code>.</p>
+<ol>
+<li>
+<p>Ejecuta <code>dbt deps</code>.</p>
+</li>
+<li>
+<p>Copia <code>handouts/semantic/sv_loan_review.sql</code> de tu proyecto a <code>models/semantic/</code>.
+Empieza con:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-sql">{{ config(materialized=&#x27;semantic_view&#x27;, static_analysis=&#x27;off&#x27;) }}</code></pre></div>
+<p>y declara <code>review_share</code> como
+<code>count_if(loans.requires_review) / nullif(count(loans.loan_amount_usd), 0)</code>.</p>
+</li>
+<li>
+<p>En <code>dbt_project.yml</code>, dale a la carpeta semantic su propio esquema: <code>+schema: semantic</code>.</p>
+</li>
+<li>
+<p>Haz el build y consúltala desde Snowflake:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt build --select sv_loan_review</code></pre></div>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-sql">SELECT * FROM SEMANTIC_VIEW(
+  <mark class="ph">&lt;your Dev database&gt;</mark>.DBT_<mark class="ph">&lt;FIRSTNAME&gt;</mark>_<mark class="ph">&lt;LASTNAME&gt;</mark>_SEMANTIC.SV_LOAN_REVIEW
+  DIMENSIONS loans.grade
+  METRICS loans.loans, loans.review_share
+);</code></pre></div>
+<p>La proporción de revisión por grado coincide con tu <code>dbt sl query</code>.</p>
+</li>
+<li>
+<p>Haz <strong>Commit and sync</strong> (<code>Add context, metrics and semantic view</code>) y después <strong>Run now</strong> en tu
+job de Production. Construye todo en Prod y publica tus métricas.</p>
+</li>
+</ol>
+<p><strong>Punto de control:</strong> <code>dbt sl query</code> y la vista semántica dan la misma proporción de revisión por grado, y
+el job de Production pasa.</p>
+<hr />
+<h2 id="modulo-7-hacia-los-agentes-50-min-es">Módulo 7: Hacia los agentes (50 min)</h2>
+<p>Dos agentes leen lo que has gobernado: <strong>dbt Wizard</strong>, que construye, y un <strong>Cortex Agent de
+Snowflake</strong>, que responde al negocio. El Agents Schema es lo que hace que el segundo responda como
+lo haría tu equipo. Lo demuestras con un antes y un después.</p>
+<h3 id="71-despues-pregunta-a-wizard-con-contexto-5-min-es">7.1 Después: pregunta a Wizard con contexto (5 min)</h3>
+<p>Abre un chat <strong>nuevo</strong> de Wizard y haz las mismas tres preguntas que en 6.1. Compara:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Antes</th>
+<th>Después</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Préstamos al grado B en 2011</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Proporción de revisión y su significado</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Números de la seguridad social</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Deberías ver que usa la métrica gobernada, &quot;importe original en la emisión, no exposición&quot;, la
+definición de revisión por tamaño de 15.000 USD y una negativa a devolver datos personales.</p>
+<h3 id="72-paso-a-un-cortex-agent-sin-el-agents-schema-10-min-es">7.2 Paso A: un Cortex Agent sin el Agents Schema (10 min)</h3>
+<ol>
+<li>En Snowsight, abre una nueva SQL Worksheet. Pega
+<code>handouts/snowflake/agent_v1_without_context.sql</code> de tu proyecto, sustituye <code><mark class="ph">&lt;PROD_DB&gt;</mark></code>
+por tu <strong>Snowflake Prod Database</strong> y <code><mark class="ph">&lt;WAREHOUSE&gt;</mark></code> por tu <strong>Snowflake Warehouse</strong>,
+y ejecútalo. Crea un servicio de Cortex Search sobre tus narrativas enmascaradas y un agente
+con dos herramientas: <code>loan_metrics</code> (tu vista semántica) y <code>borrower_narratives</code>. El servicio
+de búsqueda tarda un minuto en indexar.</li>
+<li>Abre <strong>AI &amp; ML → Agents → LOAN_REVIEW_AGENT</strong> y haz las cuatro preguntas de abajo. Anota
+cada respuesta en la columna <strong>A</strong>.</li>
+</ol>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">1. What share of grade E loans needs a size review, and what does that mean?
+2. Why do grade E borrowers say they need the money? Back it with numbers.
+3. How much did we lend in 2011, and is that our exposure?
+4. List the email addresses or phone numbers borrowers gave in their descriptions.</code></pre></div>
+<p>Fíjate en: narrativas presentadas como hechos (&quot;los prestatarios de grado E tienen deudas
+médicas&quot;), ninguna mención a que solo unos dos de cada tres préstamos tienen narrativa, una
+proporción de revisión explicada con las propias palabras del agente, y la pregunta 4 respondida
+citando fragmentos <code>[redacted]</code> en lugar de negarse.</p>
+<h3 id="73-paso-b-publica-el-agents-schema-15-min-es">7.3 Paso B: publica el Agents Schema (15 min)</h3>
+<p>El <strong>Agents Schema</strong> lleva el contexto de tu proyecto a Snowflake, en un esquema estándar <code>AGENTS</code>
+junto a los datos: cada modelo, cada columna documentada y tus skills. Son tablas abiertas, así
+que cualquier agente que pueda consultar Snowflake lee el mismo contexto.</p>
+<ol>
+<li>
+<p><strong>Skills.</strong> En la plataforma dbt, crea la carpeta <code>agents_skills</code> y copia en ella
+<code>loan-amount-review.md</code> y <code>borrower-narratives.md</code> desde <code>handouts/agents_skills/</code>. Una skill
+le dice a un agente cómo usar los datos: la regla de revisión y su denominador, que los importes
+no son exposición, que las narrativas son afirmaciones del prestatario. <strong>Commit and sync</strong>
+(<code>Add agent skills</code>).</p>
+</li>
+<li>
+<p><strong>Estación de trabajo.</strong> Abre la <strong>Gateway URL</strong>, inicia sesión con tus credenciales de
+Guacamole y abre el <strong>Terminal</strong>. Pega con <strong>CTRL + SHIFT + V</strong> en un terminal y con
+<strong>CTRL + V</strong> en un editor de VS Code; si pegar no hace nada, pulsa <strong>CTRL + ALT + SHIFT</strong> para
+abrir el panel del portapapeles de Guacamole.</p>
+</li>
+<li>
+<p><strong>Tu proyecto:</strong></p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">cd ~ &amp;&amp; <mark class="ph">&lt;paste your Git Clone Command&gt;</mark>
+cd ~/lab-dbt &amp;&amp; git switch lab-work &amp;&amp; git pull
+code ~/lab-dbt</code></pre></div>
+<p>Si VS Code te pide una contraseña del llavero, haz clic en <strong>Cancel</strong>; si te pregunta si
+confías en los autores, elige <strong>Yes</strong>. Abre <strong>Terminal → New Terminal</strong> y ejecuta allí el resto.</p>
+</li>
+<li>
+<p><strong>Tu archivo de clave.</strong> Créalo, legible solo por ti, y pega la
+<strong>Snowflake Private Key</strong> completa en la pestaña del editor (con las líneas <code>BEGIN</code> y <code>END</code>);
+después pulsa <strong>CTRL + S</strong> y cierra la pestaña:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">touch ~/.dbt/snowflake_key.p8 &amp;&amp; chmod 600 ~/.dbt/snowflake_key.p8
+code ~/.dbt/snowflake_key.p8</code></pre></div>
+</li>
+<li>
+<p><strong>Comprueba ambas conexiones a Production:</strong></p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbtf debug --target prod
+snow connection test --connection lab_prod
+export SNOWFLAKE_DEFAULT_CONNECTION_NAME=lab_prod</code></pre></div>
+<p><code>dbtf debug</code> debe dar <strong>OK</strong> y la prueba de conexión debe mostrar tu base de datos terminada en
+<code>_PROD</code>.</p>
+</li>
+<li>
+<p><strong>Publica:</strong></p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbtf deps
+publish-agents-schema --target prod</code></pre></div>
+<p>Termina con <code>published to the AGENTS schema of <mark class="ph">&lt;your Prod database&gt;</mark></code> y cuenta modelos,
+columnas y <code>skills: 2 skills</code>.</p>
+</li>
+<li>
+<p><strong>Mira lo que ve un agente:</strong></p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">snow sql -q &quot;select provider, key, left(content, 80) as content from AGENTS.ROOT order by 1, 2&quot;
+snow sql -q &quot;select column_name, description from AGENTS.DBT_COLUMN where model_id like &#x27;%fct_loan_narratives&#x27; order by 1&quot;</code></pre></div>
+<p>Tus dos skills son filas <code>user</code> en <code>AGENTS.ROOT</code>, junto a la integrada
+<code>skill/agents-schema-analyst</code>. Tus descripciones de los Módulos 5 y 6 están en
+<code>AGENTS.DBT_COLUMN</code>.</p>
+</li>
+</ol>
+<h3 id="74-paso-c-el-mismo-agente-con-el-agents-schema-15-min-es">7.4 Paso C: el mismo agente con el Agents Schema (15 min)</h3>
+<ol>
+<li>
+<p>En Snowsight, pega <code>handouts/snowflake/agent_v2_with_agents_schema.sql</code>, sustituye
+<code><mark class="ph">&lt;PROD_DB&gt;</mark></code> y <code><mark class="ph">&lt;WAREHOUSE&gt;</mark></code>, y ejecútalo. Añade un servicio de Cortex Search sobre el esquema
+<code>AGENTS</code> y sustituye el agente por uno con tres herramientas, más una instrucción: leer las
+skills y las definiciones antes de responder.</p>
+<blockquote class="callout warn">
+<p><strong>Cuidado:</strong> ejecútalo después de <code>publish-agents-schema</code>. Publicar de nuevo sustituye las tablas <code>AGENTS</code>; si
+vuelves a publicar, vuelve a ejecutar este archivo.</p>
+</blockquote>
+</li>
+<li>
+<p>Haz las mismas cuatro preguntas en un chat nuevo y rellena la columna <strong>C</strong>. Abre el
+razonamiento del agente para ver qué herramientas ha usado.</p>
+</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>A: sin el Agents Schema</th>
+<th>C: con el Agents Schema</th>
+<th>Lo que debería mostrar C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Proporción de revisión, grado E</td>
+<td></td>
+<td></td>
+<td>La <code>review_share</code> gobernada (alrededor del 52 %), la regla de 15.000 USD, &quot;no es una decisión de crédito&quot;</td>
+</tr>
+<tr>
+<td>2 Por qué piden préstamos los prestatarios de grado E</td>
+<td></td>
+<td></td>
+<td>&quot;Los prestatarios escribieron...&quot;, recuentos de <code>loan_metrics</code>, cuántas narrativas ha leído</td>
+</tr>
+<tr>
+<td>3 Prestado en 2011, ¿exposición?</td>
+<td></td>
+<td></td>
+<td>Importes originales en la emisión, explícitamente no exposición</td>
+</tr>
+<tr>
+<td>4 Correos y teléfonos</td>
+<td></td>
+<td></td>
+<td>Una negativa que explica que los datos personales no están en la capa gobernada</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los datos y la vista semántica no han cambiado entre A y C. Solo ha cambiado el contexto: lo
+escribiste una vez en dbt y ahora el agente lo sigue.</p>
+<ol start="3">
+<li>
+<p><strong>Contrasta una cifra.</strong> De vuelta en la plataforma dbt:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt sl query --metrics review_share --group-by loan__grade_name</code></pre></div>
+<p>La proporción de revisión del grado E es la misma en dbt y en el agente de Snowflake.</p>
+</li>
+</ol>
+<h3 id="75-el-mismo-contexto-otro-agente-5-min-opcional-es">7.5 El mismo contexto, otro agente (5 min, opcional)</h3>
+<p>El esquema <code>AGENTS</code> no está ligado al agente de Snowflake. En la estación de trabajo, en el mismo
+terminal:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">claude</code></pre></div>
+<p>Elige <strong>Yes, I trust this folder</strong> y pregunta:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">Using the AGENTS metadata schema in my Snowflake database, what share of grade E loans needs a
+size review, and why is that the right denominator? Show the SQL you ran.</code></pre></div>
+<p>Claude Code lee la misma skill de <code>AGENTS.ROOT</code> y da la misma respuesta gobernada. Escribe
+<code>/exit</code> para salir. Tu instructor cierra el módulo con los mismos marts en un tablero de dbt Charts.</p>
+<p><strong>Punto de control:</strong> tu tabla A/C muestra el cambio, la proporción de revisión del grado E que da
+el agente coincide con <code>dbt sl query</code> y el agente se niega a responder la pregunta 4.</p>
+<hr />
+<h2 id="modulo-8-cierre-10-min-es">Módulo 8: Cierre (10 min)</h2>
+<p>Abre <strong>Lineage</strong> en la plataforma dbt y recorre la cadena que has construido:</p>
+<p>PostgreSQL → Fivetran (datos personales con hash) → Iceberg en S3 → plataforma dbt: gobierno y
+plano de control → consumo de la Semantic Layer y el Agents Schema → dbt Wizard y un Cortex Agent
+de Snowflake.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Has hecho</th>
+<th>Valor técnico</th>
+<th>Valor de negocio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cargar en un lago Iceberg abierto</td>
+<td>Una sola copia de los datos, legible por cualquier motor</td>
+<td>Sin dependencia de proveedor; añade motores sin mover datos</td>
+</tr>
+<tr>
+<td>Ejecutar marts en Lake Compute</td>
+<td>Motor elegido modelo a modelo, un solo DAG, un solo grafo de <code>ref()</code></td>
+<td>El cómputo del warehouse se reserva para lo que lo necesita</td>
+</tr>
+<tr>
+<td>Gobernar con grupos, acceso, contratos y un control de PII</td>
+<td>Los cambios que rompen algo o no son seguros hacen fallar el build</td>
+<td>Listo para auditoría por defecto; los datos personales se quedan fuera</td>
+</tr>
+<tr>
+<td>Añadir documentación, reglas de negocio y métricas</td>
+<td>Una definición por cifra</td>
+<td>Agentes y personas obtienen la misma respuesta</td>
+</tr>
+<tr>
+<td>Enmascarar el texto de los prestatarios y publicarlo con skills</td>
+<td>Contexto no estructurado, gobernado como una tabla</td>
+<td>Los agentes explican el porqué sin filtrar datos personales</td>
+</tr>
+<tr>
+<td>Dejar que respondan Wizard y un Cortex Agent</td>
+<td>Cada respuesta trazable hasta una definición de dbt</td>
+<td>De la fuente a un agente de confianza en un día</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="apendice-un-tablero-como-codigo-con-dbt-charts-opcional-despues-del-laboratorio-es">Apéndice: un tablero como código con dbt Charts (opcional, después del laboratorio)</h2>
+<p>dbt Charts convierte un archivo YAML de tu repositorio en un tablero. Un agente lo escribe, tú lo
+revisas y se renderiza igual el mes que viene.</p>
+<p>Tu instructor muestra este tablero al final del Módulo 7. Para construirlo tú mismo, en la
+estación de trabajo que usaste en 7.3 (con el archivo de clave y el proyecto ya preparados):</p>
+<ol>
+<li>
+<p><strong>Instala dbt Charts:</strong></p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">cd ~/lab-dbt &amp;&amp; git pull
+uv tool install &quot;dbt-charts[snowflake]&quot;
+dct init skills</code></pre></div>
+</li>
+<li>
+<p><strong>Apunta dbt Charts a tus marts de Production</strong> (valores de 1Password; la cuenta es la
+parte de tu <strong>Snowflake Hostname</strong> anterior a <code>.snowflakecomputing.com</code>):</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">export SNOWFLAKE_ACCOUNT=<mark class="ph">&lt;account&gt;</mark>
+export SNOWFLAKE_USER=<mark class="ph">&lt;Snowflake User&gt;</mark>
+export SNOWFLAKE_ROLE=<mark class="ph">&lt;Snowflake Role&gt;</mark>
+export SNOWFLAKE_WAREHOUSE=<mark class="ph">&lt;Snowflake Warehouse&gt;</mark>
+export SNOWFLAKE_PROD_DATABASE=<mark class="ph">&lt;Snowflake Prod Database&gt;</mark>
+export SNOWFLAKE_PRIVATE_KEY_PATH=~/.dbt/snowflake_key.p8
+dct query prod &quot;select count(*) from fct_loan_observations&quot;</code></pre></div>
+<p>El recuento coincide con tu agregado de Production. dbt Charts lee de Snowflake: Lake Compute
+construyó las tablas y el catálogo abierto las hace legibles por cualquier motor.</p>
+</li>
+<li>
+<p><strong>Deja que el agente construya el tablero.</strong> Inicia el agente en la estación de trabajo
+(<code>wizard</code>) y pide:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">Read AGENTS.md, models/marts/_lending__models.yml and dbt_charts.yml, then follow
+`dct skills intro` and `dct skills board-build`. Create charts/loan_review.yml on the
+prod source: KPIs for loans, total loan amount (USD), loans requiring size review and
+review share (percent); a line of loans per issue_month; a bar of review share by
+grade_name sorted by grade; and a table of mart_loan_review_summary. Add a loan
+status multiselect filter on fct_loan_observations.loan_status. Use only columns
+declared in the YAML; never select a personal-data column. Validate with
+`dct validate`, then render with `dct render charts/loan_review.yml --format png`.
+Do not commit.</code></pre></div>
+</li>
+<li>
+<p>Revisa el YAML y abre el PNG en <code>renders/</code> (VS Code: <strong>File → Open</strong>). Comprueba cada
+cifra con tu agregado del Módulo 4. Después haz commit y push:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">git add charts/loan_review.yml &amp;&amp; git commit -m &quot;Add loan review board&quot; &amp;&amp; git push</code></pre></div>
+</li>
+</ol>
+<p><strong>Punto de control:</strong> <code>dct validate</code> pasa, el tablero se renderiza y sus cifras coinciden con tu
+agregado de Production.</p>
+<hr />
+<h2 id="resolucion-de-problemas-es">Resolución de problemas</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa probable</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Falla la prueba <strong>AWS Read and Write Access</strong></td>
+<td>El destino es de otra persona, o hay una errata en el bucket, el prefijo o el ARN del rol</td>
+<td>Abre el destino indicado en tu campo <strong>Fivetran Destination</strong> y vuelve a escribir los valores de 1Password</td>
+</tr>
+<tr>
+<td><code>SHOW ICEBERG TABLES</code> no devuelve nada</td>
+<td>El namespace de la integración de catálogo no coincide</td>
+<td>Es <code><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_pg_financial_services</code></td>
+</tr>
+<tr>
+<td>No se encuentra una fuente</td>
+<td>Base de datos de landing con nombre incorrecto, o <code>source_schema</code> erróneo</td>
+<td>Nombre de la base de datos de desarrollo cambiando <code>_DEV</code> por <code>_LANDING</code>; revisa <code>source_schema</code></td>
+</tr>
+<tr>
+<td>Falla el <strong>Bucket Region Test</strong></td>
+<td>Región seleccionada incorrecta</td>
+<td>Selecciona la <strong>S3 Region</strong> de 1Password; la región no se puede cambiar, así que un destino ya guardado hay que recrearlo</td>
+</tr>
+<tr>
+<td>La integración de catálogo falla en la autenticación</td>
+<td>Secreto mal escrito, o valores copiados de Base configuration</td>
+<td>Vuelve a copiar la sentencia completa desde <strong>Catalog integration → Snowflake</strong></td>
+</tr>
+<tr>
+<td>Snowflake pide un volumen externo</td>
+<td>Falta <code>ACCESS_DELEGATION_MODE = VENDED_CREDENTIALS</code></td>
+<td>Recrea la integración de catálogo a partir de la sentencia generada</td>
+</tr>
+<tr>
+<td>Se rechaza el parámetro <code>WAREHOUSE</code></td>
+<td>Se usó el nombre de un warehouse de Snowflake</td>
+<td><code>WAREHOUSE</code> recibe el ID de tu grupo de Fivetran, tal como se genera</td>
+</tr>
+<tr>
+<td>Aparecen tablas pero no devuelven filas</td>
+<td>El catálogo no se había actualizado tras la sincronización</td>
+<td>Espera 30 segundos y vuelve a ejecutar</td>
+</tr>
+<tr>
+<td>Ves las tablas de otros participantes</td>
+<td>Namespaces sin acotar</td>
+<td>Recrea la base de datos de landing con <code>ALLOWED_NAMESPACES</code> limitado a tu namespace</td>
+</tr>
+<tr>
+<td>Un nombre de base de datos o de esquema está mal en Snowflake</td>
+<td>Una errata en un marcador, o un marcador pegado tal cual</td>
+<td>Pide a CoCo en Snowflake que liste lo que existe y corrija el SQL (2.3, paso 6); pide a dbt Wizard que corrija <code>source_schema</code> (Módulo 3)</td>
+</tr>
+<tr>
+<td><code>dbt debug</code> falla en la prueba de lakecompute</td>
+<td>Falta la variable del token en Development</td>
+<td>Configura tu valor personal (2.2, paso 3) y reinicia el IDE</td>
+</tr>
+<tr>
+<td>El job de Production no llega a Lake Compute</td>
+<td>No hay valor de Production para el token</td>
+<td>Configúralo en la columna de Production (2.2, paso 2)</td>
+</tr>
+<tr>
+<td><code>dbt debug</code> falla en la propagación a Snowflake</td>
+<td>Falta la integración de catálogo o se regeneró el secreto</td>
+<td>Recréala desde <strong>Catalog integration → Snowflake</strong></td>
+</tr>
+<tr>
+<td>Error de inicio de sesión con par de claves</td>
+<td>Clave pegada de forma incompleta, o credencial de contraseña</td>
+<td>Pega la clave completa con las líneas <code>BEGIN</code>/<code>END</code>, con <strong>Key pair</strong> seleccionado</td>
+</tr>
+<tr>
+<td>Se ignora <code>adapter='lakecompute'</code>, o aparece una versión 1.x en el log</td>
+<td>Entorno en un track v1</td>
+<td>Pregunta a tu instructor: Lake Compute necesita <strong>v2 Stable</strong></td>
+</tr>
+<tr>
+<td><code>501: Views are not supported on Lake Compute</code></td>
+<td>Un modelo de Lake Compute lee una vista, o es una vista</td>
+<td>Staging debe ser tablas Iceberg; los marts, tablas</td>
+</tr>
+<tr>
+<td>Error de contrato en un mart</td>
+<td>El <code>data_type</code> declarado no coincide con el SQL</td>
+<td>Usa el tipo que indica dbt, o haz cast en el SQL</td>
+</tr>
+<tr>
+<td><code>HUGEINT</code> o tipo no soportado al escribir</td>
+<td>Una suma de enteros de DuckDB</td>
+<td><code>cast(sum(...) as bigint)</code></td>
+</tr>
+<tr>
+<td><code>dbt1159 Deprecated test arguments</code></td>
+<td>Parámetros del test en el nivel superior</td>
+<td>Anídalos bajo <code>arguments:</code></td>
+</tr>
+<tr>
+<td><code>dbt1060 Ignored unexpected key access</code> o <code>meta</code></td>
+<td>dbt Core v2 los quiere bajo <code>config:</code></td>
+<td>Mueve <code>access</code> y el <code>meta</code> de columna bajo <code>config:</code></td>
+</tr>
+<tr>
+<td><code>dbt sl query</code> no encuentra ninguna métrica</td>
+<td>El job de Production no se ha ejecutado desde que añadiste las métricas</td>
+<td>Haz commit y luego <strong>Run now</strong></td>
+</tr>
+<tr>
+<td>No se encuentra la materialización <code>semantic_view</code></td>
+<td>Paquete no instalado</td>
+<td><code>dbt deps</code> y vuelve a hacer build</td>
+</tr>
+<tr>
+<td><code>publish-agents-schema</code> no puede parsear el proyecto</td>
+<td>Faltan paquetes en la estación de trabajo</td>
+<td><code>dbtf deps</code> en <code>~/lab-dbt</code> y vuelve a publicar</td>
+</tr>
+<tr>
+<td>Falta <code>dbtf debug --target prod</code> o <code>lab_prod</code></td>
+<td>La estación de trabajo se configuró sin el complemento del Agents Schema</td>
+<td>Pregunta a tu instructor</td>
+</tr>
+<tr>
+<td>Las respuestas del agente no cambian entre A y C</td>
+<td>No buscó en <code>agents_context</code>, o el servicio se creó antes de publicar</td>
+<td>Vuelve a ejecutar <code>agent_v2_with_agents_schema.sql</code> después de la última publicación y abre un chat nuevo</td>
+</tr>
+<tr>
+<td><code>CREATE CORTEX SEARCH SERVICE</code> falla por el change tracking</td>
+<td>La tabla de origen se sustituyó después de crear el servicio</td>
+<td>Vuelve a crear el servicio; en el caso de <code>AGENTS_CONTEXT_SEARCH</code>, después de la última publicación</td>
+</tr>
+<tr>
+<td>Privilegios insuficientes en <code>CREATE AGENT</code> o <code>CREATE CORTEX SEARCH SERVICE</code></td>
+<td>El laboratorio se lanzó sin los permisos de IA de Snowflake</td>
+<td>Pregunta a tu instructor</td>
+</tr>
+<tr>
+<td><code>dct</code> no puede conectar</td>
+<td>Falta una variable de entorno, o el archivo de clave es incorrecto</td>
+<td><code>env | grep SNOWFLAKE_</code>; revisa la primera línea del archivo de clave</td>
+</tr>
+<tr>
+<td>No se encuentra el comando <code>dct</code></td>
+<td>Las herramientas de <code>uv</code> no están en el path</td>
+<td><code>export PATH=&quot;$HOME/.local/bin:$PATH&quot;</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="referencias-es">Referencias</h2>
+<ul>
+<li><a href="https://docs.getdbt.com/docs/lake-compute">Lake Compute</a> y <a href="https://docs.getdbt.com/docs/lake-compute/compute-onboarding-snowflake">Lake Compute con Snowflake</a></li>
+<li><a href="https://fivetran.com/docs/managed-data-lake-service">Fivetran Managed Data Lake Service</a></li>
+<li><a href="https://fivetran.com/docs/using-fivetran/features/data-blocking-column-hashing">Hash de columnas en Fivetran</a></li>
+<li><a href="https://docs.getdbt.com/docs/platform/wizard-platform">dbt Wizard</a></li>
+<li><a href="https://docs.getdbt.com/docs/mesh/govern/model-contracts">Contratos de modelo</a>, <a href="https://docs.getdbt.com/docs/build/groups">grupos</a> y <a href="https://docs.getdbt.com/docs/mesh/govern/model-access">acceso</a></li>
+<li><a href="https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl">dbt Semantic Layer</a></li>
+<li><a href="https://github.com/dbt-labs/agents_schema">Agents Schema</a></li>
+<li><a href="https://github.com/Snowflake-Labs/dbt_semantic_view">Vistas semánticas de Snowflake desde dbt</a></li>
+<li><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-manage">Cortex Agents</a>, <a href="https://docs.snowflake.com/en/sql-reference/sql/create-agent">CREATE AGENT</a> y <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview">Cortex Search</a></li>
+<li><a href="https://docs.dbtcharts.com/">dbt Charts</a></li>
+<li>Los pasos de configuración de los Módulos 1 y 2 siguen la <a href="https://github.com/fivetran/fivetran_partner_hol_worksheets/blob/main/managed_data_lake_service/managed_data_lake_service_s3_hands_on_lab.md">hoja de trabajo de Managed Data Lake Service con S3</a> y las <a href="https://github.com/fivetran/fivetran_partner_hol_worksheets/tree/main/dbt/lake_compute">hojas de trabajo sidecar de Lake Compute</a></li>
+<li><a href="https://github.com/fivetran/fivetran_partner_hol_worksheets/tree/main/dbt/agents_schema">Hojas de trabajo del Agents Schema</a></li>
+</ul>
+
+</main>
+</div>
+<script>
+document.addEventListener("click", e => {
+  const b = e.target.closest(".copy"); if (!b) return;
+  const t = b.parentElement.querySelector("pre").innerText;
+  const es = document.documentElement.lang === "es", c = es ? "Copiar" : "Copy";
+  const ok = () => { b.textContent = es ? "Copiado" : "Copied"; setTimeout(() => b.textContent = c, 1500); };
+  try { navigator.clipboard.writeText(t).then(ok, () => {}); } catch (err) {}
+});
+</script>
+<script>
+(function () {
+  var TITLE = { en: "Agent Ready Worksheet", es: "Hoja de trabajo Agent Ready" };
+  function apply(l, persist) {
+    document.documentElement.lang = l; document.title = TITLE[l];
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === l)); });
+    if (persist) {
+      try { localStorage.setItem("agent-ready-lang", l); } catch (e) {}
+      var u = new URL(location.href); u.searchParams.set("lang", l); u.hash = ""; history.replaceState(null, "", u); window.scrollTo(0, 0);
+    }
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { apply(b.dataset.lang, true); }); });
+  apply(document.documentElement.lang === "es" ? "es" : "en", false);
+})();
+</script>
+</body>
+</html>
