@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Agent Ready Lab Map</title>
+<title>Civica x Fivetran+dbt Lab: lab map</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>
 /* Language: ?lang= wins, then the saved choice, then the browser language. */
@@ -227,7 +227,7 @@ html[lang="es"] .en, html:not([lang="es"]) .es { display: none !important; }
 </style>
 </head>
 <body>
-<nav class="sitenav"><a href="./"><span class="en">Agent Ready lab</span><span class="es">Laboratorio Agent Ready</span></a><span>·</span><a href="worksheet.html"><span class="en">Worksheet</span><span class="es">Hoja de trabajo</span></a>
+<nav class="sitenav"><a href="./"><span class="en">Civica x Fivetran+dbt Lab</span><span class="es">Civica x Fivetran+dbt Lab</span></a><span>·</span><a href="worksheet.html"><span class="en">Worksheet</span><span class="es">Hoja de trabajo</span></a>
   <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="es" lang="es">ES</button></div>
 </nav>
 
@@ -235,7 +235,7 @@ html[lang="es"] .en, html:not([lang="es"]) .es { display: none !important; }
 <div class="wrap">
   <header>
     <div class="eyebrow"><span class="en">Hands-on lab · Financial Services · about 4 h · Snowflake edition</span><span class="es">Laboratorio práctico · Servicios financieros · unas 4 h · Edición Snowflake</span></div>
-    <h1><span class="en">Agent Ready: from Source to the Agent in One Day</span><span class="es">Agent Ready: del origen al agente en un solo día</span></h1>
+    <h1><span class="en">Civica x Fivetran+dbt Lab: from source to the agent in one day</span><span class="es">Civica x Fivetran+dbt Lab: del origen al agente en un solo día</span></h1>
     <p class="lede en">Your route through the lab, with every step of the worksheet. Each stop tells you which tab you need, where to click, what to type and why, and ends with a checkpoint. Tick it when you are there. Your progress is saved in this browser only.</p>
     <p class="lede es">Tu ruta por el laboratorio, con todos los pasos de la hoja de trabajo. Cada parada te dice qué pestaña necesitas, dónde hacer clic, qué escribir y por qué, y termina con un punto de control. Márcalo cuando llegues. Tu progreso se guarda solo en este navegador.</p>
     <p class="lede es">Los nombres de botones y menús se quedan en inglés, tal y como aparecen en Fivetran, Snowflake y la plataforma dbt.</p>
@@ -328,11 +328,11 @@ const T = {
 };
 
 const UI = {
-  en: { title: "Agent Ready Lab Map", module: "Module", checkpoint: "Checkpoint", copy: "Copy", copied: "Copied", selected: "Selected, press Ctrl+C",
+  en: { title: "Civica x Fivetran+dbt Lab: lab map", module: "Module", checkpoint: "Checkpoint", copy: "Copy", copied: "Copied", selected: "Selected, press Ctrl+C",
         start: "Start with Module 0", next: (n, t) => `Next: Module ${n}, ${t}`, complete: "Lab complete", count: (d, n) => `${d} of ${n} checkpoints`,
         reset: "Clear my checkpoints", confirm: "Clear all checkpoints in this browser?", yes: "Yes, clear", no: "Keep them",
         why: "Why", warn: "Watch out", tip: "Good to know", expect: "You should see", field: "Field", value: "Value", example: "Example for Hicham Babahmed" },
-  es: { title: "Mapa del laboratorio Agent Ready", module: "Módulo", checkpoint: "Punto de control", copy: "Copiar", copied: "Copiado", selected: "Seleccionado, pulsa Ctrl+C",
+  es: { title: "Civica x Fivetran+dbt Lab: mapa del laboratorio", module: "Módulo", checkpoint: "Punto de control", copy: "Copiar", copied: "Copiado", selected: "Seleccionado, pulsa Ctrl+C",
         start: "Empieza por el Módulo 0", next: (n, t) => `Siguiente: Módulo ${n}, ${t}`, complete: "Laboratorio completado", count: (d, n) => `${d} de ${n} puntos de control`,
         reset: "Borrar mis puntos de control", confirm: "¿Borrar todos los puntos de control de este navegador?", yes: "Sí, borrar", no: "Conservarlos",
         why: "Por qué", warn: "Cuidado", tip: "Conviene saber", expect: "Deberías ver", field: "Campo", value: "Valor", example: "Ejemplo para Hicham Babahmed" }
@@ -376,7 +376,7 @@ const MODULES = [
       { app: "snowflake", path: ["Create", "SQL Worksheet", "Run All"],
         do: ["Open a new SQL worksheet (or + › SQL File in Workspaces), paste the whole setup script and click Run All. Nothing to replace.",
              "Abre una hoja SQL nueva (o + › SQL File en Workspaces), pega el script de preparación completo y pulsa Run All. No hay nada que sustituir."],
-        code: "-- Agent Ready lab: set up your Snowflake trial. Run once, as ACCOUNTADMIN, with Run All.\n-- Nothing to replace. At the end, copy the two values the last queries show.\n\nUSE ROLE ACCOUNTADMIN;\n\n-- Lets Cortex (agents, search, analyst) run whatever region your trial is in.\nALTER ACCOUNT SET CORTEX_ENABLED_CROSS_REGION = 'ANY_REGION';\n\n-- Compute and the two databases dbt builds into.\nCREATE WAREHOUSE IF NOT EXISTS LAB_WH\n  WAREHOUSE_SIZE = XSMALL AUTO_SUSPEND = 60 AUTO_RESUME = TRUE INITIALLY_SUSPENDED = TRUE;\nCREATE DATABASE IF NOT EXISTS LAB_DEV;   -- Studio (Development)\nCREATE DATABASE IF NOT EXISTS LAB_PROD;  -- the Production job\n\n-- The role dbt uses. You inherit it through SYSADMIN, so you see everything dbt builds.\nCREATE ROLE IF NOT EXISTS LAB_DBT;\nGRANT ROLE LAB_DBT TO ROLE SYSADMIN;\nGRANT USAGE ON WAREHOUSE LAB_WH TO ROLE LAB_DBT;\nGRANT ALL ON DATABASE LAB_DEV TO ROLE LAB_DBT;\nGRANT ALL ON DATABASE LAB_PROD TO ROLE LAB_DBT;\nGRANT DATABASE ROLE SNOWFLAKE.CORTEX_USER TO ROLE LAB_DBT;\n\n-- A service user for the dbt platform, signing in with a programmatic access token.\nCREATE DATABASE IF NOT EXISTS LAB_ADMIN;\nCREATE SCHEMA IF NOT EXISTS LAB_ADMIN.POLICIES;\nCREATE AUTHENTICATION POLICY IF NOT EXISTS LAB_ADMIN.POLICIES.DBT_TOKEN_ONLY\n  AUTHENTICATION_METHODS = ('PROGRAMMATIC_ACCESS_TOKEN')\n  PAT_POLICY = (NETWORK_POLICY_EVALUATION = ENFORCED_NOT_REQUIRED);\nCREATE USER IF NOT EXISTS DBT_USER\n  TYPE = SERVICE DEFAULT_ROLE = LAB_DBT DEFAULT_WAREHOUSE = LAB_WH\n  COMMENT = 'dbt platform, Agent Ready lab';\nGRANT ROLE LAB_DBT TO USER DBT_USER;\nALTER USER DBT_USER SET AUTHENTICATION POLICY LAB_ADMIN.POLICIES.DBT_TOKEN_ONLY;\n\n-- 1 of 2: your account identifier, for the dbt connection.\nSELECT CURRENT_ORGANIZATION_NAME() || '-' || CURRENT_ACCOUNT_NAME() AS account_identifier;\n\n-- 2 of 2: the token. Copy TOKEN_SECRET now: Snowflake shows it only once.\n-- If you lose it, run: ALTER USER DBT_USER REMOVE PROGRAMMATIC ACCESS TOKEN DBT_LAB_TOKEN; then this line again.\nALTER USER DBT_USER ADD PROGRAMMATIC ACCESS TOKEN DBT_LAB_TOKEN\n  ROLE_RESTRICTION = 'LAB_DBT' DAYS_TO_EXPIRY = 30;",
+        code: "-- Civica x Fivetran+dbt Lab: set up your Snowflake trial. Run once, as ACCOUNTADMIN, with Run All.\n-- Nothing to replace. At the end, copy the two values the last queries show.\n\nUSE ROLE ACCOUNTADMIN;\n\n-- Lets Cortex (agents, search, analyst) run whatever region your trial is in.\nALTER ACCOUNT SET CORTEX_ENABLED_CROSS_REGION = 'ANY_REGION';\n\n-- Compute and the two databases dbt builds into.\nCREATE WAREHOUSE IF NOT EXISTS LAB_WH\n  WAREHOUSE_SIZE = XSMALL AUTO_SUSPEND = 60 AUTO_RESUME = TRUE INITIALLY_SUSPENDED = TRUE;\nCREATE DATABASE IF NOT EXISTS LAB_DEV;   -- Studio (Development)\nCREATE DATABASE IF NOT EXISTS LAB_PROD;  -- the Production job\n\n-- The role dbt uses. You inherit it through SYSADMIN, so you see everything dbt builds.\nCREATE ROLE IF NOT EXISTS LAB_DBT;\nGRANT ROLE LAB_DBT TO ROLE SYSADMIN;\nGRANT USAGE ON WAREHOUSE LAB_WH TO ROLE LAB_DBT;\nGRANT ALL ON DATABASE LAB_DEV TO ROLE LAB_DBT;\nGRANT ALL ON DATABASE LAB_PROD TO ROLE LAB_DBT;\nGRANT DATABASE ROLE SNOWFLAKE.CORTEX_USER TO ROLE LAB_DBT;\n\n-- A service user for the dbt platform, signing in with a programmatic access token.\nCREATE DATABASE IF NOT EXISTS LAB_ADMIN;\nCREATE SCHEMA IF NOT EXISTS LAB_ADMIN.POLICIES;\nCREATE AUTHENTICATION POLICY IF NOT EXISTS LAB_ADMIN.POLICIES.DBT_TOKEN_ONLY\n  AUTHENTICATION_METHODS = ('PROGRAMMATIC_ACCESS_TOKEN')\n  PAT_POLICY = (NETWORK_POLICY_EVALUATION = ENFORCED_NOT_REQUIRED);\nCREATE USER IF NOT EXISTS DBT_USER\n  TYPE = SERVICE DEFAULT_ROLE = LAB_DBT DEFAULT_WAREHOUSE = LAB_WH\n  COMMENT = 'dbt platform, Civica x Fivetran+dbt Lab';\nGRANT ROLE LAB_DBT TO USER DBT_USER;\nALTER USER DBT_USER SET AUTHENTICATION POLICY LAB_ADMIN.POLICIES.DBT_TOKEN_ONLY;\n\n-- 1 of 2: your account identifier, for the dbt connection.\nSELECT CURRENT_ORGANIZATION_NAME() || '-' || CURRENT_ACCOUNT_NAME() AS account_identifier;\n\n-- 2 of 2: the token. Copy TOKEN_SECRET now: Snowflake shows it only once.\n-- If you lose it, run: ALTER USER DBT_USER REMOVE PROGRAMMATIC ACCESS TOKEN DBT_LAB_TOKEN; then this line again.\nALTER USER DBT_USER ADD PROGRAMMATIC ACCESS TOKEN DBT_LAB_TOKEN\n  ROLE_RESTRICTION = 'LAB_DBT' DAYS_TO_EXPIRY = 30;",
         why: ["The script creates the warehouse, the two databases dbt builds into (LAB_DEV for Studio, LAB_PROD for the Production job), the role LAB_DBT, and a service user DBT_USER that signs in with a programmatic access token instead of a password. It also lets Cortex run in any region.",
               "El script crea el warehouse, las dos bases de datos en las que construye dbt (LAB_DEV para Studio, LAB_PROD para el job de Production), el rol LAB_DBT y un usuario de servicio, DBT_USER, que entra con un token de acceso programático en lugar de una contraseña. También permite que Cortex funcione en cualquier región."] },
       { app: "snowflake", path: [["Results", "Resultados"], "TOKEN_SECRET"],

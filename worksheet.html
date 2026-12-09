@@ -11,7 +11,7 @@
   document.documentElement.lang = l;
 })();
 </script>
-<title>Agent Ready Worksheet</title>
+<title>Civica x Fivetran+dbt Lab: guide</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 :root { --bg:#f6f8fb; --surface:#fff; --fg:#17202e; --muted:#5a6678; --line:#d9e0ea; --accent:#0b5fff; --code-bg:#eef2f8;
@@ -68,14 +68,14 @@ mark.ph { background:#fff1a8; color:#5a4300; border-radius:3px; padding:0 2px; b
 </style>
 </head>
 <body>
-<nav class="sitenav"><a href="./"><span class="en">Agent Ready lab</span><span class="es">Laboratorio Agent Ready</span></a><span>·</span><a href="roadmap.html"><span class="en">Lab map</span><span class="es">Mapa del laboratorio</span></a>
+<nav class="sitenav"><a href="./"><span class="en">Civica x Fivetran+dbt Lab</span><span class="es">Civica x Fivetran+dbt Lab</span></a><span>·</span><a href="roadmap.html"><span class="en">Lab map</span><span class="es">Mapa del laboratorio</span></a>
   <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="es" lang="es">ES</button></div>
 </nav>
 <div class="layout">
 <aside><div class="en"><h2>Contents</h2><ol><li><a href="#objective">Objective</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#housekeeping">Housekeeping</a></li><li><a href="#agenda">Agenda</a></li><li><a href="#module-0-access-15-min">Module 0: Access (15 min)</a></li><li><a href="#module-1-connect-the-dbt-platform-to-snowflake-15-min">Module 1: Connect the dbt platform to Snowflake (15 min)</a></li><li><a href="#module-2-land-the-data-20-min">Module 2: Land the data (20 min)</a></li><li><a href="#module-3-stage-the-data-15-min">Module 3: Stage the data (15 min)</a></li><li><a href="#module-4-build-the-marts-with-dbt-wizard-35-min">Module 4: Build the marts with dbt Wizard (35 min)</a></li><li><a href="#module-5-govern-45-min">Module 5: Govern (45 min)</a></li><li><a href="#module-6-add-context-30-min">Module 6: Add context (30 min)</a></li><li><a href="#module-7-to-the-agents-45-min">Module 7: To the agents (45 min)</a></li><li><a href="#module-8-wrap-up-10-min">Module 8: Wrap-up (10 min)</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#references">References</a></li></ol></div><div class="es"><h2>Contenido</h2><ol><li><a href="#objetivo-es">Objetivo</a></li><li><a href="#requisitos-es">Requisitos</a></li><li><a href="#organizacion-es">Organización</a></li><li><a href="#agenda-es">Agenda</a></li><li><a href="#modulo-0-acceso-15-min-es">Módulo 0: Acceso (15 min)</a></li><li><a href="#modulo-1-conecta-la-plataforma-dbt-a-snowflake-15-min-es">Módulo 1: Conecta la plataforma dbt a Snowflake (15 min)</a></li><li><a href="#modulo-2-carga-los-datos-20-min-es">Módulo 2: Carga los datos (20 min)</a></li><li><a href="#modulo-3-prepara-el-staging-15-min-es">Módulo 3: Prepara el staging (15 min)</a></li><li><a href="#modulo-4-construye-los-marts-con-dbt-wizard-35-min-es">Módulo 4: Construye los marts con dbt Wizard (35 min)</a></li><li><a href="#modulo-5-gobierna-45-min-es">Módulo 5: Gobierna (45 min)</a></li><li><a href="#modulo-6-anade-contexto-30-min-es">Módulo 6: Añade contexto (30 min)</a></li><li><a href="#modulo-7-hacia-los-agentes-45-min-es">Módulo 7: Hacia los agentes (45 min)</a></li><li><a href="#modulo-8-cierre-10-min-es">Módulo 8: Cierre (10 min)</a></li><li><a href="#resolucion-de-problemas-es">Resolución de problemas</a></li><li><a href="#referencias-es">Referencias</a></li></ol></div></aside>
 <div class="mains">
 <main class="en" lang="en">
-<h1 id="agent-ready-from-source-to-the-agent-in-one-day">Agent Ready: from Source to the Agent in One Day</h1>
+<h1 id="civica-x-fivetrandbt-lab-from-source-to-the-agent-in-one-day">Civica x Fivetran+dbt Lab: from source to the agent in one day</h1>
 <p><em>Financial Services hands-on lab on Snowflake, with the dbt platform, dbt Wizard and Snowflake
 Cortex. Fivetran, its Managed Data Lake and Lake Compute are shown live by your instructor.
 Half day (about 4 hours).</em></p>
@@ -257,7 +257,7 @@ semantic views. A trial gives you free credits for 30 days, far more than the la
 <li>
 <p>Paste the whole script below (also at <a href="setup.sql">setup.sql</a>) and click <strong>Run All</strong>. Nothing
 to replace.</p>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-sql">-- Agent Ready lab: set up your Snowflake trial. Run once, as ACCOUNTADMIN, with Run All.
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-sql">-- Civica x Fivetran+dbt Lab: set up your Snowflake trial. Run once, as ACCOUNTADMIN, with Run All.
 -- Nothing to replace. At the end, copy the two values the last queries show.
 
 USE ROLE ACCOUNTADMIN;
@@ -287,7 +287,7 @@ CREATE AUTHENTICATION POLICY IF NOT EXISTS LAB_ADMIN.POLICIES.DBT_TOKEN_ONLY
   PAT_POLICY = (NETWORK_POLICY_EVALUATION = ENFORCED_NOT_REQUIRED);
 CREATE USER IF NOT EXISTS DBT_USER
   TYPE = SERVICE DEFAULT_ROLE = LAB_DBT DEFAULT_WAREHOUSE = LAB_WH
-  COMMENT = &#x27;dbt platform, Agent Ready lab&#x27;;
+  COMMENT = &#x27;dbt platform, Civica x Fivetran+dbt Lab&#x27;;
 GRANT ROLE LAB_DBT TO USER DBT_USER;
 ALTER USER DBT_USER SET AUTHENTICATION POLICY LAB_ADMIN.POLICIES.DBT_TOKEN_ONLY;
 
@@ -1234,7 +1234,7 @@ after the lab. Your instructor shares the deck and the references below.</p>
 
 </main>
 <main class="es" lang="es">
-<h1 id="agent-ready-del-origen-al-agente-en-un-dia-es">Agent Ready: del origen al agente en un día</h1>
+<h1 id="civica-x-fivetrandbt-lab-del-origen-al-agente-en-un-dia-es">Civica x Fivetran+dbt Lab: del origen al agente en un día</h1>
 <p><em>Laboratorio práctico de servicios financieros en Snowflake, con la plataforma dbt, dbt Wizard y
 Snowflake Cortex. Tu instructor muestra en directo Fivetran, su Managed Data Lake y Lake Compute.
 Media jornada (unas 4 horas).</em></p>
@@ -1418,7 +1418,7 @@ que necesita el laboratorio.</p>
 <li>
 <p>Pega el script completo de abajo (también en <a href="setup.sql">setup.sql</a>) y pulsa <strong>Run All</strong>. No hay
 nada que sustituir.</p>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-sql">-- Agent Ready lab: set up your Snowflake trial. Run once, as ACCOUNTADMIN, with Run All.
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-sql">-- Civica x Fivetran+dbt Lab: set up your Snowflake trial. Run once, as ACCOUNTADMIN, with Run All.
 -- Nothing to replace. At the end, copy the two values the last queries show.
 
 USE ROLE ACCOUNTADMIN;
@@ -1448,7 +1448,7 @@ CREATE AUTHENTICATION POLICY IF NOT EXISTS LAB_ADMIN.POLICIES.DBT_TOKEN_ONLY
   PAT_POLICY = (NETWORK_POLICY_EVALUATION = ENFORCED_NOT_REQUIRED);
 CREATE USER IF NOT EXISTS DBT_USER
   TYPE = SERVICE DEFAULT_ROLE = LAB_DBT DEFAULT_WAREHOUSE = LAB_WH
-  COMMENT = &#x27;dbt platform, Agent Ready lab&#x27;;
+  COMMENT = &#x27;dbt platform, Civica x Fivetran+dbt Lab&#x27;;
 GRANT ROLE LAB_DBT TO USER DBT_USER;
 ALTER USER DBT_USER SET AUTHENTICATION POLICY LAB_ADMIN.POLICIES.DBT_TOKEN_ONLY;
 
@@ -2415,7 +2415,7 @@ document.addEventListener("click", e => {
 </script>
 <script>
 (function () {
-  var TITLE = { en: "Agent Ready Worksheet", es: "Hoja de trabajo Agent Ready" };
+  var TITLE = { en: "Civica x Fivetran+dbt Lab: guide", es: "Civica x Fivetran+dbt Lab: guía" };
   function apply(l, persist) {
     document.documentElement.lang = l; document.title = TITLE[l];
     document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === l)); });
