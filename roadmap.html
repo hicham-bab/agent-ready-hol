@@ -447,13 +447,13 @@ const MODULES = [
         code: "ssn  social_security_number  ssnumber  ssnumber1  drivers_license  dl",
         why: ["Hashing replaces each value with a one-way hash before it leaves the source. The column still exists, so joins keep working, but nobody downstream, human or agent, can read the original value. That is governance at the source.",
               "El hash sustituye cada valor por un hash irreversible antes de que salga del origen. La columna sigue existiendo, así que los joins funcionan, pero nadie aguas abajo, ni persona ni agente, puede leer el valor original. Eso es gobierno en el origen."] },
-      { app: "dbt", path: ["Studio", "seeds", "loan.csv"],
-        do: ["Open seeds/loan.csv (39,717 loans) and seeds/_seeds.yml (its column types). The six personal-data columns above are already hashed, exactly as Fivetran column hashing would deliver them.",
-             "Abre seeds/loan.csv (39.717 préstamos) y seeds/_seeds.yml (los tipos de sus columnas). Las seis columnas de datos personales de arriba ya llegan con hash, igual que las entregaría el hash de columnas de Fivetran."],
+      { app: "dbt", path: ["Studio", "seeds"],
+        do: ["Open the seeds folder: loan.csv (39,717 real loans), five synthetic risk-assessment tables (customers, institutions, monthly assessments, performance metrics, risk profiles) and _seeds.yml with their column types. The personal-data columns (the six above in loan, customer_name in customers) are already hashed, exactly as Fivetran column hashing would deliver them.",
+             "Abre la carpeta seeds: loan.csv (39.717 préstamos reales), cinco tablas sintéticas de evaluación de riesgo (clientes, instituciones, evaluaciones mensuales, métricas de rendimiento y perfiles de riesgo) y _seeds.yml con sus tipos de columna. Las columnas de datos personales (las seis de arriba en loan, customer_name en clientes) ya llegan con hash, igual que las entregaría el hash de columnas de Fivetran."],
         why: ["Today a seed stands in for the Fivetran connector: a CSV file in your repository that dbt loads as a table.",
               "Hoy un seed sustituye al conector de Fivetran: un archivo CSV de tu repositorio que dbt carga como tabla."] },
       { app: "dbt", path: ["Command bar"], do: ["Load it:", "Cárgalo:"], code: "dbt seed",
-        note: ["It takes a couple of minutes: the file is 26 MB. Don't stop it.", "Tarda un par de minutos: el archivo pesa 26 MB. No lo detengas."] },
+        note: ["It takes a couple of minutes: loan.csv is 24 MB. Don't stop it.", "Tarda un par de minutos: loan.csv pesa 24 MB. No lo detengas."] },
       { app: "snowflake", path: ["Worksheet"], do: ["Check what landed:", "Comprueba lo que ha llegado:"],
         code: "SELECT COUNT(*) FROM LAB_DEV.DBT_<FIRSTNAME>_<LASTNAME>_RAW.LOAN;",
         ex: "LAB_DEV.DBT_HICHAM_BABAHMED_RAW.LOAN",
@@ -466,7 +466,7 @@ const MODULES = [
         code: "List the schemas in LAB_DEV that end in _RAW and the tables inside them. I am looking\nfor the LOAN table that dbt seed created. Give me the exact fully qualified name.",
         note: QNOTE }
     ],
-    check: ["LOAN has 39,717 rows in your raw schema, with hashed personal data.", "LOAN tiene 39.717 filas en tu esquema raw, con los datos personales con hash."]
+    check: ["Your raw schema holds 6 tables, and LOAN has 39,717 rows with hashed personal data.", "Tu esquema raw contiene 6 tablas, y LOAN tiene 39.717 filas con los datos personales con hash."]
   },
   {
     id: "module-3", n: "3", min: 15, tool: "dbt", tools: ["dbt"],
@@ -485,10 +485,15 @@ const MODULES = [
         do: ["Find the loan columns tagged contains_pii: true.", "Busca las columnas de loan etiquetadas con contains_pii: true."],
         why: ["The platform team classified them: direct_identifier columns are hashed at the source, quasi_identifier columns are kept as text, and c_desc (the borrower's own description) is free_text that can contain anything. You enforce this tag in Module 5.",
               "El equipo de plataforma las ha clasificado: las columnas direct_identifier llegan con hash desde el origen, las quasi_identifier se quedan como texto y c_desc (la descripción del propio prestatario) es free_text que puede contener cualquier cosa. En el Módulo 5 harás cumplir esta etiqueta."] },
-      { app: "dbt", path: ["Command bar"], do: ["Build:", "Construye:"], code: "dbt build --select +stg_financial_services__loan" }
+      { app: "dbt", path: ["models", "intermediate"],
+        do: ["Open the three intermediate models. int_loans__normalized (one row per loan) turns text amounts, rates and dates into numbers and dates: your marts build on it in Module 4. int_customers__latest_assessment (one row per customer) joins each customer to their latest monthly risk assessment, without the name. int_risk_profiles__with_performance (one row per risk profile) joins profiles, performance metrics and institutions.",
+             "Abre los tres modelos intermedios. int_loans__normalized (una fila por préstamo) convierte importes, tipos de interés y fechas en texto en números y fechas: tus marts se construyen sobre él en el Módulo 4. int_customers__latest_assessment (una fila por cliente) une cada cliente con su última evaluación mensual de riesgo, sin el nombre. int_risk_profiles__with_performance (una fila por perfil de riesgo) une perfiles, métricas de rendimiento e instituciones."],
+        why: ["Each conversion is written once. If every mart parsed int_rate on its own, two marts could disagree on the same loan.",
+              "Cada conversión se escribe una sola vez. Si cada mart interpretara int_rate por su cuenta, dos marts podrían no coincidir sobre el mismo préstamo."] },
+      { app: "dbt", path: ["Command bar"], do: ["Build the seeds, staging and intermediate in one go:", "Haz el build de los seeds, staging e intermedios de una vez:"], code: "dbt build --select +intermediate" }
     ],
-    check: ["stg_financial_services__loan is a table in dbt_<firstname>_<lastname>_staging in LAB_DEV, and its key tests pass.",
-            "stg_financial_services__loan es una tabla en dbt_<firstname>_<lastname>_staging dentro de LAB_DEV, y sus tests clave pasan."]
+    check: ["6 staging tables in dbt_<firstname>_<lastname>_staging and 3 intermediate tables in dbt_<firstname>_<lastname>_intermediate, in LAB_DEV, and their tests pass.",
+            "6 tablas de staging en dbt_<firstname>_<lastname>_staging y 3 tablas intermedias en dbt_<firstname>_<lastname>_intermediate, dentro de LAB_DEV, y sus tests pasan."]
   },
   {
     id: "module-4", n: "4", min: 35, tool: "dbt", tools: ["dbt"],
@@ -499,10 +504,10 @@ const MODULES = [
       { app: "dbt", path: ["Studio", "dbt Wizard", "Ask for approval: On", "New chat"],
         do: ["Open dbt Wizard, keep Ask for approval on and start a new chat.", "Abre dbt Wizard, deja Ask for approval activado y empieza un chat nuevo."] },
       { app: "dbt", path: [["Wizard chat", "Chat de Wizard"]], do: ["Paste the model requirements:", "Pega los requisitos de los modelos:"],
-        code: "fct_loan_observations: one row per loan.id from ref('stg_financial_services__loan').\nColumns, in this order and with these names:\n- loan_id: cast(id as number(38, 0))\n- grade_key: 'missing:' when grade is null, otherwise 'value:' || grade\n- grade_name: grade, or 'Unknown' when null\n- loan_status, purpose: as varchar\n- term_months: number parsed from text such as ' 36 months'\n- issue_month: date parsed from issue_d text such as 'Dec-11' (try_to_date, format MON-YY)\n- loan_amount: try_to_double of loan_amnt (original amount at issue, USD)\n- interest_rate: int_rate text such as '14.74%' as a fraction (0.1474)\n- synced_at: cast as timestamp_ntz\n- requires_review: loan_amount >= var('review_threshold'); null when loan_amount is null\nSelect no other staging column.\n\nmart_loan_review_summary: one row per grade_key from fct_loan_observations with\ngrade_name, loan_count, measured_count (known amounts), missing_amount_count,\nreview_count, total_loan_amount, mean_loan_amount and review_share\n(review_count / measured_count, zero-safe).\nCast every count to number(38, 0).\n\nTests: unique + not_null on loan_id and on grade_key in the summary; a relationships\ntest from loan_id to stg_financial_services__loan.id; not_null on every summary count.\nSingular test tests/assert_loan_reconciliation.sql: fact rows = staging rows,\nsum(loan_count) = fact rows, measured_count + missing_amount_count = loan_count,\nand review_count <= measured_count.",
+        code: "fct_loan_observations: one row per loan_id from ref('int_loans__normalized'), where the\ntypes are already clean. Columns, in this order: loan_id, grade_key, grade_name,\nloan_status, purpose, term_months, issue_month, loan_amount, interest_rate, synced_at,\nthen requires_review: loan_amount >= var('review_threshold'); null when loan_amount is null.\nSelect no other column.\n\nmart_loan_review_summary: one row per grade_key from fct_loan_observations with\ngrade_name, loan_count, measured_count (known amounts), missing_amount_count,\nreview_count, total_loan_amount, mean_loan_amount and review_share\n(review_count / measured_count, zero-safe).\nCast every count to number(38, 0).\n\nTests: unique + not_null on loan_id and on grade_key in the summary; a relationships\ntest from loan_id to stg_financial_services__loan.id; not_null on every summary count.\nSingular test tests/assert_loan_reconciliation.sql: fact rows = staging rows,\nsum(loan_count) = fact rows, measured_count + missing_amount_count = loan_count,\nand review_count <= measured_count.",
         note: QNOTE },
       { app: "dbt", path: [["Wizard chat", "Chat de Wizard"]], do: ["In the same message, paste this prompt and send:", "En el mismo mensaje, pega este prompt y envíalo:"],
-        code: "Read AGENTS.md, dbt_project.yml and the staging model first.\nCreate only these four files:\nmodels/marts/fct_loan_observations.sql\nmodels/marts/mart_loan_review_summary.sql\nmodels/marts/_lending__models.yml\ntests/assert_loan_reconciliation.sql\n\nBoth marts run on Snowflake: start each with {{ config(materialized='table') }} and\nwrite Snowflake SQL with ref(). Numeric and date columns can be text: convert them with\ntry_to_double, try_to_number or try_to_date before using them. Nest generic test\nparameters under arguments:.\nFollow the model requirements above exactly. Do not add descriptions, groups, access or\ncontracts yet. Propose the files and explain the logic before editing. Do not run\ncommands, change settings, commit or push, and never ask for credentials or tokens." },
+        code: "Read AGENTS.md, dbt_project.yml, the staging models and the intermediate models first.\nCreate only these four files:\nmodels/marts/fct_loan_observations.sql\nmodels/marts/mart_loan_review_summary.sql\nmodels/marts/_lending__models.yml\ntests/assert_loan_reconciliation.sql\n\nBoth marts run on Snowflake: start each with {{ config(materialized='table') }} and\nwrite Snowflake SQL with ref(). Build on int_loans__normalized: never read the seed or\nredo its type conversions. Nest generic test parameters under arguments:.\nFollow the model requirements above exactly. Do not add descriptions, groups, access or\ncontracts yet. Propose the files and explain the logic before editing. Do not run\ncommands, change settings, commit or push, and never ask for credentials or tokens." },
       { app: "dbt", path: [["Wizard proposal", "Propuesta de Wizard"]],
         do: ["Review before approving: the grain, the try_to_* conversions, the ref() calls, and no personal-data column in the fact. Ask Wizard to fix anything before it edits.",
              "Revisa antes de aprobar: el grano, las conversiones try_to_*, las llamadas a ref() y ninguna columna de datos personales en la tabla de hechos. Pide a Wizard que corrija lo que haga falta antes de editar."] },
@@ -518,11 +523,16 @@ const MODULES = [
       { app: "dbt", path: ["Command bar"], do: ["Record your aggregate:", "Anota tu agregado:"],
         code: "dbt show --inline \"select sum(loan_count) as loans, sum(measured_count) as measured, sum(missing_amount_count) as missing, sum(review_count) as flagged from {{ ref('mart_loan_review_summary') }}\" --limit 1",
         expect: ["About 39,717 loans and 11,098 flagged.", "Unos 39.717 préstamos y 11.098 marcados."] },
-      { app: "dbt", path: ["Lineage"], do: ["Follow the seed › staging › the two marts.", "Sigue el seed › staging › los dos marts."],
+      { app: "dbt", path: ["Lineage"], do: ["Follow the seed › staging › intermediate › the two marts.", "Sigue el seed › staging › intermedio › los dos marts."],
         why: ["ref() is how dbt knows the order. Each model names what it reads, dbt draws the graph (the DAG) and builds it in the right order, and the same code builds into LAB_DEV in Studio and into LAB_PROD in the Production job.",
               "ref() es como dbt conoce el orden. Cada modelo nombra lo que lee, dbt dibuja el grafo (el DAG) y lo construye en el orden correcto, y el mismo código construye en LAB_DEV en Studio y en LAB_PROD en el job de Production."],
         tip: ["Your instructor shows the same two marts running on Lake Compute, next to the data in the lake: one line of config, adapter='lakecompute', and the engine changes model by model, in the same DAG.",
-              "Tu instructor enseña los mismos dos marts ejecutándose en Lake Compute, junto a los datos del lago: una línea de configuración, adapter='lakecompute', y el motor cambia modelo a modelo, en el mismo DAG."] }
+              "Tu instructor enseña los mismos dos marts ejecutándose en Lake Compute, junto a los datos del lago: una línea de configuración, adapter='lakecompute', y el motor cambia modelo a modelo, en el mismo DAG."] },
+      { app: "dbt", path: [["Wizard chat", "Chat de Wizard"], ["optional, if you finish early", "opcional, si terminas antes"]],
+        do: ["Stretch: ask Wizard for a customer risk mart on the intermediate layer, then build it with dbt build --select mart_customer_risk_summary.",
+             "Para ir más allá: pide a Wizard un mart de riesgo de clientes sobre la capa intermedia y haz el build con dbt build --select mart_customer_risk_summary."],
+        code: "Create models/marts/mart_customer_risk_summary.sql on Snowflake: one row per risk_level\nfrom ref('int_customers__latest_assessment'), with customer_count, avg_credit_score,\navg_fraud_probability and anomaly_count (customers whose latest assessment is an anomaly).\nAdd unique + not_null tests on risk_level. Propose the file before editing.",
+        tip: ["The risk-assessment tables are synthetic: the numbers show the pattern, not real customers.", "Las tablas de evaluación de riesgo son sintéticas: las cifras muestran el patrón, no clientes reales."] }
     ],
     check: ["The build passes and you have your aggregate. Show it to your instructor.", "El build pasa y tienes tu agregado. Enséñaselo a tu instructor."]
   },
@@ -803,6 +813,7 @@ function applyLang(l, persist) {
 }
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang, true)));
 applyLang(lang(), false);
+
 </script>
 
 </body>

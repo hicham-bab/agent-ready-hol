@@ -502,14 +502,16 @@ read the original value. That is governance at the source.</p>
 dbt loads as a table.</p>
 <ol>
 <li>
-<p>In Studio, open <code>seeds/loan.csv</code> (39,717 loans) and <code>seeds/_seeds.yml</code> (its column types).
-The six personal-data columns are already hashed, exactly as Fivetran column hashing would
-deliver them.</p>
+<p>In Studio, open the <code>seeds/</code> folder: <code>loan.csv</code> (39,717 real loans) plus five synthetic
+risk-assessment tables (customers, institutions, monthly assessments, performance metrics,
+risk profiles), and <code>_seeds.yml</code> with their column types. The personal-data columns
+(six in <code>loan</code>, <code>customer_name</code> in customers) are already hashed, exactly as Fivetran column
+hashing would deliver them.</p>
 </li>
 <li>
 <p>In the command bar, run:</p>
 <div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt seed</code></pre></div>
-<p>It takes a couple of minutes: the file is 26 MB. Don't stop it.</p>
+<p>It takes a couple of minutes: <code>loan.csv</code> is 24 MB. Don't stop it.</p>
 </li>
 <li>
 <p>In Snowsight, check what landed:</p>
@@ -531,11 +533,12 @@ for the LOAN table that dbt seed created. Give me the exact fully qualified name
 </blockquote>
 </li>
 </ol>
-<p><strong>Checkpoint:</strong> <code>LOAN</code> has 39,717 rows in your raw schema, with hashed personal data.</p>
+<p><strong>Checkpoint:</strong> your raw schema holds 6 tables, and <code>LOAN</code> has 39,717 rows with hashed personal data.</p>
 <hr />
 <h2 id="module-3-stage-the-data-15-min">Module 3: Stage the data (15 min)</h2>
 <p>Staging cleans one raw table into one model: same grain, consistent names and types. It is the
-only layer that reads the raw data.</p>
+only layer that reads the raw data. Intermediate models then join and convert staging into
+clean building blocks for the marts. Both layers are ready-made: you read them and build them.</p>
 <ol>
 <li>
 <p>Open <code>dbt_project.yml</code> and add the review threshold at the end:</p>
@@ -559,12 +562,45 @@ borrower's own description) is <code>free_text</code> that can contain anything.
 in Module 5.</p>
 </li>
 <li>
-<p>Build:</p>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt build --select +stg_financial_services__loan</code></pre></div>
+<p>Open <code>models/intermediate/</code>. Three models build on staging:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>One row per</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int_loans__normalized</code></td>
+<td>loan</td>
+<td>Turns text amounts, rates and dates into numbers and dates. Your marts build on it in Module 4</td>
+</tr>
+<tr>
+<td><code>int_customers__latest_assessment</code></td>
+<td>customer</td>
+<td>Joins each customer to their latest monthly risk assessment, without the name</td>
+</tr>
+<tr>
+<td><code>int_risk_profiles__with_performance</code></td>
+<td>risk profile</td>
+<td>Joins profiles, performance metrics and institutions</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="callout why">
+<p><strong>Why:</strong> each conversion is written once. If every mart parsed <code>int_rate</code> on its own, two
+marts could disagree on the same loan.</p>
+</blockquote>
+</li>
+<li>
+<p>Build the seeds, staging and intermediate in one go:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt build --select +intermediate</code></pre></div>
 </li>
 </ol>
-<p><strong>Checkpoint:</strong> <code>stg_financial_services__loan</code> is a table in <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_staging</code>
-in <code>LAB_DEV</code>, and its key tests pass.</p>
+<p><strong>Checkpoint:</strong> 6 staging tables in <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_staging</code> and 3 intermediate tables
+in <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_intermediate</code>, in <code>LAB_DEV</code>, and their tests pass.</p>
 <hr />
 <h2 id="module-4-build-the-marts-with-dbt-wizard-35-min">Module 4: Build the marts with dbt Wizard (35 min)</h2>
 <h3 id="41-what-to-build">4.1 What to build</h3>
@@ -595,19 +631,11 @@ in <code>LAB_DEV</code>, and its key tests pass.</p>
 </tbody>
 </table></div>
 <p><strong>Model requirements</strong> (you paste these into Wizard):</p>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">fct_loan_observations: one row per loan.id from ref(&#x27;stg_financial_services__loan&#x27;).
-Columns, in this order and with these names:
-- loan_id: cast(id as number(38, 0))
-- grade_key: &#x27;missing:&#x27; when grade is null, otherwise &#x27;value:&#x27; || grade
-- grade_name: grade, or &#x27;Unknown&#x27; when null
-- loan_status, purpose: as varchar
-- term_months: number parsed from text such as &#x27; 36 months&#x27;
-- issue_month: date parsed from issue_d text such as &#x27;Dec-11&#x27; (try_to_date, format MON-YY)
-- loan_amount: try_to_double of loan_amnt (original amount at issue, USD)
-- interest_rate: int_rate text such as &#x27;14.74%&#x27; as a fraction (0.1474)
-- synced_at: cast as timestamp_ntz
-- requires_review: loan_amount &gt;= var(&#x27;review_threshold&#x27;); null when loan_amount is null
-Select no other staging column.
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">fct_loan_observations: one row per loan_id from ref(&#x27;int_loans__normalized&#x27;), where the
+types are already clean. Columns, in this order: loan_id, grade_key, grade_name,
+loan_status, purpose, term_months, issue_month, loan_amount, interest_rate, synced_at,
+then requires_review: loan_amount &gt;= var(&#x27;review_threshold&#x27;); null when loan_amount is null.
+Select no other column.
 
 mart_loan_review_summary: one row per grade_key from fct_loan_observations with
 grade_name, loan_count, measured_count (known amounts), missing_amount_count,
@@ -625,7 +653,7 @@ and review_count &lt;= measured_count.</code></pre></div>
 <li>Open <strong>dbt Wizard</strong> in Studio and keep <strong>Ask for approval</strong> on.</li>
 <li>Start a new chat. Paste the model requirements, then this prompt:</li>
 </ol>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">Read AGENTS.md, dbt_project.yml and the staging model first.
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">Read AGENTS.md, dbt_project.yml, the staging models and the intermediate models first.
 Create only these four files:
 models/marts/fct_loan_observations.sql
 models/marts/mart_loan_review_summary.sql
@@ -633,9 +661,8 @@ models/marts/_lending__models.yml
 tests/assert_loan_reconciliation.sql
 
 Both marts run on Snowflake: start each with {{ config(materialized=&#x27;table&#x27;) }} and
-write Snowflake SQL with ref(). Numeric and date columns can be text: convert them with
-try_to_double, try_to_number or try_to_date before using them. Nest generic test
-parameters under arguments:.
+write Snowflake SQL with ref(). Build on int_loans__normalized: never read the seed or
+redo its type conversions. Nest generic test parameters under arguments:.
 Follow the model requirements above exactly. Do not add descriptions, groups, access or
 contracts yet. Propose the files and explain the logic before editing. Do not run
 commands, change settings, commit or push, and never ask for credentials or tokens.</code></pre></div>
@@ -654,7 +681,7 @@ help you read a failing test.</p>
 <p>Record the aggregate:</p>
 <div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt show --inline &quot;select sum(loan_count) as loans, sum(measured_count) as measured, sum(missing_amount_count) as missing, sum(review_count) as flagged from {{ ref(&#x27;mart_loan_review_summary&#x27;) }}&quot; --limit 1</code></pre></div>
 <p>About <strong>39,717</strong> loans and <strong>11,098</strong> flagged. Open <strong>Lineage</strong> and follow the seed → staging →
-the two marts.</p>
+intermediate → the two marts.</p>
 <blockquote class="callout why">
 <p><strong>Why:</strong> <code>ref()</code> is how dbt knows the order. Each model names what it reads, dbt draws the
 graph (the DAG) and builds it in the right order, and the same code builds into <code>LAB_DEV</code>
@@ -666,6 +693,14 @@ to the data in the lake: one line of config, <code>adapter='lakecompute'</code>,
 model by model, in the same DAG.</p>
 </blockquote>
 <p><strong>Checkpoint:</strong> the build passes and you have your aggregate. Show it to your instructor.</p>
+<h3 id="44-stretch-a-customer-risk-mart-optional">4.4 Stretch: a customer risk mart (optional)</h3>
+<p>Finished early? The intermediate layer has more to build on. Ask Wizard, in the same chat:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">Create models/marts/mart_customer_risk_summary.sql on Snowflake: one row per risk_level
+from ref(&#x27;int_customers__latest_assessment&#x27;), with customer_count, avg_credit_score,
+avg_fraud_probability and anomaly_count (customers whose latest assessment is an anomaly).
+Add unique + not_null tests on risk_level. Propose the file before editing.</code></pre></div>
+<p>Then <code>dbt build --select mart_customer_risk_summary</code>. The risk-assessment tables are synthetic:
+the numbers show the pattern, not real customers.</p>
 <hr />
 <h2 id="module-5-govern-45-min">Module 5: Govern (45 min)</h2>
 <p>Your marts work. Now make them safe to hand to anyone, including an agent.</p>
@@ -1630,14 +1665,16 @@ abajo, ni persona ni agente, puede leer el valor original. Es gobierno en el ori
 como tabla.</p>
 <ol>
 <li>
-<p>En Studio, abre <code>seeds/loan.csv</code> (39.717 préstamos) y <code>seeds/_seeds.yml</code> (sus tipos de columna).
-Las seis columnas de datos personales ya tienen hash, exactamente como las entregaría el hash de
-columnas de Fivetran.</p>
+<p>En Studio, abre la carpeta <code>seeds/</code>: <code>loan.csv</code> (39.717 préstamos reales) y cinco tablas sintéticas
+de evaluación de riesgo (clientes, instituciones, evaluaciones mensuales, métricas de rendimiento y
+perfiles de riesgo), además de <code>_seeds.yml</code> con sus tipos de columna. Las columnas de datos
+personales (seis en <code>loan</code>, <code>customer_name</code> en clientes) ya tienen hash, exactamente como las
+entregaría el hash de columnas de Fivetran.</p>
 </li>
 <li>
 <p>En la barra de comandos, ejecuta:</p>
 <div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt seed</code></pre></div>
-<p>Tarda un par de minutos: el archivo ocupa 26 MB. No lo detengas.</p>
+<p>Tarda un par de minutos: <code>loan.csv</code> ocupa 24 MB. No lo detengas.</p>
 </li>
 <li>
 <p>En Snowsight, comprueba lo que ha llegado:</p>
@@ -1659,11 +1696,12 @@ for the LOAN table that dbt seed created. Give me the exact fully qualified name
 </blockquote>
 </li>
 </ol>
-<p><strong>Punto de control:</strong> <code>LOAN</code> tiene 39.717 filas en tu esquema raw, con los datos personales con hash.</p>
+<p><strong>Punto de control:</strong> tu esquema raw contiene 6 tablas, y <code>LOAN</code> tiene 39.717 filas con los datos personales con hash.</p>
 <hr />
 <h2 id="modulo-3-prepara-el-staging-15-min-es">Módulo 3: Prepara el staging (15 min)</h2>
 <p>Staging limpia una tabla en bruto en un solo modelo: el mismo grano, nombres y tipos coherentes. Es
-la única capa que lee los datos en bruto.</p>
+la única capa que lee los datos en bruto. Después, los modelos intermedios combinan y convierten
+staging en piezas limpias para los marts. Las dos capas vienen hechas: las lees y haces el build.</p>
 <ol>
 <li>
 <p>Abre <code>dbt_project.yml</code> y añade el umbral de revisión al final:</p>
@@ -1686,12 +1724,45 @@ descripción que escribe el propio prestatario) es <code>free_text</code> que pu
 Aplicarás esta etiqueta en el Módulo 5.</p>
 </li>
 <li>
-<p>Haz el build:</p>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt build --select +stg_financial_services__loan</code></pre></div>
+<p>Abre <code>models/intermediate/</code>. Tres modelos se construyen sobre staging:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Una fila por</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int_loans__normalized</code></td>
+<td>préstamo</td>
+<td>Convierte importes, tipos de interés y fechas en texto en números y fechas. Tus marts se construyen sobre él en el Módulo 4</td>
+</tr>
+<tr>
+<td><code>int_customers__latest_assessment</code></td>
+<td>cliente</td>
+<td>Une cada cliente con su última evaluación mensual de riesgo, sin el nombre</td>
+</tr>
+<tr>
+<td><code>int_risk_profiles__with_performance</code></td>
+<td>perfil de riesgo</td>
+<td>Une perfiles, métricas de rendimiento e instituciones</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="callout why">
+<p><strong>Por qué:</strong> cada conversión se escribe una sola vez. Si cada mart interpretara <code>int_rate</code> por su
+cuenta, dos marts podrían no coincidir sobre el mismo préstamo.</p>
+</blockquote>
+</li>
+<li>
+<p>Haz el build de los seeds, staging e intermedios de una vez:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt build --select +intermediate</code></pre></div>
 </li>
 </ol>
-<p><strong>Punto de control:</strong> <code>stg_financial_services__loan</code> es una tabla en <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_staging</code>
-dentro de <code>LAB_DEV</code>, y sus tests clave pasan.</p>
+<p><strong>Punto de control:</strong> 6 tablas de staging en <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_staging</code> y 3 tablas intermedias
+en <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark>_intermediate</code>, dentro de <code>LAB_DEV</code>, y sus tests pasan.</p>
 <hr />
 <h2 id="modulo-4-construye-los-marts-con-dbt-wizard-35-min-es">Módulo 4: Construye los marts con dbt Wizard (35 min)</h2>
 <h3 id="41-que-vas-a-construir-es">4.1 Qué vas a construir</h3>
@@ -1722,19 +1793,11 @@ dentro de <code>LAB_DEV</code>, y sus tests clave pasan.</p>
 </tbody>
 </table></div>
 <p><strong>Requisitos de los modelos</strong> (los pegas en Wizard):</p>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">fct_loan_observations: one row per loan.id from ref(&#x27;stg_financial_services__loan&#x27;).
-Columns, in this order and with these names:
-- loan_id: cast(id as number(38, 0))
-- grade_key: &#x27;missing:&#x27; when grade is null, otherwise &#x27;value:&#x27; || grade
-- grade_name: grade, or &#x27;Unknown&#x27; when null
-- loan_status, purpose: as varchar
-- term_months: number parsed from text such as &#x27; 36 months&#x27;
-- issue_month: date parsed from issue_d text such as &#x27;Dec-11&#x27; (try_to_date, format MON-YY)
-- loan_amount: try_to_double of loan_amnt (original amount at issue, USD)
-- interest_rate: int_rate text such as &#x27;14.74%&#x27; as a fraction (0.1474)
-- synced_at: cast as timestamp_ntz
-- requires_review: loan_amount &gt;= var(&#x27;review_threshold&#x27;); null when loan_amount is null
-Select no other staging column.
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">fct_loan_observations: one row per loan_id from ref(&#x27;int_loans__normalized&#x27;), where the
+types are already clean. Columns, in this order: loan_id, grade_key, grade_name,
+loan_status, purpose, term_months, issue_month, loan_amount, interest_rate, synced_at,
+then requires_review: loan_amount &gt;= var(&#x27;review_threshold&#x27;); null when loan_amount is null.
+Select no other column.
 
 mart_loan_review_summary: one row per grade_key from fct_loan_observations with
 grade_name, loan_count, measured_count (known amounts), missing_amount_count,
@@ -1752,7 +1815,7 @@ and review_count &lt;= measured_count.</code></pre></div>
 <li>Abre <strong>dbt Wizard</strong> en Studio y deja activado <strong>Ask for approval</strong>.</li>
 <li>Inicia un chat nuevo. Pega los requisitos de los modelos y, a continuación, este prompt:</li>
 </ol>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">Read AGENTS.md, dbt_project.yml and the staging model first.
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">Read AGENTS.md, dbt_project.yml, the staging models and the intermediate models first.
 Create only these four files:
 models/marts/fct_loan_observations.sql
 models/marts/mart_loan_review_summary.sql
@@ -1760,9 +1823,8 @@ models/marts/_lending__models.yml
 tests/assert_loan_reconciliation.sql
 
 Both marts run on Snowflake: start each with {{ config(materialized=&#x27;table&#x27;) }} and
-write Snowflake SQL with ref(). Numeric and date columns can be text: convert them with
-try_to_double, try_to_number or try_to_date before using them. Nest generic test
-parameters under arguments:.
+write Snowflake SQL with ref(). Build on int_loans__normalized: never read the seed or
+redo its type conversions. Nest generic test parameters under arguments:.
 Follow the model requirements above exactly. Do not add descriptions, groups, access or
 contracts yet. Propose the files and explain the logic before editing. Do not run
 commands, change settings, commit or push, and never ask for credentials or tokens.</code></pre></div>
@@ -1782,7 +1844,7 @@ ayudarte a interpretar un test que falla.</p>
 <p>Anota el agregado:</p>
 <div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt show --inline &quot;select sum(loan_count) as loans, sum(measured_count) as measured, sum(missing_amount_count) as missing, sum(review_count) as flagged from {{ ref(&#x27;mart_loan_review_summary&#x27;) }}&quot; --limit 1</code></pre></div>
 <p>Unos <strong>39.717</strong> préstamos y <strong>11.098</strong> marcados. Abre <strong>Lineage</strong> y sigue el recorrido: seed →
-staging → los dos marts.</p>
+staging → intermedio → los dos marts.</p>
 <blockquote class="callout why">
 <p><strong>Por qué:</strong> <code>ref()</code> es como dbt conoce el orden. Cada modelo nombra lo que lee, dbt dibuja el
 grafo (el DAG) y lo construye en el orden correcto, y el mismo código construye en <code>LAB_DEV</code> desde
@@ -1794,6 +1856,14 @@ junto a los datos del lago: una línea de configuración, <code>adapter='lakecom
 modelo a modelo, dentro del mismo DAG.</p>
 </blockquote>
 <p><strong>Punto de control:</strong> el build pasa y tienes tu agregado. Enséñaselo a tu instructor.</p>
+<h3 id="44-para-ir-mas-alla-un-mart-de-riesgo-de-clientes-opcional-es">4.4 Para ir más allá: un mart de riesgo de clientes (opcional)</h3>
+<p>¿Has terminado antes? La capa intermedia da para más. Pide a Wizard, en el mismo chat:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">Create models/marts/mart_customer_risk_summary.sql on Snowflake: one row per risk_level
+from ref(&#x27;int_customers__latest_assessment&#x27;), with customer_count, avg_credit_score,
+avg_fraud_probability and anomaly_count (customers whose latest assessment is an anomaly).
+Add unique + not_null tests on risk_level. Propose the file before editing.</code></pre></div>
+<p>Después, <code>dbt build --select mart_customer_risk_summary</code>. Las tablas de evaluación de riesgo son
+sintéticas: las cifras muestran el patrón, no clientes reales.</p>
 <hr />
 <h2 id="modulo-5-gobierna-45-min-es">Módulo 5: Gobierna (45 min)</h2>
 <p>Tus marts funcionan. Ahora haz que sea seguro entregárselos a cualquiera, incluido un agente.</p>
