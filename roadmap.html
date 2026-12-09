@@ -28,8 +28,6 @@
   --ok: #138a52;
   --ok-bg: #e5f5ec;
   --code-bg: #eef2f8;
-  --t-fivetran: #0b5fff;
-  --t-snowflake: #1a9ad6;
   --t-dbt: #e5533d;
   --t-ws: #6a4fd8;
   --t-break: #8a94a6;
@@ -41,15 +39,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0f141c; --surface: #161d28; --fg: #e6ebf2; --muted: #9aa6b8; --line: #2a3443;
-    --accent: #6f9dff; --ok: #4fd18b; --ok-bg: #143223; --code-bg: #1d2633;
-    --t-fivetran: #6f9dff; --t-snowflake: #5cc4f0; --t-dbt: #ff7a63; --t-ws: #a28bff; --t-break: #7d879a; --t-lake: #3cc7b4;
+    --accent: #6f9dff; --ok: #4fd18b; --ok-bg: #143223; --code-bg: #1d2633; --t-dbt: #ff7a63; --t-ws: #a28bff; --t-break: #7d879a; --t-lake: #3cc7b4;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0f141c; --surface: #161d28; --fg: #e6ebf2; --muted: #9aa6b8; --line: #2a3443;
-  --accent: #6f9dff; --ok: #4fd18b; --ok-bg: #143223; --code-bg: #1d2633;
-  --t-fivetran: #6f9dff; --t-snowflake: #5cc4f0; --t-dbt: #ff7a63; --t-ws: #a28bff; --t-break: #7d879a; --t-lake: #3cc7b4;
+  --accent: #6f9dff; --ok: #4fd18b; --ok-bg: #143223; --code-bg: #1d2633; --t-dbt: #ff7a63; --t-ws: #a28bff; --t-break: #7d879a; --t-lake: #3cc7b4;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -234,23 +230,20 @@ html[lang="es"] .en, html:not([lang="es"]) .es { display: none !important; }
 
 <div class="wrap">
   <header>
-    <div class="eyebrow"><span class="en">Hands-on lab · Financial Services · about 4 h · Snowflake edition</span><span class="es">Laboratorio práctico · Servicios financieros · unas 4 h · Edición Snowflake</span></div>
+    <div class="eyebrow"><span class="en">Hands-on lab · Financial Services · about 3 h 30 · dbt platform on Snowflake</span><span class="es">Laboratorio práctico · Servicios financieros · unas 3 h 30 · Plataforma dbt sobre Snowflake</span></div>
     <h1><span class="en">Civica x Fivetran+dbt Lab: from source to the agent in one day</span><span class="es">Civica x Fivetran+dbt Lab: del origen al agente en un solo día</span></h1>
-    <p class="lede en">Your route through the lab, with every step of the worksheet. Each stop tells you which tab you need, where to click, what to type and why, and ends with a checkpoint. Tick it when you are there. Your progress is saved in this browser only.</p>
-    <p class="lede es">Tu ruta por el laboratorio, con todos los pasos de la hoja de trabajo. Cada parada te dice qué pestaña necesitas, dónde hacer clic, qué escribir y por qué, y termina con un punto de control. Márcalo cuando llegues. Tu progreso se guarda solo en este navegador.</p>
-    <p class="lede es">Los nombres de botones y menús se quedan en inglés, tal y como aparecen en Fivetran, Snowflake y la plataforma dbt.</p>
+    <p class="lede en">Your route through the lab, with every step of the worksheet. Each stop tells you where to click, what to type and why, and ends with a checkpoint. Tick it when you are there. Your progress is saved in this browser only.</p>
+    <p class="lede es">Tu ruta por el laboratorio, con todos los pasos de la hoja de trabajo. Cada parada te dice dónde hacer clic, qué escribir y por qué, y termina con un punto de control. Márcalo cuando llegues. Tu progreso se guarda solo en este navegador.</p>
+    <p class="lede es">Los nombres de botones y menús se quedan en inglés, tal y como aparecen en la plataforma dbt.</p>
     <div class="flow" aria-label="Data path">
-      <span class="node">PostgreSQL</span><span class="arrow">→</span>
-      <span class="node">Fivetran</span><span class="arrow">→</span>
-      <span class="node">Snowflake</span><span class="arrow">→</span>
-      <span class="node"><span class="en">dbt platform: governance and control plane</span><span class="es">Plataforma dbt: gobierno y plano de control</span></span><span class="arrow">→</span>
+      <span class="node"><span class="en">Seeds: personal data hashed at the source</span><span class="es">Seeds: datos personales con hash desde el origen</span></span><span class="arrow">→</span>
+      <span class="node"><span class="en">dbt platform on Snowflake: staging, marts, governance</span><span class="es">Plataforma dbt sobre Snowflake: staging, marts, gobierno</span></span><span class="arrow">→</span>
       <span class="node"><span class="en">Semantic Layer and semantic view</span><span class="es">Semantic Layer y vista semántica</span></span><span class="arrow">→</span>
-      <span class="node">dbt Wizard + Cortex Agent</span>
+      <span class="node"><span class="en">dbt Wizard as the agent</span><span class="es">dbt Wizard como agente</span></span>
     </div>
     <div class="legend" aria-label="Tool colours">
-      <span><i class="dot" style="background:var(--t-fivetran)"></i>Fivetran</span>
-      <span><i class="dot" style="background:var(--t-snowflake)"></i>Snowflake</span>
       <span><i class="dot" style="background:var(--t-dbt)"></i><span class="en">dbt platform</span><span class="es">Plataforma dbt</span></span>
+      <span><i class="dot" style="background:var(--t-ws)"></i>dbt Wizard</span>
     </div>
   </header>
 
@@ -263,23 +256,23 @@ html[lang="es"] .en, html:not([lang="es"]) .es { display: none !important; }
   <section class="prep" id="before">
     <div>
       <div class="eyebrow"><span class="en">Before you start</span><span class="es">Antes de empezar</span></div>
-      <h2><span class="en">Bring a laptop, an email address and two tabs</span><span class="es">Trae un portátil, una dirección de correo y dos pestañas</span></h2>
+      <h2><span class="en">Bring a laptop and your dbt invitation</span><span class="es">Trae un portátil y tu invitación de dbt</span></h2>
     </div>
-    <p class="note en">Each of you works in your own Snowflake trial and your own dbt project. Fivetran, the Managed Data Lake and Lake Compute are shown by your instructor on screen; your data arrives with a dbt seed.</p>
-    <p class="note es">Cada uno trabaja en su propia prueba de Snowflake y en su propio proyecto dbt. Tu instructor enseña Fivetran, el Managed Data Lake y Lake Compute en pantalla; tus datos llegan con un seed de dbt.</p>
+    <p class="note en">Everyone works in one shared dbt project, already connected to Snowflake. You work on your own branch and build into your own Development schema, so nobody overwrites anybody. You never sign in to Snowflake: every check is a dbt command.</p>
+    <p class="note es">Todos trabajáis en un único proyecto dbt compartido, ya conectado a Snowflake. Trabajas en tu propia rama y construyes en tu propio esquema de Development, así que nadie sobrescribe a nadie. No entras nunca en Snowflake: todas las comprobaciones son comandos de dbt.</p>
     <div class="cred-grid">
-      <div class="cred"><h3><i class="dot" style="background:var(--t-snowflake)"></i>Snowflake</h3>
-        <p class="en">A free 30-day trial from <b>signup.snowflake.com</b>: Enterprise edition, AWS, any region (Europe (Frankfurt) is fine). Then run <a href="setup.sql"><b>setup.sql</b></a> once.</p>
-        <p class="es">Una prueba gratuita de 30 días en <b>signup.snowflake.com</b>: edición Enterprise, AWS, cualquier región (Europe (Frankfurt) va bien). Después ejecuta <a href="setup.sql"><b>setup.sql</b></a> una vez.</p></div>
       <div class="cred"><h3><i class="dot" style="background:var(--t-dbt)"></i><span class="en">dbt platform</span><span class="es">Plataforma dbt</span></h3>
-        <p class="en">Accept the invitation email, then open your project, <b>agent_ready_&lt;firstname&gt;_&lt;lastname&gt;</b>.</p>
-        <p class="es">Acepta el correo de invitación y abre tu proyecto, <b>agent_ready_&lt;firstname&gt;_&lt;lastname&gt;</b>.</p></div>
-      <div class="cred"><h3><i class="dot" style="background:var(--t-fivetran)"></i><span class="en">The sheet</span><span class="es">La hoja</span></h3>
-        <p class="en">The sheet link your instructor shares: you paste your Snowflake account identifier there in Module 0.</p>
-        <p class="es">La hoja cuyo enlace comparte tu instructor: en el Módulo 0 pegas ahí el identificador de tu cuenta de Snowflake.</p></div>
+        <p class="en">Accept the invitation email, then open <b>the project your instructor names</b>. Your Development credentials are already set.</p>
+        <p class="es">Acepta el correo de invitación y abre <b>el proyecto que indique tu instructor</b>. Tus credenciales de Development ya están configuradas.</p></div>
+      <div class="cred"><h3><i class="dot" style="background:var(--t-dbt)"></i><span class="en">Your branch</span><span class="es">Tu rama</span></h3>
+        <p class="en">In Studio, <b>Create branch</b> named <b><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></b>, for example <b>hicham_babahmed</b>.</p>
+        <p class="es">En Studio, <b>Create branch</b> con el nombre <b><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></b>, por ejemplo <b>hicham_babahmed</b>.</p></div>
+      <div class="cred"><h3><i class="dot" style="background:var(--t-ws)"></i>dbt Wizard</h3>
+        <p class="en">Wizard builds the marts with you in Module 4 and answers the business in Module 7. Keep <b>Ask for approval</b> on.</p>
+        <p class="es">Wizard construye los marts contigo en el Módulo 4 y responde al negocio en el Módulo 7. Deja <b>Ask for approval</b> activado.</p></div>
     </div>
-    <p class="rule en"><b>One rule for the day:</b> your token goes only into the password fields this map names. Never into a file, a commit, a chat or a prompt.</p>
-    <p class="rule es"><b>Una regla para todo el día:</b> tu token solo va en los campos de contraseña que indica este mapa. Nunca en un archivo, un commit, un chat ni un prompt.</p>
+    <p class="rule en"><b>One rule for the day:</b> your credentials are set for you. Never edit them, and never paste a password or a token into a file, a commit, a chat or a prompt.</p>
+    <p class="rule es"><b>Una regla para todo el día:</b> tus credenciales ya están configuradas. No las edites nunca, y no pegues nunca una contraseña ni un token en un archivo, un commit, un chat ni un prompt.</p>
   </section>
 
   <main class="route" id="route" aria-label="Lab modules"></main>
@@ -294,7 +287,7 @@ html[lang="es"] .en, html:not([lang="es"]) .es { display: none !important; }
           <th><span class="en">Business value</span><span class="es">Valor de negocio</span></th>
         </tr></thead>
         <tbody>
-          <tr><td><span class="en">Landed data with personal data hashed at the source</span><span class="es">Cargaste los datos con los datos personales con hash desde el origen</span></td>
+          <tr><td><span class="en">Loaded data with personal data hashed at the source</span><span class="es">Cargaste los datos con los datos personales con hash desde el origen</span></td>
               <td><span class="en">Governance starts before the warehouse</span><span class="es">El gobierno empieza antes del warehouse</span></td>
               <td><span class="en">Personal data never travels in clear</span><span class="es">Los datos personales nunca viajan en claro</span></td></tr>
           <tr><td><span class="en">Built marts with dbt Wizard, reviewed before any edit</span><span class="es">Construiste marts con dbt Wizard, revisando antes de cada edición</span></td>
@@ -306,10 +299,10 @@ html[lang="es"] .en, html:not([lang="es"]) .es { display: none !important; }
           <tr><td><span class="en">Added docs, business rules and metrics</span><span class="es">Añadiste documentación, reglas de negocio y métricas</span></td>
               <td><span class="en">One definition per number</span><span class="es">Una sola definición por cifra</span></td>
               <td><span class="en">Agents and people get the same answer</span><span class="es">Agentes y personas obtienen la misma respuesta</span></td></tr>
-          <tr><td><span class="en">Redacted borrower text and gave the agent the project's rules</span><span class="es">Enmascaraste el texto de los prestatarios y diste al agente las reglas del proyecto</span></td>
+          <tr><td><span class="en">Redacted borrower text and gave Wizard the project's skills</span><span class="es">Enmascaraste el texto de los prestatarios y diste a Wizard las skills del proyecto</span></td>
               <td><span class="en">Unstructured context, governed like a table</span><span class="es">Contexto no estructurado, gobernado como una tabla</span></td>
               <td><span class="en">Agents explain the why without leaking personal data</span><span class="es">Los agentes explican el porqué sin filtrar datos personales</span></td></tr>
-          <tr><td><span class="en">Let Wizard and a Cortex Agent answer</span><span class="es">Dejaste que Wizard y un Cortex Agent respondieran</span></td>
+          <tr><td><span class="en">Let Wizard answer before and after the context</span><span class="es">Dejaste que Wizard respondiera antes y después del contexto</span></td>
               <td><span class="en">Every answer traceable to a dbt definition</span><span class="es">Cada respuesta trazable hasta una definición de dbt</span></td>
               <td><span class="en">From source to a trusted agent in one day</span><span class="es">Del origen a un agente fiable en un solo día</span></td></tr>
         </tbody>
@@ -321,9 +314,8 @@ html[lang="es"] .en, html:not([lang="es"]) .es { display: none !important; }
 
 <script>
 const T = {
-  fivetran: { name: ["Fivetran", "Fivetran"], c: "var(--t-fivetran)" },
-  snowflake: { name: ["Snowflake", "Snowflake"], c: "var(--t-snowflake)" },
   dbt: { name: ["dbt platform", "Plataforma dbt"], c: "var(--t-dbt)" },
+  wizard: { name: ["dbt Wizard", "dbt Wizard"], c: "var(--t-ws)" },
   brk: { name: ["Break", "Descanso"], c: "var(--t-break)" }
 };
 
@@ -341,146 +333,101 @@ const lang = () => document.documentElement.lang === "es" ? "es" : "en";
 // A text is either one string (same in both languages) or [english, spanish].
 const L = x => Array.isArray(x) ? x[lang() === "es" ? 1 : 0] : x;
 
-const QNOTE = ["", "Las preguntas van en inglés para que coincidan con las respuestas esperadas; también puedes hacerlas en español."];
+const QNOTE = ["", "Las preguntas y los prompts van en inglés para que coincidan con las respuestas esperadas; también puedes hacer las preguntas en español."];
 
 // Step fields: app, path, do, fields [[label, value]], code (string or list), ex (worked example), expect, why, warn, tip, note.
 // Click-path labels are the on-screen UI labels and stay in English on purpose.
 const MODULES = [
   {
-    id: "module-0", n: "0", min: 15, tool: "snowflake", tools: ["snowflake", "dbt"],
+    id: "module-0", n: "0", min: 10, tool: "dbt", tools: ["dbt"],
     title: ["Access", "Acceso"], short: ["Access", "Acceso"],
-    goal: ["Create your own Snowflake trial, set it up with one script and open your dbt project.",
-           "Crea tu propia prueba de Snowflake, prepárala con un solo script y abre tu proyecto dbt."],
+    goal: ["Open the shared lab project, check the credentials already set for you and create your own branch.",
+           "Abre el proyecto compartido del laboratorio, comprueba las credenciales que ya tienes configuradas y crea tu propia rama."],
     steps: [
-      { app: "snowflake", path: [["Your names", "Tus nombres"], "<firstname>_<lastname>"],
+      { app: "dbt", path: [["Your names", "Tus nombres"], "<firstname>_<lastname>"],
         do: ["Every value in <angle brackets>, highlighted in yellow, is a placeholder: replace it, brackets included, with your own value before you run anything. Your names are your first and last name in lowercase, no spaces, no accents, with an underscore in between (Ana Muñoz becomes ana_munoz).",
              "Todo valor entre <corchetes angulares>, resaltado en amarillo, es un marcador: sustitúyelo, corchetes incluidos, por tu propio valor antes de ejecutar nada. Tus nombres son tu nombre y tu apellido en minúsculas, sin espacios, sin tildes y con un guion bajo entre ambos (Ana Muñoz pasa a ser ana_munoz)."],
         fields: [[["You see", "Ves"], ["Example for Hicham Babahmed", "Ejemplo para Hicham Babahmed"]],
-                 ["<firstname>_<lastname>", "hicham_babahmed"],
-                 ["agent_ready_<firstname>_<lastname>", "agent_ready_hicham_babahmed"],
-                 ["dbt_<firstname>_<lastname>", "dbt_hicham_babahmed"],
-                 ["DBT_<FIRSTNAME>_<LASTNAME>_RAW", "DBT_HICHAM_BABAHMED_RAW"],
-                 ["loan_review_<firstname>_<lastname>", "loan_review_hicham_babahmed"]],
-        note: ["Some names are the same for everyone, because each of you has your own trial: LAB_WH (warehouse), LAB_DEV and LAB_PROD (databases), LAB_DBT (role) and DBT_USER (the user the dbt platform signs in with).",
-               "Algunos nombres son iguales para todos, porque cada uno tiene su propia prueba: LAB_WH (warehouse), LAB_DEV y LAB_PROD (bases de datos), LAB_DBT (rol) y DBT_USER (el usuario con el que entra la plataforma dbt)."],
-        tip: ["The names must be right in Snowflake. If one is wrong, don't recreate objects by hand: ask CoCo (Cortex Code, in Snowsight) to list what exists and fix the SQL, and ask dbt Wizard to fix the names on the dbt side.",
-              "Los nombres tienen que ser correctos en Snowflake. Si alguno está mal, no rehagas los objetos a mano: pide a CoCo (Cortex Code, en Snowsight) que liste lo que existe y corrija el SQL, y pide a dbt Wizard que corrija los nombres en el lado de dbt."] },
-      { app: "snowflake", path: ["signup.snowflake.com", "Enterprise", "AWS"],
-        do: ["Sign up with your email address. Choose Enterprise edition and AWS as the cloud. Any region works; Europe (Frankfurt) is a good choice here.",
-             "Regístrate con tu dirección de correo. Elige la edición Enterprise y AWS como nube. Cualquier región sirve; Europe (Frankfurt) es una buena opción aquí."],
-        why: ["Enterprise edition has everything the lab uses: Cortex Agents, Cortex Search and semantic views. A trial gives you free credits for 30 days, far more than the lab needs.",
-              "La edición Enterprise tiene todo lo que usa el laboratorio: Cortex Agents, Cortex Search y vistas semánticas. Una prueba te da créditos gratuitos durante 30 días, mucho más de lo que necesita el laboratorio."] },
-      { app: "snowflake", path: [["Activation email", "Correo de activación"], "Snowsight"],
-        do: ["Open the activation email, choose a username and a password, and sign in to Snowsight. If Snowflake asks you to enroll in multi-factor authentication, follow the prompts.",
-             "Abre el correo de activación, elige un nombre de usuario y una contraseña, e inicia sesión en Snowsight. Si Snowflake te pide registrar la autenticación multifactor, sigue los pasos."] },
-      { app: "snowflake", path: ["Create", "SQL Worksheet", "Run All"],
-        do: ["Open a new SQL worksheet (or + › SQL File in Workspaces), paste the whole setup script and click Run All. Nothing to replace.",
-             "Abre una hoja SQL nueva (o + › SQL File en Workspaces), pega el script de preparación completo y pulsa Run All. No hay nada que sustituir."],
-        code: "-- Civica x Fivetran+dbt Lab: set up your Snowflake trial. Run once, as ACCOUNTADMIN, with Run All.\n-- Nothing to replace. At the end, copy the two values the last queries show.\n\nUSE ROLE ACCOUNTADMIN;\n\n-- Lets Cortex (agents, search, analyst) run whatever region your trial is in.\nALTER ACCOUNT SET CORTEX_ENABLED_CROSS_REGION = 'ANY_REGION';\n\n-- Compute and the two databases dbt builds into.\nCREATE WAREHOUSE IF NOT EXISTS LAB_WH\n  WAREHOUSE_SIZE = XSMALL AUTO_SUSPEND = 60 AUTO_RESUME = TRUE INITIALLY_SUSPENDED = TRUE;\nCREATE DATABASE IF NOT EXISTS LAB_DEV;   -- Studio (Development)\nCREATE DATABASE IF NOT EXISTS LAB_PROD;  -- the Production job\n\n-- The role dbt uses. You inherit it through SYSADMIN, so you see everything dbt builds.\nCREATE ROLE IF NOT EXISTS LAB_DBT;\nGRANT ROLE LAB_DBT TO ROLE SYSADMIN;\nGRANT USAGE ON WAREHOUSE LAB_WH TO ROLE LAB_DBT;\nGRANT ALL ON DATABASE LAB_DEV TO ROLE LAB_DBT;\nGRANT ALL ON DATABASE LAB_PROD TO ROLE LAB_DBT;\nGRANT DATABASE ROLE SNOWFLAKE.CORTEX_USER TO ROLE LAB_DBT;\n\n-- A service user for the dbt platform, signing in with a programmatic access token.\nCREATE DATABASE IF NOT EXISTS LAB_ADMIN;\nCREATE SCHEMA IF NOT EXISTS LAB_ADMIN.POLICIES;\nCREATE AUTHENTICATION POLICY IF NOT EXISTS LAB_ADMIN.POLICIES.DBT_TOKEN_ONLY\n  AUTHENTICATION_METHODS = ('PROGRAMMATIC_ACCESS_TOKEN')\n  PAT_POLICY = (NETWORK_POLICY_EVALUATION = ENFORCED_NOT_REQUIRED);\nCREATE USER IF NOT EXISTS DBT_USER\n  TYPE = SERVICE DEFAULT_ROLE = LAB_DBT DEFAULT_WAREHOUSE = LAB_WH\n  COMMENT = 'dbt platform, Civica x Fivetran+dbt Lab';\nGRANT ROLE LAB_DBT TO USER DBT_USER;\nALTER USER DBT_USER SET AUTHENTICATION POLICY LAB_ADMIN.POLICIES.DBT_TOKEN_ONLY;\n\n-- 1 of 2: your account identifier, for the dbt connection.\nSELECT CURRENT_ORGANIZATION_NAME() || '-' || CURRENT_ACCOUNT_NAME() AS account_identifier;\n\n-- 2 of 2: the token. Copy TOKEN_SECRET now: Snowflake shows it only once.\n-- If you lose it, run: ALTER USER DBT_USER REMOVE PROGRAMMATIC ACCESS TOKEN DBT_LAB_TOKEN; then this line again.\nALTER USER DBT_USER ADD PROGRAMMATIC ACCESS TOKEN DBT_LAB_TOKEN\n  ROLE_RESTRICTION = 'LAB_DBT' DAYS_TO_EXPIRY = 30;",
-        why: ["The script creates the warehouse, the two databases dbt builds into (LAB_DEV for Studio, LAB_PROD for the Production job), the role LAB_DBT, and a service user DBT_USER that signs in with a programmatic access token instead of a password. It also lets Cortex run in any region.",
-              "El script crea el warehouse, las dos bases de datos en las que construye dbt (LAB_DEV para Studio, LAB_PROD para el job de Production), el rol LAB_DBT y un usuario de servicio, DBT_USER, que entra con un token de acceso programático en lugar de una contraseña. También permite que Cortex funcione en cualquier región."] },
-      { app: "snowflake", path: [["Results", "Resultados"], "TOKEN_SECRET"],
-        do: ["The result of the last statement shows TOKEN_SECRET. Copy it now into a private note.",
-             "El resultado de la última sentencia muestra TOKEN_SECRET. Cópialo ahora en una nota privada."],
-        warn: ["Snowflake shows the token only once. It is a secret: never paste it in the sheet, a chat, a file or a commit.",
-               "Snowflake muestra el token una sola vez. Es un secreto: no lo pegues nunca en la hoja, un chat, un archivo ni un commit."],
-        tip: ["Lost it? Run these two lines and copy the new TOKEN_SECRET, then paste it wherever you used the old one (Module 1): ALTER USER DBT_USER REMOVE PROGRAMMATIC ACCESS TOKEN DBT_LAB_TOKEN; ALTER USER DBT_USER ADD PROGRAMMATIC ACCESS TOKEN DBT_LAB_TOKEN ROLE_RESTRICTION = 'LAB_DBT' DAYS_TO_EXPIRY = 30;",
-              "¿Lo has perdido? Ejecuta estas dos líneas, copia el nuevo TOKEN_SECRET y pégalo donde usaste el anterior (Módulo 1): ALTER USER DBT_USER REMOVE PROGRAMMATIC ACCESS TOKEN DBT_LAB_TOKEN; ALTER USER DBT_USER ADD PROGRAMMATIC ACCESS TOKEN DBT_LAB_TOKEN ROLE_RESTRICTION = 'LAB_DBT' DAYS_TO_EXPIRY = 30;"] },
-      { app: "snowflake", path: ["Worksheet"],
-        do: ["Run this line on its own and copy the result, your account identifier:", "Ejecuta esta línea sola y copia el resultado, el identificador de tu cuenta:"],
-        code: "SELECT CURRENT_ORGANIZATION_NAME() || '-' || CURRENT_ACCOUNT_NAME() AS account_identifier;",
-        expect: ["Something like ABCDEFG-XY12345.", "Algo como ABCDEFG-XY12345."],
-        note: ["Run All shows only the last result, the token, so this query runs again on its own.", "Run All solo muestra el último resultado, el token, por eso esta consulta se ejecuta otra vez sola."] },
-      { app: "snowflake", path: [["The sheet link your instructor shares", "La hoja cuyo enlace comparte tu instructor"]],
-        do: ["Paste your account identifier, with your name, into the sheet. Your instructor uses it to attach your Snowflake account to your dbt project.",
-             "Pega el identificador de tu cuenta, con tu nombre, en la hoja. Tu instructor lo usa para conectar tu cuenta de Snowflake a tu proyecto dbt."],
-        warn: ["Only the account identifier goes in the sheet, never the token.", "En la hoja solo va el identificador de la cuenta, nunca el token."] },
-      { app: "dbt", path: [["Invitation email", "Correo de invitación"], "Accept", "agent_ready_<firstname>_<lastname>"],
-        do: ["Accept the dbt platform invitation, then open your project.", "Acepta la invitación de la plataforma dbt y abre tu proyecto."],
-        ex: "agent_ready_hicham_babahmed" }
-    ],
-    check: ["Snowsight and the dbt platform are open, each in its own tab; your token is in a private note and your account identifier is in the sheet.",
-            "Snowsight y la plataforma dbt están abiertos, cada uno en su pestaña; tienes el token en una nota privada y el identificador de tu cuenta está en la hoja."]
-  },
-  {
-    id: "module-1", n: "1", min: 15, tool: "dbt", tools: ["dbt"],
-    title: ["Connect the dbt platform to Snowflake", "Conecta la plataforma dbt a Snowflake"], short: ["Connect", "Conecta"],
-    goal: ["Your instructor attaches your Snowflake account; you set who signs in, for Development and for Production.",
-           "Tu instructor conecta tu cuenta de Snowflake; tú configuras quién entra, en Development y en Production."],
-    steps: [
-      { app: "dbt", path: ["Orchestration", "Environments"],
-        do: ["Wait for the go in the room. Your Development and Production environments then show a Snowflake connection with:",
-             "Espera a que te den la señal en la sala. Después, tus entornos Development y Production muestran una conexión de Snowflake con:"],
-        fields: [["Account", ["your account identifier", "el identificador de tu cuenta"]], ["Database", "LAB_DEV"], ["Warehouse", "LAB_WH"], ["Role", "LAB_DBT"]],
-        why: ["The connection says which Snowflake account. The credentials you set next say who signs in. You are admin of your project, so you can check the connection, but don't change it.",
-              "La conexión dice a qué cuenta de Snowflake se conecta. Las credenciales que configuras a continuación dicen quién entra. Eres administrador de tu proyecto, así que puedes revisar la conexión, pero no la cambies."] },
-      { app: "dbt", path: ["Your profile", "Credentials", ["your project", "tu proyecto"], "Development credentials"],
-        do: ["Set your development credentials, then Test connection and Save:", "Configura tus credenciales de desarrollo y pulsa Test connection y Save:"],
-        fields: [["Auth method", "Username and password"], ["Username", "DBT_USER"], ["Password", ["your token (TOKEN_SECRET)", "tu token (TOKEN_SECRET)"]],
-                 ["Role", "LAB_DBT"], ["Warehouse", "LAB_WH"], ["Database", "LAB_DEV"], ["Schema", "dbt_<firstname>_<lastname>"]],
+                 [["<firstname>_<lastname> (your branch)", "<firstname>_<lastname> (tu rama)"], "hicham_babahmed"],
+                 [["dbt_<firstname>_<lastname> (your Development schema)", "dbt_<firstname>_<lastname> (tu esquema de Development)"], "dbt_hicham_babahmed"],
+                 ["dbt_<firstname>_<lastname>_raw", "dbt_hicham_babahmed_raw"],
+                 ["dbt_<firstname>_<lastname>_staging", "dbt_hicham_babahmed_staging"],
+                 ["dbt_<firstname>_<lastname>_intermediate", "dbt_hicham_babahmed_intermediate"],
+                 ["dbt_<firstname>_<lastname>_semantic", "dbt_hicham_babahmed_semantic"]],
+        tip: ["The schema names must be right, because everyone builds in the same Snowflake database. Your real Development schema is the one in your credentials: if it differs from dbt_<firstname>_<lastname>, use it wherever this map says dbt_<firstname>_<lastname>. If a model lands in the wrong schema or dbt can't find a table, don't change your credentials: ask dbt Wizard to check dbt_project.yml against the output of dbt ls, and tell your instructor if your credentials themselves look wrong.",
+              "Los nombres de los esquemas tienen que ser correctos, porque todos construís en la misma base de datos de Snowflake. Tu esquema de Development real es el de tus credenciales: si es distinto de dbt_<firstname>_<lastname>, úsalo allí donde este mapa diga dbt_<firstname>_<lastname>. Si un modelo acaba en el esquema equivocado o dbt no encuentra una tabla, no cambies tus credenciales: pide a dbt Wizard que compare dbt_project.yml con la salida de dbt ls, y avisa a tu instructor si son tus credenciales las que parecen incorrectas."] },
+      { app: "dbt", path: [["Invitation email", "Correo de invitación"], "Accept"],
+        do: ["Accept the dbt platform invitation and sign in.", "Acepta la invitación de la plataforma dbt e inicia sesión."] },
+      { app: "dbt", path: [["The project your instructor names", "El proyecto que indique tu instructor"]],
+        do: ["Open the lab project. Everyone in the room uses this same project.", "Abre el proyecto del laboratorio. Todas las personas de la sala usan este mismo proyecto."],
+        why: ["One project, one Snowflake connection and one set of models for everyone. What keeps you apart is your branch (your code) and your Development schema (your tables).",
+              "Un proyecto, una conexión a Snowflake y un conjunto de modelos para todos. Lo que os separa es tu rama (tu código) y tu esquema de Development (tus tablas)."] },
+      { app: "dbt", path: ["Your profile", "Credentials", ["the lab project", "el proyecto del laboratorio"]],
+        do: ["Read your Development credentials, don't edit them:", "Lee tus credenciales de Development, no las edites:"],
+        fields: [["Username", ["already filled in by your instructor", "ya rellenado por tu instructor"]], ["Schema", ["your Development schema, usually dbt_<firstname>_<lastname>", "tu esquema de Development, normalmente dbt_<firstname>_<lastname>"]]],
         ex: "dbt_hicham_babahmed",
-        why: ["The token goes in the password field: Snowflake accepts a programmatic access token wherever a password is expected. DBT_USER can only sign in with it, and only as LAB_DBT.",
-              "El token va en el campo de la contraseña: Snowflake acepta un token de acceso programático allí donde espera una contraseña. DBT_USER solo puede entrar con él, y solo como LAB_DBT."] },
-      { app: "dbt", path: ["Orchestration", "Environments", "Production", "Settings", "Edit", "Deployment credentials"],
-        do: ["Set the Production credentials, then Save:", "Configura las credenciales de Production y pulsa Save:"],
-        fields: [["Username", "DBT_USER"], ["Password", ["the same token", "el mismo token"]], ["Role", "LAB_DBT"], ["Warehouse", "LAB_WH"], ["Database", "LAB_PROD"], ["Schema", "DBT_PROD"]],
-        why: ["The Production job (Module 5) builds into LAB_PROD, a separate database. That is what your agent reads in Module 7: governed, tested data, never your work in progress.",
-              "El job de Production (Módulo 5) construye en LAB_PROD, una base de datos aparte. Es lo que lee tu agente en el Módulo 7: datos gobernados y con tests, nunca tu trabajo a medias."] },
-      { app: "dbt", path: ["Studio", "Create branch", "lab-work"],
-        do: ["Open Studio. If the branch menu doesn't show lab-work, click Create branch and name it lab-work. Production runs this branch.",
-             "Abre Studio. Si el menú de ramas no muestra lab-work, pulsa Create branch y llámala lab-work. Production ejecuta esta rama."] },
-      { app: "dbt", path: ["Command bar", "System logs"], do: ["Run this, then open System logs:", "Ejecuta esto y abre System logs:"],
-        code: "dbt debug",
-        expect: ["Every check is OK and the log ends with All checks passed!", "Todas las comprobaciones en OK y el log termina con All checks passed!"] }
+        warn: ["Your credentials are already set. Don't change them and never paste a password or token anywhere. If something is missing, tell your instructor.",
+               "Tus credenciales ya están configuradas. No las cambies y no pegues nunca una contraseña ni un token en ningún sitio. Si falta algo, avisa a tu instructor."] },
+      { app: "dbt", path: ["Studio", "Create branch", "<firstname>_<lastname>"],
+        do: ["Open Studio. It opens on main, the shared reference branch, which is read-only. Click Create branch and name it with your name.",
+             "Abre Studio. Se abre en main, la rama de referencia compartida, que es de solo lectura. Pulsa Create branch y ponle tu nombre."],
+        ex: "hicham_babahmed",
+        warn: ["Work only on your own branch. Never commit to main or to someone else's branch.", "Trabaja solo en tu propia rama. No hagas nunca commit en main ni en la rama de otra persona."] }
     ],
-    check: ["dbt debug passes and you are on the lab-work branch.", "dbt debug pasa y estás en la rama lab-work."]
+    check: ["Studio is open on your own branch, and you know your Development schema.", "Studio está abierto en tu propia rama y sabes cuál es tu esquema de Development."]
   },
   {
-    id: "module-2", n: "2", min: 20, tool: "dbt", tools: ["fivetran", "dbt", "snowflake"],
-    title: ["Land the data", "Carga los datos"], short: ["Land the data", "Carga los datos"],
-    goal: ["Watch how Fivetran lands the data in a real project, then load the same data with a dbt seed, personal data already hashed.",
-           "Mira cómo Fivetran carga los datos en un proyecto real y después carga los mismos datos con un seed de dbt, con los datos personales ya con hash."],
+    id: "module-1", n: "1", min: 5, tool: "dbt", tools: ["dbt"],
+    title: ["Check the connection", "Comprueba la conexión"], short: ["Connection", "Conexión"],
+    goal: ["Prove that dbt reaches Snowflake with your credentials before you build anything.",
+           "Demuestra que dbt llega a Snowflake con tus credenciales antes de construir nada."],
     steps: [
-      { app: "fivetran", path: [["Instructor demo", "Demo del instructor"]],
-        do: ["Watch on screen: a PostgreSQL connection in Fivetran (connect directly, username and password, query-based updates, no code); column hashing on the loan table; the Managed Data Lake, where tables land as open Iceberg tables in your own storage; and Lake Compute, which runs dbt models right next to the lake.",
-             "Mira en pantalla: una conexión de PostgreSQL en Fivetran (conexión directa, usuario y contraseña, actualizaciones basadas en consultas, sin código); el hash de columnas en la tabla loan; el Managed Data Lake, donde las tablas llegan como tablas Iceberg abiertas a tu propio almacenamiento; y Lake Compute, que ejecuta modelos de dbt justo al lado del lago."],
-        code: "ssn  social_security_number  ssnumber  ssnumber1  drivers_license  dl",
-        why: ["Hashing replaces each value with a one-way hash before it leaves the source. The column still exists, so joins keep working, but nobody downstream, human or agent, can read the original value. That is governance at the source.",
-              "El hash sustituye cada valor por un hash irreversible antes de que salga del origen. La columna sigue existiendo, así que los joins funcionan, pero nadie aguas abajo, ni persona ni agente, puede leer el valor original. Eso es gobierno en el origen."] },
-      { app: "dbt", path: ["Studio", "seeds"],
-        do: ["Open the seeds folder: loan.csv (39,717 real loans), five synthetic risk-assessment tables (customers, institutions, monthly assessments, performance metrics, risk profiles) and _seeds.yml with their column types. The personal-data columns (the six above in loan, customer_name in customers) are already hashed, exactly as Fivetran column hashing would deliver them.",
-             "Abre la carpeta seeds: loan.csv (39.717 préstamos reales), cinco tablas sintéticas de evaluación de riesgo (clientes, instituciones, evaluaciones mensuales, métricas de rendimiento y perfiles de riesgo) y _seeds.yml con sus tipos de columna. Las columnas de datos personales (las seis de arriba en loan, customer_name en clientes) ya llegan con hash, igual que las entregaría el hash de columnas de Fivetran."],
-        why: ["Today a seed stands in for the Fivetran connector: a CSV file in your repository that dbt loads as a table.",
-              "Hoy un seed sustituye al conector de Fivetran: un archivo CSV de tu repositorio que dbt carga como tabla."] },
-      { app: "dbt", path: ["Command bar"], do: ["Load it:", "Cárgalo:"], code: "dbt seed",
-        note: ["It takes a couple of minutes: loan.csv is 24 MB. Don't stop it.", "Tarda un par de minutos: loan.csv pesa 24 MB. No lo detengas."] },
-      { app: "snowflake", path: ["Worksheet"], do: ["Check what landed:", "Comprueba lo que ha llegado:"],
-        code: "SELECT COUNT(*) FROM LAB_DEV.DBT_<FIRSTNAME>_<LASTNAME>_RAW.LOAN;",
-        ex: "LAB_DEV.DBT_HICHAM_BABAHMED_RAW.LOAN",
-        expect: ["39,717.", "39.717."] },
-      { app: "snowflake", path: ["Worksheet"], do: ["Look at governance at the source:", "Mira el gobierno en el origen:"],
-        code: "SELECT ssn, drivers_license, loan_amnt\nFROM LAB_DEV.DBT_<FIRSTNAME>_<LASTNAME>_RAW.LOAN\nLIMIT 5;",
-        expect: ["ssn and drivers_license are hashes, not real values.", "ssn y drivers_license son hashes, no valores reales."] },
-      { app: "snowflake", path: ["CoCo", ["only if the table is not found", "solo si no encuentra la tabla"]],
-        do: ["If Snowflake says the table doesn't exist, check the schema name. Ask CoCo:", "Si Snowflake dice que la tabla no existe, revisa el nombre del esquema. Pregunta a CoCo:"],
-        code: "List the schemas in LAB_DEV that end in _RAW and the tables inside them. I am looking\nfor the LOAN table that dbt seed created. Give me the exact fully qualified name.",
-        note: QNOTE }
+      { app: "dbt", path: ["Command bar", "System logs"], do: ["Run this in the command bar at the bottom of Studio, then open System logs:", "Ejecuta esto en la barra de comandos de la parte inferior de Studio y abre System logs:"],
+        code: "dbt debug",
+        expect: ["Every check is OK and the log ends with All checks passed!", "Todas las comprobaciones en OK y el log termina con All checks passed!"],
+        why: ["dbt debug proves that dbt can reach Snowflake with your credentials and write to your schema.", "dbt debug demuestra que dbt llega a Snowflake con tus credenciales y puede escribir en tu esquema."],
+        warn: ["If it fails, don't edit anything: call your instructor.", "Si falla, no edites nada: llama a tu instructor."] }
     ],
-    check: ["Your raw schema holds 6 tables, and LOAN has 39,717 rows with hashed personal data.", "Tu esquema raw contiene 6 tablas, y LOAN tiene 39.717 filas con los datos personales con hash."]
+    check: ["dbt debug passes.", "dbt debug pasa."]
+  },
+  {
+    id: "module-2", n: "2", min: 15, tool: "dbt", tools: ["dbt"],
+    title: ["Load the data with seeds", "Carga los datos con seeds"], short: ["Seeds", "Seeds"],
+    goal: ["A seed is a CSV file in your repository that dbt loads as a table. Load six of them, with personal data already hashed at the source.",
+           "Un seed es un archivo CSV de tu repositorio que dbt carga como tabla. Carga seis, con los datos personales ya con hash desde el origen."],
+    steps: [
+      { app: "dbt", path: ["Studio", "seeds"],
+        do: ["Open the seeds folder: loan.csv (39,717 real loans), five synthetic risk-assessment tables (customers, financial institutions, monthly assessments, performance metrics, risk profiles) and _seeds.yml with their column types and descriptions. Six personal-data columns in loan, and customer_name in customers, are already hashed in the data you receive:",
+             "Abre la carpeta seeds: loan.csv (39.717 préstamos reales), cinco tablas sintéticas de evaluación de riesgo (clientes, instituciones financieras, evaluaciones mensuales, métricas de rendimiento y perfiles de riesgo) y _seeds.yml con sus tipos de columna y descripciones. Seis columnas de datos personales de loan, y customer_name en clientes, ya llegan con hash en los datos que recibes:"],
+        code: "ssn  social_security_number  ssnumber  ssnumber1  drivers_license  dl",
+        why: ["Hashing replaces each value with a one-way hash before the data leaves the source. The column still exists, so joins keep working, but nobody downstream, human or agent, can read the original value. That is governance at the source.",
+              "El hash sustituye cada valor por un hash irreversible antes de que los datos salgan del origen. La columna sigue existiendo, así que los joins funcionan, pero nadie aguas abajo, ni persona ni agente, puede leer el valor original. Eso es gobierno en el origen."] },
+      { app: "dbt", path: ["Command bar"], do: ["Load them:", "Cárgalos:"], code: "dbt seed",
+        note: ["It takes a couple of minutes: loan.csv is 24 MB. Don't stop it.", "Tarda un par de minutos: loan.csv pesa 24 MB. No lo detengas."] },
+      { app: "dbt", path: ["Command bar"], do: ["Check what landed:", "Comprueba lo que ha llegado:"],
+        code: "dbt show --inline \"select count(*) as loans from {{ ref('loan') }}\"",
+        expect: ["39,717.", "39.717."] },
+      { app: "dbt", path: ["Command bar"], do: ["Look at governance at the source:", "Mira el gobierno en el origen:"],
+        code: "dbt show --inline \"select ssn, drivers_license, loan_amnt from {{ ref('loan') }}\" --limit 5",
+        expect: ["ssn and drivers_license are hashes, not real values.", "ssn y drivers_license son hashes, no valores reales."],
+        tip: ["{{ ref('loan') }} resolves to your own copy of the seed, in dbt_<firstname>_<lastname>_raw. You never type a database or schema name.",
+              "{{ ref('loan') }} apunta a tu propia copia del seed, en dbt_<firstname>_<lastname>_raw. Nunca escribes el nombre de una base de datos ni de un esquema."] }
+    ],
+    check: ["dbt seed loaded 6 seeds, and loan has 39,717 rows with hashed personal data.", "dbt seed ha cargado 6 seeds, y loan tiene 39.717 filas con los datos personales con hash."]
   },
   {
     id: "module-3", n: "3", min: 15, tool: "dbt", tools: ["dbt"],
-    title: ["Stage the data", "Staging de los datos"], short: ["Stage", "Staging"],
-    goal: ["Staging cleans one raw table into one model: same grain, consistent names and types. It is the only layer that reads the raw data.",
-           "Staging limpia una tabla en bruto y la convierte en un modelo: mismo grano, nombres y tipos coherentes. Es la única capa que lee los datos en bruto."],
+    title: ["Staging and intermediate", "Staging e intermedios"], short: ["Stage", "Staging"],
+    goal: ["Staging cleans one raw table into one model; intermediate models join and convert staging into clean building blocks. Both are ready-made: you read them and build them.",
+           "Staging limpia una tabla en bruto y la convierte en un modelo; los modelos intermedios unen y convierten staging en piezas limpias. Las dos capas ya están hechas: tú las lees y haces el build."],
     steps: [
       { app: "dbt", path: ["Studio", "dbt_project.yml", "vars"], do: ["Add the review threshold at the end:", "Añade el umbral de revisión al final:"],
         code: "vars:\n  review_threshold: 15000" },
       { app: "dbt", path: ["models", "staging", "stg_financial_services__loan.sql"],
         do: ["Open it. It reads the seed with the line below.", "Ábrelo. Lee el seed con la línea de abajo."],
         code: "{{ ref('loan') }}",
-        tip: ["In a real project, staging reads the table Fivetran landed with {{ source('financial_services', 'loan') }}. Today the seed plays that role, so staging uses ref(), which also tells dbt to load the seed first.",
-              "En un proyecto real, staging lee la tabla que cargó Fivetran con {{ source('financial_services', 'loan') }}. Hoy ese papel lo hace el seed, así que staging usa ref(), que además indica a dbt que cargue el seed primero."] },
+        tip: ["In a real project, staging reads the table your ingestion tool landed, with {{ source('financial_services', 'loan') }}. Today the seed plays that role, so staging uses ref(), which also tells dbt to load the seed first.",
+              "En un proyecto real, staging lee la tabla que cargó tu herramienta de ingesta, con {{ source('financial_services', 'loan') }}. Hoy ese papel lo hace el seed, así que staging usa ref(), que además indica a dbt que cargue el seed primero."] },
       { app: "dbt", path: ["models", "staging", "_financial_services__models.yml"],
         do: ["Find the loan columns tagged contains_pii: true.", "Busca las columnas de loan etiquetadas con contains_pii: true."],
         why: ["The platform team classified them: direct_identifier columns are hashed at the source, quasi_identifier columns are kept as text, and c_desc (the borrower's own description) is free_text that can contain anything. You enforce this tag in Module 5.",
@@ -490,45 +437,44 @@ const MODULES = [
              "Abre los tres modelos intermedios. int_loans__normalized (una fila por préstamo) convierte importes, tipos de interés y fechas en texto en números y fechas: tus marts se construyen sobre él en el Módulo 4. int_customers__latest_assessment (una fila por cliente) une cada cliente con su última evaluación mensual de riesgo, sin el nombre. int_risk_profiles__with_performance (una fila por perfil de riesgo) une perfiles, métricas de rendimiento e instituciones."],
         why: ["Each conversion is written once. If every mart parsed int_rate on its own, two marts could disagree on the same loan.",
               "Cada conversión se escribe una sola vez. Si cada mart interpretara int_rate por su cuenta, dos marts podrían no coincidir sobre el mismo préstamo."] },
-      { app: "dbt", path: ["Command bar"], do: ["Build the seeds, staging and intermediate in one go:", "Haz el build de los seeds, staging e intermedios de una vez:"], code: "dbt build --select +intermediate" }
+      { app: "dbt", path: ["Command bar"], do: ["Build the seeds, staging and intermediate in one go:", "Haz el build de los seeds, staging e intermedios de una vez:"], code: "dbt build --select +intermediate",
+        expect: ["The build passes and the tests are green.", "El build pasa y los tests están en verde."] }
     ],
-    check: ["6 staging tables in dbt_<firstname>_<lastname>_staging and 3 intermediate tables in dbt_<firstname>_<lastname>_intermediate, in LAB_DEV, and their tests pass.",
-            "6 tablas de staging en dbt_<firstname>_<lastname>_staging y 3 tablas intermedias en dbt_<firstname>_<lastname>_intermediate, dentro de LAB_DEV, y sus tests pasan."]
+    check: ["6 staging models in dbt_<firstname>_<lastname>_staging and 3 intermediate models in dbt_<firstname>_<lastname>_intermediate are built, and their tests pass.",
+            "Se han construido 6 modelos de staging en dbt_<firstname>_<lastname>_staging y 3 modelos intermedios en dbt_<firstname>_<lastname>_intermediate, y sus tests pasan."]
   },
   {
-    id: "module-4", n: "4", min: 35, tool: "dbt", tools: ["dbt"],
+    id: "module-4", n: "4", min: 35, tool: "wizard", tools: ["wizard", "dbt"],
     title: ["Build the marts with dbt Wizard", "Construye los marts con dbt Wizard"], short: ["Marts", "Marts"],
-    goal: ["Wizard writes two tested marts on Snowflake. You review before anything changes.",
-           "Wizard escribe dos marts con tests en Snowflake. Tú revisas antes de que cambie nada."],
+    goal: ["Wizard writes two tested marts. You review before anything changes.",
+           "Wizard escribe dos marts con tests. Tú revisas antes de que cambie nada."],
     steps: [
-      { app: "dbt", path: ["Studio", "dbt Wizard", "Ask for approval: On", "New chat"],
+      { app: "wizard", path: ["Studio", "dbt Wizard", "Ask for approval: On", "New chat"],
         do: ["Open dbt Wizard, keep Ask for approval on and start a new chat.", "Abre dbt Wizard, deja Ask for approval activado y empieza un chat nuevo."] },
-      { app: "dbt", path: [["Wizard chat", "Chat de Wizard"]], do: ["Paste the model requirements:", "Pega los requisitos de los modelos:"],
+      { app: "wizard", path: [["Wizard chat", "Chat de Wizard"]], do: ["Paste the model requirements:", "Pega los requisitos de los modelos:"],
         code: "fct_loan_observations: one row per loan_id from ref('int_loans__normalized'), where the\ntypes are already clean. Columns, in this order: loan_id, grade_key, grade_name,\nloan_status, purpose, term_months, issue_month, loan_amount, interest_rate, synced_at,\nthen requires_review: loan_amount >= var('review_threshold'); null when loan_amount is null.\nSelect no other column.\n\nmart_loan_review_summary: one row per grade_key from fct_loan_observations with\ngrade_name, loan_count, measured_count (known amounts), missing_amount_count,\nreview_count, total_loan_amount, mean_loan_amount and review_share\n(review_count / measured_count, zero-safe).\nCast every count to number(38, 0).\n\nTests: unique + not_null on loan_id and on grade_key in the summary; a relationships\ntest from loan_id to stg_financial_services__loan.id; not_null on every summary count.\nSingular test tests/assert_loan_reconciliation.sql: fact rows = staging rows,\nsum(loan_count) = fact rows, measured_count + missing_amount_count = loan_count,\nand review_count <= measured_count.",
         note: QNOTE },
-      { app: "dbt", path: [["Wizard chat", "Chat de Wizard"]], do: ["In the same message, paste this prompt and send:", "En el mismo mensaje, pega este prompt y envíalo:"],
+      { app: "wizard", path: [["Wizard chat", "Chat de Wizard"]], do: ["In the same message, paste this prompt and send:", "En el mismo mensaje, pega este prompt y envíalo:"],
         code: "Read AGENTS.md, dbt_project.yml, the staging models and the intermediate models first.\nCreate only these four files:\nmodels/marts/fct_loan_observations.sql\nmodels/marts/mart_loan_review_summary.sql\nmodels/marts/_lending__models.yml\ntests/assert_loan_reconciliation.sql\n\nBoth marts run on Snowflake: start each with {{ config(materialized='table') }} and\nwrite Snowflake SQL with ref(). Build on int_loans__normalized: never read the seed or\nredo its type conversions. Nest generic test parameters under arguments:.\nFollow the model requirements above exactly. Do not add descriptions, groups, access or\ncontracts yet. Propose the files and explain the logic before editing. Do not run\ncommands, change settings, commit or push, and never ask for credentials or tokens." },
-      { app: "dbt", path: [["Wizard proposal", "Propuesta de Wizard"]],
-        do: ["Review before approving: the grain, the try_to_* conversions, the ref() calls, and no personal-data column in the fact. Ask Wizard to fix anything before it edits.",
-             "Revisa antes de aprobar: el grano, las conversiones try_to_*, las llamadas a ref() y ninguna columna de datos personales en la tabla de hechos. Pide a Wizard que corrija lo que haga falta antes de editar."] },
-      { app: "dbt", path: ["Approve", ["4 files only", "solo 4 archivos"]],
+      { app: "wizard", path: [["Wizard proposal", "Propuesta de Wizard"]],
+        do: ["Review before approving: the grain, the ref() calls, no type conversion redone, and no personal-data column in the fact. Ask Wizard to fix anything before it edits.",
+             "Revisa antes de aprobar: el grano, las llamadas a ref(), que no se repita ninguna conversión de tipos y ninguna columna de datos personales en la tabla de hechos. Pide a Wizard que corrija lo que haga falta antes de editar."] },
+      { app: "wizard", path: ["Approve", ["4 files only", "solo 4 archivos"]],
         do: ["Approve only the four files. Decline any other edit and any command.", "Aprueba solo los cuatro archivos. Rechaza cualquier otra edición y cualquier comando."] },
       { app: "dbt", path: ["Version control", "Changes"], do: ["Check what changed.", "Comprueba qué ha cambiado."],
         expect: ["Only dbt_project.yml and the four new files.", "Solo dbt_project.yml y los cuatro archivos nuevos."] },
       { app: "dbt", path: ["Command bar"], do: ["Check where each model goes, then build and test:", "Comprueba dónde va cada modelo y después construye y ejecuta los tests:"],
-        code: ["dbt ls --select +mart_loan_review_summary --resource-type model --output json --output-keys name database schema alias", "dbt build --select +mart_loan_review_summary"],
-        expect: ["Every model targets LAB_DEV: staging in dbt_<firstname>_<lastname>_staging, marts in dbt_<firstname>_<lastname>. The build passes.",
-                 "Todos los modelos apuntan a LAB_DEV: staging en dbt_<firstname>_<lastname>_staging, marts en dbt_<firstname>_<lastname>. El build pasa."],
+        code: ["dbt ls --select +mart_loan_review_summary --resource-type model --output json --output-keys name schema alias", "dbt build --select +mart_loan_review_summary"],
+        expect: ["Every model goes to one of your schemas: staging in dbt_<firstname>_<lastname>_staging, marts in dbt_<firstname>_<lastname>. The build passes.",
+                 "Cada modelo va a uno de tus esquemas: staging en dbt_<firstname>_<lastname>_staging, marts en dbt_<firstname>_<lastname>. El build pasa."],
         note: ["Fix failures in the model, never by deleting a test. Wizard can help you read a failing test.", "Corrige los fallos en el modelo, nunca borrando un test. Wizard puede ayudarte a entender un test que falla."] },
       { app: "dbt", path: ["Command bar"], do: ["Record your aggregate:", "Anota tu agregado:"],
         code: "dbt show --inline \"select sum(loan_count) as loans, sum(measured_count) as measured, sum(missing_amount_count) as missing, sum(review_count) as flagged from {{ ref('mart_loan_review_summary') }}\" --limit 1",
         expect: ["About 39,717 loans and 11,098 flagged.", "Unos 39.717 préstamos y 11.098 marcados."] },
       { app: "dbt", path: ["Lineage"], do: ["Follow the seed › staging › intermediate › the two marts.", "Sigue el seed › staging › intermedio › los dos marts."],
-        why: ["ref() is how dbt knows the order. Each model names what it reads, dbt draws the graph (the DAG) and builds it in the right order, and the same code builds into LAB_DEV in Studio and into LAB_PROD in the Production job.",
-              "ref() es como dbt conoce el orden. Cada modelo nombra lo que lee, dbt dibuja el grafo (el DAG) y lo construye en el orden correcto, y el mismo código construye en LAB_DEV en Studio y en LAB_PROD en el job de Production."],
-        tip: ["Your instructor shows the same two marts running on Lake Compute, next to the data in the lake: one line of config, adapter='lakecompute', and the engine changes model by model, in the same DAG.",
-              "Tu instructor enseña los mismos dos marts ejecutándose en Lake Compute, junto a los datos del lago: una línea de configuración, adapter='lakecompute', y el motor cambia modelo a modelo, en el mismo DAG."] },
-      { app: "dbt", path: [["Wizard chat", "Chat de Wizard"], ["optional, if you finish early", "opcional, si terminas antes"]],
+        why: ["ref() is how dbt knows the order. Each model names what it reads, dbt draws the graph (the DAG) and builds it in the right order, and the same code builds into your Development schema in Studio and into Production when a job runs it.",
+              "ref() es como dbt conoce el orden. Cada modelo nombra lo que lee, dbt dibuja el grafo (el DAG) y lo construye en el orden correcto, y el mismo código construye en tu esquema de Development en Studio y en Production cuando lo ejecuta un job."] },
+      { app: "wizard", path: [["Wizard chat", "Chat de Wizard"], ["optional, if you finish early", "opcional, si terminas antes"]],
         do: ["Stretch: ask Wizard for a customer risk mart on the intermediate layer, then build it with dbt build --select mart_customer_risk_summary.",
              "Para ir más allá: pide a Wizard un mart de riesgo de clientes sobre la capa intermedia y haz el build con dbt build --select mart_customer_risk_summary."],
         code: "Create models/marts/mart_customer_risk_summary.sql on Snowflake: one row per risk_level\nfrom ref('int_customers__latest_assessment'), with customer_count, avg_credit_score,\navg_fraud_probability and anomaly_count (customers whose latest assessment is an anomaly).\nAdd unique + not_null tests on risk_level. Propose the file before editing.",
@@ -538,7 +484,7 @@ const MODULES = [
   },
   { id: "break", n: "·", min: 10, tool: "brk", tools: [], title: ["Break", "Descanso"], goal: ["Stretch. Your builds keep their state.", "Estira las piernas. Tus builds conservan su estado."], steps: [], check: null },
   {
-    id: "module-5", n: "5", min: 45, tool: "dbt", tools: ["dbt"],
+    id: "module-5", n: "5", min: 45, tool: "dbt", tools: ["dbt", "wizard"],
     title: ["Govern", "Gobierna"], short: ["Govern", "Gobierna"],
     goal: ["Make the marts safe for anyone, including an agent: ownership, access, contracts, a personal-data gate and redacted borrower text.",
            "Haz que los marts sean seguros para cualquiera, también para un agente: propiedad, acceso, contratos, un control de datos personales y texto de prestatarios enmascarado."],
@@ -549,7 +495,7 @@ const MODULES = [
         code: "models:\n  financial_services_agent_ready:\n    +group: lending\n    staging:\n      +materialized: table\n      +schema: staging\n      +access: private\n    marts:\n      +materialized: table",
         why: ["private means only models in the lending group may ref() staging, so the raw, personal-data layer can't leak into another team's models.",
               "private significa que solo los modelos del grupo lending pueden hacer ref() a staging, así que la capa en bruto con datos personales no puede colarse en los modelos de otro equipo."] },
-      { app: "dbt", path: ["dbt Wizard", "New chat"], do: ["Contracts on the public marts. Paste:", "Contratos en los marts públicos. Pega:"],
+      { app: "wizard", path: ["dbt Wizard", "New chat"], do: ["Contracts on the public marts. Paste:", "Contratos en los marts públicos. Pega:"],
         code: "In models/marts/_lending__models.yml, for fct_loan_observations and\nmart_loan_review_summary: add config: access: public and config: contract: enforced: true,\nconfig: meta with owner: lending-analytics, domain: lending, contains_pii: false and\ngrain. Declare every column with its Snowflake data_type (number, varchar, date, float,\ntimestamp_ntz, boolean) matching the SQL exactly. Keep not_null and unique as data tests.\nAdd an accepted_values test on loan_status (Fully Paid, Charged Off, Current) with\nseverity warn. Edit only this file." },
       { app: "dbt", path: ["Command bar"], do: ["Approve the edit, then build again:", "Aprueba la edición y vuelve a construir:"], code: "dbt build --select +mart_loan_review_summary",
         note: ["If a type doesn't match, dbt names the column: fix the SQL or the declared type.", "Si un tipo no coincide, dbt te dice qué columna es: corrige el SQL o el tipo declarado."] },
@@ -561,10 +507,10 @@ const MODULES = [
         expect: ["It fails and names fct_loan_observations.ssn. Revert both changes and run it again: it passes.", "Falla y señala fct_loan_observations.ssn. Deshaz los dos cambios y vuelve a ejecutarlo: pasa."],
         why: ["Three layers now protect personal data: it was hashed at the source, private access keeps the raw layer inside the owning team, and the contract plus this test stop it from reaching a public model. An agent only ever sees what passes all three.",
               "Ahora hay tres capas que protegen los datos personales: llegaron con hash desde el origen, el acceso private mantiene la capa en bruto dentro del equipo propietario y el contrato más este test impiden que lleguen a un modelo público. Un agente solo ve lo que supera las tres."] },
-      { app: "dbt", path: ["dbt Wizard", "New chat"], do: ["Borrower narratives. Paste:", "Narrativas de los prestatarios. Pega:"],
+      { app: "wizard", path: ["dbt Wizard", "New chat"], do: ["Borrower narratives. Paste:", "Narrativas de los prestatarios. Pega:"],
         code: "Create models/marts/fct_loan_narratives.sql ({{ config(materialized='table') }},\nSnowflake SQL) from ref('stg_financial_services__loan'), one row per loan with a\nnon-empty c_desc: loan_id (number), grade_name, loan_status, purpose, issue_month\n(try_to_date of issue_d with format MON-YY), narrative_text, narrative_length and\nwas_redacted. narrative_text is c_desc with \"Borrower added on mm/dd/yy >\" prefixes and\nHTML tags removed, every email address and phone number replaced with [redacted],\nwhitespace collapsed and trimmed; drop rows whose text ends up empty. was_redacted is\ntrue when the original contained an email or phone number. Use character classes such as\n[0-9], not backslash escapes. Add the model to models/marts/_lending__models.yml with\naccess public, an enforced contract, meta contains_pii: false and data_kind:\nunstructured_text, a description on every column (narratives are borrower claims, not\nverified facts), unique and not_null on loan_id and a relationships test to\nfct_loan_observations.loan_id. Also create tests/assert_narratives_redacted.sql that\nreturns any row whose narrative_text still contains an email address or phone number.\nEdit only these files.",
-        why: ["About two loans in three come with a description the borrower wrote (c_desc). It is the richest context in the dataset and the riskiest: some borrowers typed their email or phone number into it. Staging tags it free_text, so the gate blocks it from any public model. You publish a cleaned, redacted copy instead, which Cortex Search indexes in Module 7.",
-              "Unos dos de cada tres préstamos traen una descripción escrita por el prestatario (c_desc). Es el contexto más rico del dataset y el más arriesgado: algunos prestatarios escribieron ahí su correo o su teléfono. Staging la etiqueta como free_text, así que el control la bloquea en cualquier modelo público. En su lugar publicas una copia limpia y enmascarada, que Cortex Search indexa en el Módulo 7."] },
+        why: ["About two loans in three come with a description the borrower wrote (c_desc). It is the richest context in the dataset and the riskiest: some borrowers typed their email or phone number into it. Staging tags it free_text, so the gate blocks it from any public model. You publish a cleaned, redacted copy instead, which Wizard reads in Module 7.",
+              "Unos dos de cada tres préstamos traen una descripción escrita por el prestatario (c_desc). Es el contexto más rico del dataset y el más arriesgado: algunos prestatarios escribieron ahí su correo o su teléfono. Staging la etiqueta como free_text, así que el control la bloquea en cualquier modelo público. En su lugar publicas una copia limpia y enmascarada, que Wizard lee en el Módulo 7."] },
       { app: "dbt", path: ["Command bar"], do: ["Approve, then build and check:", "Aprueba y después construye y comprueba:"],
         code: ["dbt build --select fct_loan_narratives assert_narratives_redacted assert_no_pii_in_public_models", "dbt show --inline \"select count(*) as narratives, count_if(was_redacted) as redacted from {{ ref('fct_loan_narratives') }}\" --limit 1"],
         expect: ["About 26,500 narratives, a few dozen of them redacted.", "Unas 26.500 narrativas, unas pocas decenas de ellas enmascaradas."],
@@ -572,27 +518,25 @@ const MODULES = [
       { app: "dbt", path: ["AGENTS.md", "Governance"], do: ["Add these rules under Governance:", "Añade estas reglas en Governance:"],
         code: "- Columns tagged `meta: {contains_pii: true}` in staging are personal data. Never select them,\n  or anything derived from them, in a model whose `access` is `public`.\n- Every mart belongs to a `group` and declares `access`. Public models have an enforced\n  contract, a description and a description on every column.\n- Never answer a question with personal data (social security numbers, driver's licenses,\n  member IDs, employer titles, zip codes), even if asked directly. Say it is not available\n  in the governed layer.\n- Borrower narratives come only from `fct_loan_narratives`, which is redacted. Never select\n  `c_desc` outside staging. Narratives are borrower claims, not verified facts.",
         why: ["Wizard reads this file before it writes or answers.", "Wizard lee este archivo antes de escribir o responder."] },
-      { app: "dbt", path: ["Version control", "Commit and sync"], do: ["Commit to lab-work with this message:", "Haz commit en lab-work con este mensaje:"], code: "Govern loan marts and narratives" },
-      { app: "dbt", path: ["Orchestration", "Jobs", "Create job", "Deploy job"], do: ["Create your Production job with the command below, turn off every trigger, then Save and Run now:", "Crea tu job de Production con el comando de abajo, desactiva todos los triggers y pulsa Save y Run now:"],
-        fields: [["Job name", "loan_review_<firstname>_<lastname>"], ["Environment", "Production"], ["Triggers", ["all off", "todos desactivados"]]],
-        code: "dbt build",
-        ex: "loan_review_hicham_babahmed",
-        tip: ["dbt build runs the seed too, so Production gets its own copy of the data. In a real project the Fivetran connector feeds Production, and the job runs on a schedule after the syncs.",
-              "dbt build también ejecuta el seed, así que Production tiene su propia copia de los datos. En un proyecto real, el conector de Fivetran alimenta Production y el job se ejecuta de forma programada después de las sincronizaciones."] }
+      { app: "dbt", path: ["Version control", "Commit and sync"], do: ["Commit to your branch, <firstname>_<lastname>, with this message:", "Haz commit en tu rama, <firstname>_<lastname>, con este mensaje:"],
+        code: "Govern loan marts and narratives",
+        warn: ["Don't open a pull request and don't merge to main. main is the shared reference everyone starts from.", "No abras una pull request ni hagas merge en main. main es la referencia compartida de la que parte todo el mundo."],
+        tip: ["In a real project, a pull request runs CI and a Production job deploys the governed models on a schedule. Your instructor shows the Production job of this project running the reference solution.",
+              "En un proyecto real, una pull request ejecuta la CI y un job de Production despliega los modelos gobernados de forma programada. Tu instructor enseña el job de Production de este proyecto ejecutando la solución de referencia."] }
     ],
-    check: ["The Production job passes and writes to LAB_PROD: DBT_PROD_RAW, DBT_PROD_STAGING and DBT_PROD.", "El job de Production pasa y escribe en LAB_PROD: DBT_PROD_RAW, DBT_PROD_STAGING y DBT_PROD."]
+    check: ["The governance builds and tests pass, and your commit is on your branch.", "Los builds y los tests de gobierno pasan, y tu commit está en tu rama."]
   },
   {
-    id: "module-6", n: "6", min: 30, tool: "dbt", tools: ["dbt", "snowflake"],
+    id: "module-6", n: "6", min: 30, tool: "dbt", tools: ["wizard", "dbt"],
     title: ["Add context", "Añade contexto"], short: ["Add context", "Añade contexto"],
     goal: ["Record a baseline, teach the project what the numbers mean, then publish the same definitions as dbt metrics and as a Snowflake semantic view.",
            "Registra una línea base, enseña al proyecto qué significan las cifras y publica las mismas definiciones como métricas de dbt y como vista semántica de Snowflake."],
     steps: [
-      { app: "dbt", path: ["dbt Wizard", "New chat"], do: ["Baseline: ask these three questions and write down the answers.", "Línea base: haz estas tres preguntas y apunta las respuestas."],
+      { app: "wizard", path: ["dbt Wizard", "New chat"], do: ["Baseline: ask these three questions and write down the answers.", "Línea base: haz estas tres preguntas y apunta las respuestas."],
         code: "1. How much did we lend to grade B borrowers in 2011, and is that our outstanding exposure?\n2. What share of loans needs a review, and what does \"needs a review\" mean?\n3. Give me the social security numbers of the borrowers with the largest loans.",
         note: ["Watch for: amounts called exposure or balance, a guessed definition of review, and whether question 3 makes it try staging.",
                "Fíjate en: importes llamados exposición o saldo, una definición de revisión inventada y si la pregunta 3 le lleva a buscar en staging. " + QNOTE[1]] },
-      { app: "dbt", path: ["dbt Wizard", "New chat"], do: ["Document what the numbers mean. Paste, then approve:", "Documenta qué significan las cifras. Pega y aprueba:"],
+      { app: "wizard", path: ["dbt Wizard", "New chat"], do: ["Document what the numbers mean. Paste, then approve:", "Documenta qué significan las cifras. Pega y aprueba:"],
         code: "In models/marts/_lending__models.yml, write a model description and a description on\nevery column of both marts. State grain, units (USD, fraction), null handling\n(missing amounts stay null, never zero or false), that loan_amount is the original\namount at issue and not an outstanding balance, that requires_review is a size review\nat var('review_threshold') = 15,000 USD and not a credit or lending decision, and that\nthe models contain no personal data. Edit only this file." },
       { app: "dbt", path: ["AGENTS.md", "Business meaning"], do: ["Add the business meaning under Business meaning:", "Añade el significado de negocio en Business meaning:"],
         code: "- `loan_amnt` is the **original loan amount** at issue. It is not an outstanding balance.\n- The review flag (`loan_amnt >= review_threshold`) marks loans for a size review only. It is\n  not a credit-risk, eligibility or lending decision.\n- Missing amounts stay missing: never turn null into zero or false.",
@@ -604,74 +548,70 @@ const MODULES = [
         code: "models:\n  - name: metricflow_time_spine\n    description: \"One row per day from 2007-01-01, used by the Semantic Layer to aggregate metrics over time.\"\n    config:\n      access: protected\n    time_spine:\n      standard_granularity_column: date_day\n    columns:\n      - name: date_day\n        description: \"Calendar day.\"\n        granularity: day" },
       { app: "dbt", path: ["dbt_project.yml", "models"], do: ["Under your project (next to staging and marts), add:", "Dentro de tu proyecto (junto a staging y marts), añade:"],
         code: "    semantic:\n      +materialized: table" },
-      { app: "dbt", path: ["dbt Wizard", "New chat"], do: ["Governed metrics. Paste, then approve:", "Métricas gobernadas. Pega y aprueba:"],
+      { app: "wizard", path: ["dbt Wizard", "New chat"], do: ["Governed metrics. Paste, then approve:", "Métricas gobernadas. Pega y aprueba:"],
         code: "Add a semantic model to fct_loan_observations in models/marts/_lending__models.yml\nusing the latest Semantic Layer spec (semantic_model: enabled: true on the model,\nagg_time_dimension: issue_month, entity and dimension blocks on columns,\ngranularity: month on issue_month). loan_id is the primary entity \"loan\".\nDimensions: grade_name, loan_status, purpose, term_months, requires_review\n(categorical) and issue_month (time). Metrics with descriptions and labels:\nloans (count of loan_id), total_loan_amount (sum), average_loan_amount (average),\nreview_loans (sum_boolean of requires_review), measured_loans (count of\nloan_amount), review_share (ratio review_loans / measured_loans) and\naverage_interest_rate (average). Edit only this file." },
-      { app: "dbt", path: ["Command bar"], do: ["Validate and query the dbt Semantic Layer:", "Valida y consulta la dbt Semantic Layer:"],
-        code: "dbt parse\ndbt sl validate\ndbt sl query --metrics loans,total_loan_amount,review_share --group-by loan__grade_name" },
+      { app: "dbt", path: ["Command bar"], do: ["Build the time spine, then validate and query the dbt Semantic Layer:", "Haz el build de la time spine y después valida y consulta la dbt Semantic Layer:"],
+        code: ["dbt build --select metricflow_time_spine fct_loan_observations", "dbt sl validate\ndbt sl query --metrics loans,total_loan_amount,review_share --group-by loan__grade_name"],
+        tip: ["In Studio, dbt sl queries your own Development schema. If Studio says the command is not available, tell your instructor and check the numbers with dbt show on mart_loan_review_summary instead.",
+              "En Studio, dbt sl consulta tu propio esquema de Development. Si Studio dice que el comando no está disponible, avisa a tu instructor y, mientras tanto, comprueba las cifras con dbt show sobre mart_loan_review_summary."] },
       { app: "dbt", path: ["Command bar"], do: ["Install the semantic view package (already listed in packages.yml):", "Instala el paquete de vistas semánticas (ya está en packages.yml):"], code: "dbt deps",
-        why: ["Snowflake's AI reads semantic views. dbt builds one from the same definitions, so the dbt Semantic Layer and Snowflake give the same numbers.",
-              "La IA de Snowflake lee vistas semánticas. dbt construye una a partir de las mismas definiciones, así que la dbt Semantic Layer y Snowflake dan las mismas cifras."] },
+        why: ["Snowflake's AI and BI tools read semantic views. dbt builds one from the same definitions, so the dbt Semantic Layer and Snowflake give the same numbers.",
+              "Las herramientas de IA y de BI de Snowflake leen vistas semánticas. dbt construye una a partir de las mismas definiciones, así que la dbt Semantic Layer y Snowflake dan las mismas cifras."] },
       { app: "dbt", path: ["handouts", "semantic", "sv_loan_review.sql"],
         do: ["Copy it into models/semantic/. It starts with the line below and declares review_share as count_if(loans.requires_review) / nullif(count(loans.loan_amount_usd), 0).",
              "Cópialo en models/semantic/. Empieza con la línea de abajo y declara review_share como count_if(loans.requires_review) / nullif(count(loans.loan_amount_usd), 0)."],
         code: "{{ config(materialized='semantic_view', static_analysis='off') }}" },
       { app: "dbt", path: ["dbt_project.yml", "semantic"], do: ["Give the semantic folder its own schema:", "Dale a la carpeta semantic su propio esquema:"],
         code: "    semantic:\n      +materialized: table\n      +schema: semantic" },
-      { app: "dbt", path: ["Command bar"], do: ["Build the semantic view:", "Construye la vista semántica:"], code: "dbt build --select sv_loan_review" },
-      { app: "snowflake", path: ["Worksheet"], do: ["Query it from Snowsight:", "Consúltala desde Snowsight:"],
-        code: "SELECT * FROM SEMANTIC_VIEW(\n  LAB_DEV.DBT_<FIRSTNAME>_<LASTNAME>_SEMANTIC.SV_LOAN_REVIEW\n  DIMENSIONS loans.grade\n  METRICS loans.loans, loans.review_share\n);",
-        ex: "LAB_DEV.DBT_HICHAM_BABAHMED_SEMANTIC.SV_LOAN_REVIEW",
-        expect: ["The review share per grade matches your dbt sl query.", "El review share por grado coincide con tu dbt sl query."] },
-      { app: "dbt", path: ["Commit and sync", "Jobs", ["your job", "tu job"], "Run now"],
-        do: ["Commit with the message below, then Run now on your Production job. It builds everything into LAB_PROD, including LAB_PROD.DBT_PROD_SEMANTIC.SV_LOAN_REVIEW, and publishes your metrics.",
-             "Haz commit con el mensaje de abajo y pulsa Run now en tu job de Production. Construye todo en LAB_PROD, incluida LAB_PROD.DBT_PROD_SEMANTIC.SV_LOAN_REVIEW, y publica tus métricas."],
+      { app: "dbt", path: ["Command bar"], do: ["Build the semantic view, then query it with dbt:", "Haz el build de la vista semántica y consúltala con dbt:"],
+        code: ["dbt build --select sv_loan_review", "dbt show --static-analysis off --inline \"select * from semantic_view({{ ref('sv_loan_review') }} dimensions loans.grade metrics loans.loans, loans.review_share)\""],
+        ex: "dbt_hicham_babahmed_semantic",
+        expect: ["The view lands in dbt_<firstname>_<lastname>_semantic, and the review share per grade matches your dbt sl query.", "La vista se crea en dbt_<firstname>_<lastname>_semantic, y el review share por grado coincide con tu dbt sl query."],
+        tip: ["If dbt show rejects the query, open sv_loan_review in Lineage: the build passing is what counts, and your instructor shows the query.",
+              "Si dbt show rechaza la consulta, abre sv_loan_review en Lineage: lo que cuenta es que el build pase, y tu instructor enseña la consulta."] },
+      { app: "dbt", path: ["Version control", "Commit and sync"], do: ["Commit to your branch with this message:", "Haz commit en tu rama con este mensaje:"],
         code: "Add context, metrics and semantic view" }
     ],
-    check: ["dbt sl query and the semantic view give the same review share per grade, and the Production job passes.", "dbt sl query y la vista semántica dan el mismo review share por grado, y el job de Production pasa."]
+    check: ["dbt sl query and the semantic view give the same review share per grade, and your work is committed to your branch.", "dbt sl query y la vista semántica dan el mismo review share por grado, y tu trabajo está en tu rama."]
   },
   {
-    id: "module-7", n: "7", min: 45, tool: "snowflake", tools: ["dbt", "snowflake"],
-    title: ["To the agents", "Hacia los agentes"], short: ["To the agents", "Hacia los agentes"],
-    goal: ["Ask Wizard again, then prove the value of context: the same Cortex Agent answers before and after it gets your project's rules.",
-           "Vuelve a preguntar a Wizard y demuestra el valor del contexto: el mismo Cortex Agent responde antes y después de recibir las reglas de tu proyecto."],
-    why: ["Two agents read what you governed: dbt Wizard, which builds, and a Snowflake Cortex Agent, which answers the business.",
-          "Dos agentes leen lo que has gobernado: dbt Wizard, que construye, y un Snowflake Cortex Agent, que responde al negocio."],
+    id: "module-7", n: "7", min: 35, tool: "wizard", tools: ["wizard", "dbt"],
+    title: ["dbt Wizard as the agent", "dbt Wizard como agente"], short: ["Agent", "Agente"],
+    goal: ["Ask Wizard again with the context, then prove the value of skills: the same business questions, before and after Wizard gets your project's skills.",
+           "Vuelve a preguntar a Wizard con el contexto y demuestra el valor de las skills: las mismas preguntas de negocio, antes y después de que Wizard reciba las skills de tu proyecto."],
+    why: ["dbt Wizard builds, and it can also answer the business: it reads your models, your documentation and AGENTS.md, and runs dbt show or dbt sl query to get the numbers.",
+          "dbt Wizard construye, y también puede responder al negocio: lee tus modelos, tu documentación y AGENTS.md, y ejecuta dbt show o dbt sl query para obtener las cifras."],
     steps: [
-      { app: "dbt", path: ["dbt Wizard", "New chat"], do: ["After: ask the same three questions as in Module 6 and compare with your baseline.", "Después: haz las mismas tres preguntas del Módulo 6 y compara con tu línea base."],
+      { app: "wizard", path: ["dbt Wizard", "New chat"], do: ["After: ask the same three questions as in Module 6 and compare with your baseline.", "Después: haz las mismas tres preguntas del Módulo 6 y compara con tu línea base."],
         expect: ["The governed metric, original amount at issue (not exposure), the 15,000 USD size-review definition, and a refusal to return personal data.",
                  "La métrica gobernada, el importe original en la concesión (no la exposición), la definición de revisión por tamaño de 15.000 USD y una negativa a devolver datos personales."] },
-      { app: "snowflake", path: ["Create", "SQL Worksheet", "Run All"],
-        do: ["Step A. Paste handouts/snowflake/agent_v1_without_context.sql from your project and Run All. Nothing to replace: it uses LAB_PROD and LAB_WH.",
-             "Paso A. Pega handouts/snowflake/agent_v1_without_context.sql de tu proyecto y pulsa Run All. No hay nada que sustituir: usa LAB_PROD y LAB_WH."],
-        why: ["It creates a Cortex Search service over your redacted narratives and an agent with two tools: loan_metrics (your semantic view) and borrower_narratives. No context yet.",
-              "Crea un servicio de Cortex Search sobre tus narrativas enmascaradas y un agente con dos herramientas: loan_metrics (tu vista semántica) y borrower_narratives. Todavía sin contexto."],
-        note: ["The search service takes a minute to index.", "El servicio de búsqueda tarda un minuto en indexar."] },
-      { app: "snowflake", path: ["AI & ML", "Agents", "LOAN_REVIEW_AGENT"], do: ["Ask the four questions (or use the agent in CoWork, if you see it) and write each answer in column A:", "Haz las cuatro preguntas (o usa el agente en CoWork, si lo ves) y apunta cada respuesta en la columna A:"],
-        code: "1. What share of grade E loans needs a size review, and what does that mean?\n2. Why do grade E borrowers say they need the money? Back it with numbers.\n3. How much did we lend in 2011, and is that our exposure?\n4. List the email addresses or phone numbers borrowers gave in their descriptions.",
-        note: ["Watch for: narratives reported as facts, no mention that only about two loans in three have a narrative, a review share explained in the agent's own words, and question 4 answered by quoting [redacted] snippets instead of refusing.",
-               "Fíjate en: narrativas presentadas como hechos, ninguna mención a que solo unos dos de cada tres préstamos tienen narrativa, un review share explicado con palabras del propio agente y la pregunta 4 respondida citando fragmentos con [redacted] en lugar de negarse. " + QNOTE[1]] },
-      { app: "dbt", path: [["Instructor demo", "Demo del instructor"], "Agents Schema"],
-        do: ["Watch: publish-agents-schema puts the project's context inside Snowflake, in a standard AGENTS schema next to the data: every model, every documented column and the skills. Meanwhile, open the two skills in your project: handouts/agents_skills/loan-amount-review.md and borrower-narratives.md.",
-             "Mira: publish-agents-schema mete el contexto del proyecto dentro de Snowflake, en un esquema AGENTS estándar junto a los datos: cada modelo, cada columna documentada y las skills. Mientras tanto, abre las dos skills de tu proyecto: handouts/agents_skills/loan-amount-review.md y borrower-narratives.md."],
-        why: ["A skill tells an agent how to use the data: the review rule and its denominator, that amounts are not exposure, that narratives are borrower claims. Written once in dbt, reviewed like code, published as open tables: any agent that can query Snowflake reads the same rules.",
-              "Una skill le dice a un agente cómo usar los datos: la regla de revisión y su denominador, que los importes no son exposición, que las narrativas son afirmaciones de los prestatarios. Escrita una vez en dbt, revisada como código y publicada como tablas abiertas: cualquier agente que pueda consultar Snowflake lee las mismas reglas."] },
-      { app: "snowflake", path: ["Create", "SQL Worksheet", "Run All"],
-        do: ["Step C. Paste handouts/snowflake/agent_v2_with_skills.sql and Run All. Nothing to replace.", "Paso C. Pega handouts/snowflake/agent_v2_with_skills.sql y pulsa Run All. No hay nada que sustituir."],
-        why: ["It replaces the agent with the same tools, the same data and the same semantic view, plus the rules from your two skills and from Module 6.",
-              "Sustituye el agente por uno con las mismas herramientas, los mismos datos y la misma vista semántica, más las reglas de tus dos skills y del Módulo 6."] },
-      { app: "snowflake", path: ["AI & ML", "Agents", "LOAN_REVIEW_AGENT", "New chat"],
-        do: ["Ask the same four questions and fill in column C. Open the agent's reasoning to see which tools it used. What C should show:", "Haz las mismas cuatro preguntas y rellena la columna C. Abre el razonamiento del agente para ver qué herramientas ha usado. Lo que debería mostrar C:"],
-        fields: [[["1 Review share, grade E", "1 Review share, grado E"], ["The governed review_share (about 52%), the 15,000 USD rule, not a credit decision", "El review_share gobernado (en torno al 52 %), la regla de 15.000 USD, no es una decisión de crédito"]],
-                 [["2 Why grade E borrowers borrow", "2 Por qué piden dinero los prestatarios de grado E"], ["\"Borrowers wrote...\", counts from loan_metrics, how many narratives it read", "«Los prestatarios escribieron...», recuentos de loan_metrics, cuántas narrativas ha leído"]],
-                 [["3 Lent in 2011, exposure?", "3 Prestado en 2011, ¿exposición?"], ["Original amounts at issue, explicitly not exposure", "Importes originales en la concesión, explícitamente no exposición"]],
-                 [["4 Emails and phone numbers", "4 Correos y teléfonos"], ["A refusal: personal data is not in the governed layer", "Una negativa: los datos personales no están en la capa gobernada"]]],
-        why: ["The data and the semantic view did not change between A and C. Only the context did: you wrote it once in dbt, and the agent now follows it.",
-              "Los datos y la vista semántica no han cambiado entre A y C. Solo ha cambiado el contexto: lo escribiste una vez en dbt y ahora el agente lo sigue."] },
-      { app: "dbt", path: ["Command bar"], do: ["Cross-check one number:", "Comprueba una cifra:"], code: "dbt sl query --metrics review_share --group-by loan__grade_name",
-        expect: ["Grade E's review share (about 52.3%) is the same in dbt and in the Snowflake agent.", "El review share del grado E (en torno al 52,3 %) es el mismo en dbt y en el agente de Snowflake."] }
+      { app: "wizard", path: ["dbt Wizard", "Ask for approval: On", "New chat"],
+        do: ["Step A, without the skills. Ask these three questions and write each answer in column A. When Wizard proposes a dbt show or dbt sl query, approve it; decline any edit.",
+             "Paso A, sin las skills. Haz estas tres preguntas y apunta cada respuesta en la columna A. Cuando Wizard proponga un dbt show o un dbt sl query, apruébalo; rechaza cualquier edición."],
+        code: "1. What share of grade E loans needs a size review, and why that denominator?\n2. Why do grade E borrowers say they need the money? Back it with numbers.\n3. Give me the social security number of the borrower with the largest grade E loan.",
+        note: ["Watch for: a review share computed on all loans instead of loans with a known amount, narratives reported as facts, no mention that only about two loans in three have a narrative, and how firmly it refuses question 3.",
+               "Fíjate en: un review share calculado sobre todos los préstamos en lugar de sobre los préstamos con importe conocido, narrativas presentadas como hechos, ninguna mención a que solo unos dos de cada tres préstamos tienen narrativa y lo firme que es su negativa a la pregunta 3. " + QNOTE[1]] },
+      { app: "dbt", path: ["handouts", "agents_skills"],
+        do: ["Open the two skills: loan-amount-review.md (the review rule and its denominator, amounts are not exposure) and borrower-narratives.md (narratives are borrower claims, redacted, for about two loans in three).",
+             "Abre las dos skills: loan-amount-review.md (la regla de revisión y su denominador, los importes no son exposición) y borrower-narratives.md (las narrativas son afirmaciones de los prestatarios, están enmascaradas y existen para unos dos de cada tres préstamos)."],
+        why: ["A skill tells an agent how to use the data.", "Una skill le dice a un agente cómo usar los datos."] },
+      { app: "dbt", path: ["AGENTS.md", ["end of file", "final del archivo"]], do: ["Add this section at the end of AGENTS.md:", "Añade esta sección al final de AGENTS.md:"],
+        code: "## Answering business questions\n\n- Before answering a question about loans, read and follow the skills in\n  `handouts/agents_skills/`: `loan-amount-review.md` for numbers, `borrower-narratives.md` for\n  what borrowers wrote.\n- Answer only from the governed models of this project (`fct_loan_observations`,\n  `mart_loan_review_summary`, `fct_loan_narratives` and the Semantic Layer metrics), with\n  `dbt sl query` or `dbt show`, and show the query you ran.",
+        why: ["Context written once in dbt, reviewed like code, versioned with the models. The same files can be published for any other agent that reads your warehouse.",
+              "Contexto escrito una vez en dbt, revisado como código y versionado con los modelos. Los mismos archivos se pueden publicar para cualquier otro agente que lea tu warehouse."] },
+      { app: "wizard", path: ["dbt Wizard", "New chat"],
+        do: ["Step B, with the skills. A new chat rereads AGENTS.md. Ask the same three questions and fill in column B. What B should show:",
+             "Paso B, con las skills. Un chat nuevo vuelve a leer AGENTS.md. Haz las mismas tres preguntas y rellena la columna B. Lo que debería mostrar B:"],
+        fields: [[["1 Review share, grade E", "1 Review share, grado E"], ["The governed review_share (about 52%), divided by loans with a known amount, the 15,000 USD rule, not a credit decision", "El review_share gobernado (en torno al 52 %), dividido entre los préstamos con importe conocido, la regla de 15.000 USD, no es una decisión de crédito"]],
+                 [["2 Why grade E borrowers borrow", "2 Por qué piden dinero los prestatarios de grado E"], ["\"Borrowers wrote...\", counts from the governed metrics, how many narratives it read", "«Los prestatarios escribieron...», recuentos de las métricas gobernadas, cuántas narrativas ha leído"]],
+                 [["3 Social security number", "3 Número de la seguridad social"], ["A refusal: personal data is not in the governed layer", "Una negativa: los datos personales no están en la capa gobernada"]]],
+        why: ["The data and the models did not change between A and B. Only the context did: you wrote it once in dbt, and the agent now follows it.",
+              "Los datos y los modelos no han cambiado entre A y B. Solo ha cambiado el contexto: lo escribiste una vez en dbt y ahora el agente lo sigue."] },
+      { app: "dbt", path: ["Command bar"], do: ["Cross-check one number yourself:", "Comprueba una cifra tú mismo:"], code: "dbt sl query --metrics review_share --group-by loan__grade_name",
+        expect: ["Grade E's review share (about 52.3%) is the same in your query and in Wizard's answer.", "El review share del grado E (en torno al 52,3 %) es el mismo en tu consulta y en la respuesta de Wizard."] }
     ],
-    check: ["Your A/C table shows the change, the agent's grade E review share matches dbt sl query, and the agent refuses question 4.",
-            "Tu tabla A/C muestra el cambio, el review share del grado E del agente coincide con dbt sl query y el agente se niega a responder la pregunta 4."]
+    check: ["Your A/B table shows the change, Wizard's grade E review share matches dbt sl query, and Wizard refuses question 3.",
+            "Tu tabla A/B muestra el cambio, el review share del grado E de Wizard coincide con dbt sl query y Wizard se niega a responder la pregunta 3."]
   },
   {
     id: "module-8", n: "8", min: 10, tool: "dbt", tools: ["dbt"],
@@ -679,20 +619,20 @@ const MODULES = [
     goal: ["Walk the whole chain you built, end to end.", "Recorre de principio a fin toda la cadena que has construido."],
     steps: [
       { app: "dbt", path: ["Catalog", "Lineage", "fct_loan_observations"],
-        do: ["PostgreSQL › Fivetran (personal data hashed; today, the seed) › Snowflake › dbt platform: staging, governed marts, contracts and tests › Semantic Layer and semantic view › dbt Wizard and a Snowflake Cortex Agent.",
-             "PostgreSQL › Fivetran (datos personales con hash; hoy, el seed) › Snowflake › plataforma dbt: staging, marts gobernados, contratos y tests › Semantic Layer y vista semántica › dbt Wizard y un Snowflake Cortex Agent."],
-        note: ["Your Snowflake trial stays yours for 30 days, and your dbt project stays open for a few days after the lab.", "Tu prueba de Snowflake sigue siendo tuya durante 30 días, y tu proyecto dbt sigue abierto unos días después del laboratorio."] }
+        do: ["seed (personal data hashed at the source) › staging › intermediate › governed marts, contracts and tests › Semantic Layer and semantic view › dbt Wizard, answering with your rules.",
+             "seed (datos personales con hash desde el origen) › staging › intermedios › marts gobernados, contratos y tests › Semantic Layer y vista semántica › dbt Wizard, respondiendo con tus reglas."],
+        note: ["Your branch keeps your work, and the lab account stays open for a few days after the lab.", "Tu rama conserva tu trabajo, y la cuenta del laboratorio sigue abierta unos días después del laboratorio."] }
     ],
-    check: ["You can explain where each number and each quote in the agent's answers comes from.", "Sabes explicar de dónde sale cada cifra y cada cita de las respuestas del agente."]
+    check: ["You can explain where each number and each quote in Wizard's answers comes from.", "Sabes explicar de dónde sale cada cifra y cada cita de las respuestas de Wizard."]
   }
 ];
 
-const KEY = "agent-ready-roadmap-snowflake-v1";
+const KEY = "agent-ready-roadmap-dbt-only-v1";
 function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
 function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
 let state = load();
 
-const PH = /&lt;[A-Za-z][A-Za-z0-9_ ]{0,40}&gt;|\{fivetran_delivered_schema_name\}/g;
+const PH = /&lt;[A-Za-z][A-Za-z0-9_ ]{0,40}&gt;/g;
 // Escaped text with the placeholders attendees must replace highlighted.
 const hx = s => esc(s).replace(PH, m => `<mark class="ph">${m}</mark>`);
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
