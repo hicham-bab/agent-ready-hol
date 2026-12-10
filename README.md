@@ -7,7 +7,6 @@ Snowflake, dbt Wizard, the dbt Semantic Layer and a Snowflake semantic view.
 - `index.html`: lab overview
 - `roadmap.html`: the lab map, step by step
 - `worksheet.html`: the full worksheet
-- `labstudios/`: the archived LabStudios edition
 
 All three pages are bilingual (English and Spanish): use the EN/ES toggle, or add `?lang=es` to any link.
 
