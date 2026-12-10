@@ -771,8 +771,8 @@ or lending decision.</li>
 <li>The models contain no personal data.</li>
 </ul>
 <p>Then add the business meaning to <code>AGENTS.md</code> under <strong>Business meaning</strong>:</p>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-markdown">- `loan_amnt` is the **original loan amount** at issue. It is not an outstanding balance.
-- The review flag (`loan_amnt &gt;= review_threshold`) marks loans for a size review only. It is
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-markdown">- `loan_amount` (`loan_amnt` in staging) is the **original loan amount** at issue. It is not an outstanding balance.
+- The review flag (`loan_amount &gt;= review_threshold`) marks loans for a size review only. It is
   not a credit-risk, eligibility or lending decision.
 - Missing amounts stay missing: never turn null into zero or false.</code></pre></div>
 <blockquote class="callout tip">
@@ -1692,7 +1692,7 @@ this file.</code></pre></div>
 <ul>
 <li><strong>Acceso y contrato:</strong> <code>config: access: public</code> y <code>config: contract: enforced: true</code>.</li>
 <li><strong>Meta:</strong> <code>config: meta</code> con <code>owner: lending-analytics</code>, <code>domain: lending</code>,
-<code>contains_pii: false</code> y el <code>grain</code>.</li>
+<code>contains_pii: false</code> y el grano (<code>grain</code>).</li>
 <li><strong>Tipos:</strong> cada columna declarada con su <code>data_type</code> de Snowflake (number, varchar, date,
 float, timestamp_ntz, boolean), igual que en el SQL.</li>
 <li><strong>Tests:</strong> mantén not_null y unique como data tests; añade accepted_values en <code>loan_status</code>
@@ -1884,8 +1884,8 @@ una decisión de crédito ni de préstamo.</li>
 <li>Los modelos no contienen datos personales.</li>
 </ul>
 <p>Después añade el significado de negocio a <code>AGENTS.md</code>, en <strong>Business meaning</strong>:</p>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-markdown">- `loan_amnt` is the **original loan amount** at issue. It is not an outstanding balance.
-- The review flag (`loan_amnt &gt;= review_threshold`) marks loans for a size review only. It is
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-markdown">- `loan_amount` (`loan_amnt` in staging) is the **original loan amount** at issue. It is not an outstanding balance.
+- The review flag (`loan_amount &gt;= review_threshold`) marks loans for a size review only. It is
   not a credit-risk, eligibility or lending decision.
 - Missing amounts stay missing: never turn null into zero or false.</code></pre></div>
 <blockquote class="callout tip">

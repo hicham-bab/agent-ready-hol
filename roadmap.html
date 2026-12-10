@@ -520,7 +520,7 @@ const MODULES = [
       { app: "wizard",
         path: ["dbt Wizard", "New chat"],
         do: ["Contracts on the public marts. Start from this prompt, then make it more detailed:", "Contratos en los marts públicos. Parte de este prompt y hazlo más detallado:"],
-        fields: [[["Access and contract", "Acceso y contrato"], ["config: access: public and config: contract: enforced: true", "config: access: public y config: contract: enforced: true"]], [["Meta", "Meta"], ["config: meta with owner: lending-analytics, domain: lending, contains_pii: false and the grain", "config: meta con owner: lending-analytics, domain: lending, contains_pii: false y el grain"]], [["Types", "Tipos"], ["every column with its Snowflake data_type (number, varchar, date, float, timestamp_ntz, boolean), matching the SQL exactly", "cada columna con su data_type de Snowflake (number, varchar, date, float, timestamp_ntz, boolean), igual que en el SQL"]], [["Tests", "Tests"], ["keep not_null and unique as data tests; accepted_values on loan_status (Fully Paid, Charged Off, Current) with severity warn", "mantén not_null y unique como data tests; accepted_values en loan_status (Fully Paid, Charged Off, Current) con severity warn"]]],
+        fields: [[["Access and contract", "Acceso y contrato"], ["config: access: public and config: contract: enforced: true", "config: access: public y config: contract: enforced: true"]], [["Meta", "Meta"], ["config: meta with owner: lending-analytics, domain: lending, contains_pii: false and the grain", "config: meta con owner: lending-analytics, domain: lending, contains_pii: false y el grano (grain)"]], [["Types", "Tipos"], ["every column with its Snowflake data_type (number, varchar, date, float, timestamp_ntz, boolean), matching the SQL exactly", "cada columna con su data_type de Snowflake (number, varchar, date, float, timestamp_ntz, boolean), igual que en el SQL"]], [["Tests", "Tests"], ["keep not_null and unique as data tests; accepted_values on loan_status (Fully Paid, Charged Off, Current) with severity warn", "mantén not_null y unique como data tests; accepted_values en loan_status (Fully Paid, Charged Off, Current) con severity warn"]]],
         code: "In models/marts/_lending__models.yml, make fct_loan_observations and\nmart_loan_review_summary public models with an enforced contract. Propose first; edit only\nthis file." },
       { app: "dbt", path: ["Command bar"], do: ["Approve the edit, then build again:", "Aprueba la edición y vuelve a construir:"], code: "dbt build --select +mart_loan_review_summary",
         note: ["If a type doesn't match, dbt names the column: fix the SQL or the declared type.", "Si un tipo no coincide, dbt te dice qué columna es: corrige el SQL o el tipo declarado."] },
@@ -578,7 +578,7 @@ const MODULES = [
         fields: [[["Grain and units", "Grano y unidades"], ["the grain of each mart; USD; interest rate as a fraction", "el grano de cada mart; USD; tipo de interés como fracción"]], [["Nulls", "Nulos"], ["missing amounts stay null, never zero or false", "los importes que faltan siguen siendo null, nunca cero ni false"]], [["Amounts", "Importes"], ["loan_amount is the original amount at issue, not an outstanding balance", "loan_amount es el importe original en la emisión, no un saldo pendiente"]], [["Review", "Revisión"], ["requires_review is a size review at var('review_threshold') = 15,000 USD, not a credit or lending decision", "requires_review es una revisión por tamaño con var('review_threshold') = 15.000 USD, no una decisión de crédito ni de préstamo"]], [["Personal data", "Datos personales"], ["the models contain none", "los modelos no contienen ninguno"]]],
         code: "In models/marts/_lending__models.yml, document both marts: a model description and a\ndescription on every column. Propose first; edit only this file." },
       { app: "dbt", path: ["AGENTS.md", "Business meaning"], do: ["Add the business meaning under Business meaning:", "Añade el significado de negocio en Business meaning:"],
-        code: "- `loan_amnt` is the **original loan amount** at issue. It is not an outstanding balance.\n- The review flag (`loan_amnt >= review_threshold`) marks loans for a size review only. It is\n  not a credit-risk, eligibility or lending decision.\n- Missing amounts stay missing: never turn null into zero or false.",
+        code: "- `loan_amount` (`loan_amnt` in staging) is the **original loan amount** at issue. It is not an outstanding balance.\n- The review flag (`loan_amount >= review_threshold`) marks loans for a size review only. It is\n  not a credit-risk, eligibility or lending decision.\n- Missing amounts stay missing: never turn null into zero or false.",
         tip: ["These descriptions live where agents read them: in the dbt project, in Catalog and in the Semantic Layer. With persist_docs, dbt can also write them to Snowflake as column comments.",
               "Estas descripciones viven donde los agentes las leen: en el proyecto dbt, en el Catalog y en la Semantic Layer. Con persist_docs, dbt también puede escribirlas en Snowflake como comentarios de columna."] },
       { app: "dbt", path: ["models", "semantic", "New file", "metricflow_time_spine.sql"], do: ["Create the time spine:", "Crea la time spine:"],
@@ -604,7 +604,7 @@ const MODULES = [
         do: ["Copy it into models/semantic/. It starts with the line below and declares review_share as count_if(loans.requires_review) / nullif(count(loans.loan_amount_usd), 0).",
              "Cópialo en models/semantic/. Empieza con la línea de abajo y declara review_share como count_if(loans.requires_review) / nullif(count(loans.loan_amount_usd), 0)."],
         code: "{{ config(materialized='semantic_view', static_analysis='off') }}" },
-      { app: "dbt", path: ["dbt_project.yml", "semantic"], do: ["Check dbt_project.yml: the semantic folder from 6.3 already has its own schema. Nothing to add.", "Revisa dbt_project.yml: la carpeta semantic de 6.3 ya tiene su propio esquema. No hay nada que añadir."],
+      { app: "dbt", path: ["dbt_project.yml", "semantic"], do: ["Check dbt_project.yml: the semantic: block you added earlier in this module already has its own schema. Nothing to add.", "Revisa dbt_project.yml: el bloque semantic: que añadiste antes en este módulo ya tiene su propio esquema. No hay nada que añadir."],
         warn: ["Don't add a second semantic: block: YAML rejects duplicate keys.", "No añadas un segundo bloque semantic:: YAML rechaza las claves duplicadas."] },
       { app: "dbt", path: ["Command bar"], do: ["Build the semantic view, then query it with dbt:", "Haz el build de la vista semántica y consúltala con dbt:"],
         code: ["dbt build --select sv_loan_review", "dbt show --static-analysis off --inline \"select * from semantic_view({{ ref('sv_loan_review') }} dimensions loans.grade metrics loans.loans, loans.review_share)\""],
@@ -664,7 +664,7 @@ const MODULES = [
       { app: "dbt", path: ["Catalog", "Lineage", "fct_loan_observations"],
         do: ["seed (personal data hashed at the source) › staging › intermediate › governed marts, contracts and tests › Semantic Layer and semantic view › dbt Wizard, answering with your rules.",
              "seed (datos personales con hash desde el origen) › staging › intermedios › marts gobernados, contratos y tests › Semantic Layer y vista semántica › dbt Wizard, respondiendo con tus reglas."],
-        note: ["Your branch keeps your work, and the lab account stays open for a few days after the lab.", "Tu rama conserva tu trabajo, y la cuenta del laboratorio sigue abierta unos días después del laboratorio."] }
+        note: ["Your branch keeps your work, and your dbt account stays active for 14 days after the lab.", "Tu rama conserva tu trabajo, y tu cuenta de dbt sigue activa 14 días después del laboratorio."] }
     ],
     check: ["You can explain where each number and each quote in Wizard's answers comes from.", "Sabes explicar de dónde sale cada cifra y cada cita de las respuestas de Wizard."]
   }
@@ -724,7 +724,7 @@ function render() {
         <ol class="steps">${steps}</ol>
         <div class="check">
           <input type="checkbox" id="cb-${m.id}" data-id="${m.id}" ${done ? "checked" : ""}>
-          <label for="cb-${m.id}"><strong>${u.checkpoint}</strong>${esc(L(m.check))}</label>
+          <label for="cb-${m.id}"><strong>${u.checkpoint}</strong>${hx(L(m.check))}</label>
         </div>
       </div>
     </section>`;
