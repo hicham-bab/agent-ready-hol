@@ -447,47 +447,66 @@ in <code>dbt_<mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;last
 </tr>
 </tbody>
 </table></div>
-<p><strong>Model requirements</strong> (you paste these into Wizard):</p>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">fct_loan_observations: one row per loan_id from ref(&#x27;int_loans__normalized&#x27;), where the
-types are already clean. Columns, in this order: loan_id, grade_key, grade_name,
-loan_status, purpose, term_months, issue_month, loan_amount, interest_rate, synced_at,
-then requires_review: loan_amount &gt;= var(&#x27;review_threshold&#x27;); null when loan_amount is null.
-Select no other column.
-
-mart_loan_review_summary: one row per grade_key from fct_loan_observations with
-grade_name, loan_count, measured_count (known amounts), missing_amount_count,
-review_count, total_loan_amount, mean_loan_amount and review_share
-(review_count / measured_count, zero-safe).
-Cast every count to number(38, 0).
-
-Tests: unique + not_null on loan_id and on grade_key in the summary; a relationships
-test from loan_id to stg_financial_services__loan.id; not_null on every summary count.
-Singular test tests/assert_loan_reconciliation.sql: fact rows = staging rows,
-sum(loan_count) = fact rows, measured_count + missing_amount_count = loan_count,
-and review_count &lt;= measured_count.</code></pre></div>
 <h3 id="42-ask-dbt-wizard">4.2 Ask dbt Wizard</h3>
 <ol>
-<li>Open <strong>dbt Wizard</strong> in Studio and keep <strong>Ask for approval</strong> on.</li>
-<li>Start a new chat. Paste the model requirements, then this prompt:</li>
-</ol>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">Read AGENTS.md, dbt_project.yml, the staging models and the intermediate models first.
-Create only these four files:
-models/marts/fct_loan_observations.sql
-models/marts/mart_loan_review_summary.sql
-models/marts/_lending__models.yml
-tests/assert_loan_reconciliation.sql
-
-Both marts run on Snowflake: start each with {{ config(materialized=&#x27;table&#x27;) }} and
-write Snowflake SQL with ref(). Build on int_loans__normalized: never read the seed or
-redo its type conversions. Nest generic test parameters under arguments:.
-Follow the model requirements above exactly. Do not add descriptions, groups, access or
-contracts yet. Propose the files and explain the logic before editing. Do not run
-commands, change settings, commit or push, and never ask for credentials or tokens.</code></pre></div>
-<ol start="3">
-<li>Review the proposal: the grain, the <code>ref()</code> calls, no type conversion redone, and no
-personal-data column in the fact. Ask Wizard to fix anything before it edits.</li>
-<li>Approve only the four files. Decline any other edit and any command.</li>
-<li>Open <strong>Version control → Changes</strong>: only <code>dbt_project.yml</code> and the four new files appear.</li>
+<li>
+<p>Open <strong>dbt Wizard</strong> in Studio and keep <strong>Ask for approval</strong> on.</p>
+</li>
+<li>
+<p>Start a new chat. Begin from this starter prompt:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">Read AGENTS.md, dbt_project.yml and the intermediate models. Create a fact model with one
+row per loan and a summary mart with one row per grade, with tests.
+Propose the files before editing. Edit only the files you name. Don&#x27;t run commands, commit
+or ask for credentials.</code></pre></div>
+<blockquote class="callout why">
+<p><strong>Why:</strong> the last line is the habit for every prompt today: Wizard proposes, you review,
+and it touches nothing else. Later starters say &quot;Propose first&quot; for short.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Make it more detailed.</strong> A generic prompt gets a generic result. Before you send it,
+extend it in your own words with:</p>
+<ul>
+<li><strong>Files:</strong> <code>models/marts/fct_loan_observations.sql</code>, <code>models/marts/mart_loan_review_summary.sql</code>,
+<code>models/marts/_lending__models.yml</code> and <code>tests/assert_loan_reconciliation.sql</code>.</li>
+<li><strong>Source:</strong> build on <code>ref('int_loans__normalized')</code>. Its types are already clean, so no
+conversion is redone, and no personal-data column is selected.</li>
+<li><strong>Build:</strong> each mart starts with <code>{{ config(materialized='table') }}</code>, in Snowflake SQL,
+with <code>ref()</code> only.</li>
+<li><strong>Fact columns, in this order:</strong> <code>loan_id</code>, <code>grade_key</code>, <code>grade_name</code>, <code>loan_status</code>,
+<code>purpose</code>, <code>term_months</code>, <code>issue_month</code>, <code>loan_amount</code>, <code>interest_rate</code>, <code>synced_at</code>,
+then <code>requires_review</code>: <code>loan_amount &gt;= var('review_threshold')</code>, null when the amount
+is null. No other column.</li>
+<li><strong>Summary, one row per <code>grade_key</code>:</strong> <code>grade_name</code>, <code>loan_count</code>, <code>measured_count</code> (known
+amounts), <code>missing_amount_count</code>, <code>review_count</code>, <code>total_loan_amount</code>, <code>mean_loan_amount</code>
+and <code>review_share</code> (<code>review_count / measured_count</code>, zero-safe). Every count cast to
+<code>number(38, 0)</code>.</li>
+<li><strong>Tests:</strong> unique and not_null on <code>loan_id</code> and on <code>grade_key</code> in the summary; a
+relationships test from <code>loan_id</code> to <code>stg_financial_services__loan.id</code>; not_null on every
+count. Generic test parameters go under <code>arguments:</code>.</li>
+<li><strong>Reconciliation test:</strong> fact rows = staging rows, <code>sum(loan_count)</code> = fact rows,
+<code>measured_count + missing_amount_count = loan_count</code>, and <code>review_count &lt;= measured_count</code>.</li>
+<li><strong>Not yet:</strong> no descriptions, groups, access or contracts.</li>
+</ul>
+<blockquote class="callout warn">
+<p><strong>Watch out:</strong> keep these model and column names exactly. The semantic view handout, the
+metrics and Module 7 use them.</p>
+</blockquote>
+<blockquote class="callout tip">
+<p><strong>Good to know:</strong> stuck, or the proposal doesn't look right? Ask your instructor before
+you approve.</p>
+</blockquote>
+</li>
+<li>
+<p>Review the proposal: the grain, the <code>ref()</code> calls, no type conversion redone, and no
+personal-data column in the fact. Ask Wizard to fix anything before it edits.</p>
+</li>
+<li>
+<p>Approve only the four files. Decline any other edit and any command.</p>
+</li>
+<li>
+<p>Open <strong>Version control → Changes</strong>: only <code>dbt_project.yml</code> and the four new files appear.</p>
+</li>
 </ol>
 <h3 id="43-build-and-check">4.3 Build and check</h3>
 <div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt ls --select +mart_loan_review_summary --resource-type model --output json --output-keys name schema alias
@@ -506,11 +525,16 @@ Development schema in Studio and into Production when a job runs it.</p>
 </blockquote>
 <p><strong>Checkpoint:</strong> the build passes and you have your aggregate.</p>
 <h3 id="44-stretch-a-customer-risk-mart-optional">4.4 Stretch: a customer risk mart (optional)</h3>
-<p>Finished early? The intermediate layer has more to build on. Ask Wizard, in the same chat:</p>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">Create models/marts/mart_customer_risk_summary.sql on Snowflake: one row per risk_level
-from ref(&#x27;int_customers__latest_assessment&#x27;), with customer_count, avg_credit_score,
-avg_fraud_probability and anomaly_count (customers whose latest assessment is an anomaly).
-Add unique + not_null tests on risk_level. Propose the file before editing.</code></pre></div>
+<p>Finished early? The intermediate layer has more to build on. Start from this, in the same chat:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">Create a customer risk summary mart on Snowflake from int_customers__latest_assessment,
+with tests. Propose first.</code></pre></div>
+<p>Make it more detailed with:</p>
+<ul>
+<li><strong>File:</strong> <code>models/marts/mart_customer_risk_summary.sql</code>, one row per <code>risk_level</code>.</li>
+<li><strong>Columns:</strong> <code>customer_count</code>, <code>avg_credit_score</code>, <code>avg_fraud_probability</code> and
+<code>anomaly_count</code> (customers whose latest assessment is an anomaly).</li>
+<li><strong>Tests:</strong> unique and not_null on <code>risk_level</code>.</li>
+</ul>
 <p>Then <code>dbt build --select mart_customer_risk_summary</code>. The risk-assessment tables are synthetic:
 the numbers show the pattern, not real customers.</p>
 <hr />
@@ -551,14 +575,20 @@ the raw, personal-data layer can't leak into another team's models.</p>
 </li>
 </ol>
 <h3 id="52-contracts-on-the-public-marts">5.2 Contracts on the public marts</h3>
-<p>Ask Wizard (new chat, <strong>Ask for approval</strong> on):</p>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">In models/marts/_lending__models.yml, for fct_loan_observations and
-mart_loan_review_summary: add config: access: public and config: contract: enforced: true,
-config: meta with owner: lending-analytics, domain: lending, contains_pii: false and
-grain. Declare every column with its Snowflake data_type (number, varchar, date, float,
-timestamp_ntz, boolean) matching the SQL exactly. Keep not_null and unique as data tests.
-Add an accepted_values test on loan_status (Fully Paid, Charged Off, Current) with
-severity warn. Edit only this file.</code></pre></div>
+<p>Ask Wizard (new chat, <strong>Ask for approval</strong> on), starting from:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">In models/marts/_lending__models.yml, make fct_loan_observations and
+mart_loan_review_summary public models with an enforced contract. Propose first; edit only
+this file.</code></pre></div>
+<p>Make it more detailed with:</p>
+<ul>
+<li><strong>Access and contract:</strong> <code>config: access: public</code> and <code>config: contract: enforced: true</code>.</li>
+<li><strong>Meta:</strong> <code>config: meta</code> with <code>owner: lending-analytics</code>, <code>domain: lending</code>,
+<code>contains_pii: false</code> and the <code>grain</code>.</li>
+<li><strong>Types:</strong> every column declared with its Snowflake <code>data_type</code> (number, varchar, date,
+float, timestamp_ntz, boolean), matching the SQL exactly.</li>
+<li><strong>Tests:</strong> keep not_null and unique as data tests; add accepted_values on <code>loan_status</code>
+(Fully Paid, Charged Off, Current) with severity warn.</li>
+</ul>
 <p>Approve the edit, then build again:</p>
 <div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt build --select +mart_loan_review_summary</code></pre></div>
 <p>If a type doesn't match, dbt names the column: fix the SQL or the declared type.</p>
@@ -605,22 +635,32 @@ It is the richest context in the dataset, and the riskiest: some borrowers typed
 address or phone number into it. Staging already tags <code>c_desc</code> as <code>pii_class: free_text</code>, so the
 PII gate blocks it from any public model. You publish a cleaned, redacted copy instead. In
 Module 7, Wizard reads it to explain why borrowers borrow.</p>
-<p>Ask Wizard (new chat):</p>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">Create models/marts/fct_loan_narratives.sql ({{ config(materialized=&#x27;table&#x27;) }},
-Snowflake SQL) from ref(&#x27;stg_financial_services__loan&#x27;), one row per loan with a
-non-empty c_desc: loan_id (number), grade_name, loan_status, purpose, issue_month
-(try_to_date of issue_d with format MON-YY), narrative_text, narrative_length and
-was_redacted. narrative_text is c_desc with &quot;Borrower added on mm/dd/yy &gt;&quot; prefixes and
-HTML tags removed, every email address and phone number replaced with [redacted],
-whitespace collapsed and trimmed; drop rows whose text ends up empty. was_redacted is
-true when the original contained an email or phone number. Use character classes such as
-[0-9], not backslash escapes. Add the model to models/marts/_lending__models.yml with
-access public, an enforced contract, meta contains_pii: false and data_kind:
-unstructured_text, a description on every column (narratives are borrower claims, not
-verified facts), unique and not_null on loan_id and a relationships test to
-fct_loan_observations.loan_id. Also create tests/assert_narratives_redacted.sql that
-returns any row whose narrative_text still contains an email address or phone number.
-Edit only these files.</code></pre></div>
+<p>Ask Wizard (new chat), starting from:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">Create a public, redacted model of the borrower narratives (c_desc) from
+stg_financial_services__loan, with a test that proves no email address or phone number is
+left. Propose first.</code></pre></div>
+<p>Make it more detailed with:</p>
+<ul>
+<li><strong>Model:</strong> <code>models/marts/fct_loan_narratives.sql</code>, <code>{{ config(materialized='table') }}</code>,
+Snowflake SQL, one row per loan with a non-empty <code>c_desc</code>.</li>
+<li><strong>Columns:</strong> <code>loan_id</code> (number), <code>grade_name</code>, <code>loan_status</code>, <code>purpose</code>, <code>issue_month</code>
+(<code>try_to_date</code> of <code>issue_d</code> with format <code>MON-YY</code>), <code>narrative_text</code>, <code>narrative_length</code> and
+<code>was_redacted</code>.</li>
+<li><strong>Cleaning:</strong> remove &quot;Borrower added on mm/dd/yy &gt;&quot; prefixes and HTML tags, replace every
+email address and phone number with <code>[redacted]</code>, collapse and trim whitespace, drop rows
+whose text ends up empty. <code>was_redacted</code> is true when the original had an email or phone.
+Use character classes such as <code>[0-9]</code>, not backslash escapes.</li>
+<li><strong>YAML</strong> in <code>models/marts/_lending__models.yml</code>: access public, an enforced contract, meta
+<code>contains_pii: false</code> and <code>data_kind: unstructured_text</code>, a description on every column
+(narratives are borrower claims, not verified facts), unique and not_null on <code>loan_id</code>, and
+a relationships test to <code>fct_loan_observations.loan_id</code>.</li>
+<li><strong>Test:</strong> <code>tests/assert_narratives_redacted.sql</code> returns any row whose <code>narrative_text</code> still
+contains an email address or phone number.</li>
+</ul>
+<blockquote class="callout warn">
+<p><strong>Watch out:</strong> keep the names <code>fct_loan_narratives</code>, <code>narrative_text</code> and <code>was_redacted</code>: the
+checks below, the skills and Module 7 use them.</p>
+</blockquote>
 <p>Approve, then build and check:</p>
 <div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-bash">dbt build --select fct_loan_narratives assert_narratives_redacted assert_no_pii_in_public_models
 dbt show --inline &quot;select count(*) as narratives, count_if(was_redacted) as redacted from {{ ref(&#x27;fct_loan_narratives&#x27;) }}&quot; --limit 1</code></pre></div>
@@ -718,13 +758,18 @@ your baseline:</p>
 third request already meets your Module 5 governance: the public marts hold no personal data
 and <code>AGENTS.md</code> tells Wizard not to look for it. Note whether it tries staging instead.</p>
 <h3 id="62-document-what-the-numbers-mean">6.2 Document what the numbers mean</h3>
-<p>Ask Wizard:</p>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">In models/marts/_lending__models.yml, write a model description and a description on
-every column of both marts. State grain, units (USD, fraction), null handling
-(missing amounts stay null, never zero or false), that loan_amount is the original
-amount at issue and not an outstanding balance, that requires_review is a size review
-at var(&#x27;review_threshold&#x27;) = 15,000 USD and not a credit or lending decision, and that
-the models contain no personal data. Edit only this file.</code></pre></div>
+<p>Ask Wizard, starting from:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">In models/marts/_lending__models.yml, document both marts: a model description and a
+description on every column. Propose first; edit only this file.</code></pre></div>
+<p>Make it more detailed with what the numbers mean:</p>
+<ul>
+<li>The grain of each mart, and the units (USD, interest rate as a fraction).</li>
+<li>Null handling: missing amounts stay null, never zero or false.</li>
+<li><code>loan_amount</code> is the original amount at issue, not an outstanding balance.</li>
+<li><code>requires_review</code> is a size review at <code>var('review_threshold')</code> = 15,000 USD, not a credit
+or lending decision.</li>
+<li>The models contain no personal data.</li>
+</ul>
 <p>Then add the business meaning to <code>AGENTS.md</code> under <strong>Business meaning</strong>:</p>
 <div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-markdown">- `loan_amnt` is the **original loan amount** at issue. It is not an outstanding balance.
 - The review flag (`loan_amnt &gt;= review_threshold`) marks loans for a size review only. It is
@@ -761,17 +806,26 @@ same level as <code>marts:</code>:</p>
       +schema: semantic</code></pre></div>
 </li>
 <li>
-<p>Ask Wizard:</p>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">Add a semantic model to fct_loan_observations in models/marts/_lending__models.yml
-using the latest Semantic Layer spec (semantic_model: enabled: true on the model,
-agg_time_dimension: issue_month, entity and dimension blocks on columns,
-granularity: month on issue_month). loan_id is the primary entity &quot;loan&quot;.
-Dimensions: grade_name, loan_status, purpose, term_months, requires_review
-(categorical) and issue_month (time). Metrics with descriptions and labels:
-loans (count of loan_id), total_loan_amount (sum), average_loan_amount (average),
-review_loans (sum_boolean of requires_review), measured_loans (count of
-loan_amount), review_share (ratio review_loans / measured_loans) and
-average_interest_rate (average). Edit only this file.</code></pre></div>
+<p>Ask Wizard, starting from:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-text">Add a semantic model and governed metrics to fct_loan_observations in
+models/marts/_lending__models.yml. Propose first; edit only this file.</code></pre></div>
+<p>Make it more detailed with:</p>
+<ul>
+<li><strong>Spec:</strong> the latest Semantic Layer spec: <code>semantic_model: enabled: true</code> on the model,
+<code>agg_time_dimension: issue_month</code>, entity and dimension blocks on the columns,
+<code>granularity: month</code> on <code>issue_month</code>.</li>
+<li><strong>Entity:</strong> <code>loan_id</code> is the primary entity <code>loan</code>.</li>
+<li><strong>Dimensions:</strong> <code>grade_name</code>, <code>loan_status</code>, <code>purpose</code>, <code>term_months</code>, <code>requires_review</code>
+(categorical) and <code>issue_month</code> (time).</li>
+<li><strong>Metrics, with descriptions and labels:</strong> <code>loans</code> (count of <code>loan_id</code>),
+<code>total_loan_amount</code> (sum), <code>average_loan_amount</code> (average), <code>review_loans</code> (sum_boolean of
+<code>requires_review</code>), <code>measured_loans</code> (count of <code>loan_amount</code>), <code>review_share</code> (ratio
+<code>review_loans / measured_loans</code>) and <code>average_interest_rate</code> (average).</li>
+</ul>
+<blockquote class="callout warn">
+<p><strong>Watch out:</strong> keep the entity and metric names exactly: <code>dbt sl query</code> below and Module 7
+use them, and the entity <code>loan</code> is what gives <code>loan__grade_name</code>.</p>
+</blockquote>
 </li>
 <li>
 <p>Build the time spine, then validate and query:</p>
@@ -1497,50 +1551,70 @@ su cuenta, dos marts podrían no coincidir sobre el mismo préstamo.</p>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Requisitos de los modelos</strong> (los pegas en Wizard):</p>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">fct_loan_observations: one row per loan_id from ref(&#x27;int_loans__normalized&#x27;), where the
-types are already clean. Columns, in this order: loan_id, grade_key, grade_name,
-loan_status, purpose, term_months, issue_month, loan_amount, interest_rate, synced_at,
-then requires_review: loan_amount &gt;= var(&#x27;review_threshold&#x27;); null when loan_amount is null.
-Select no other column.
-
-mart_loan_review_summary: one row per grade_key from fct_loan_observations with
-grade_name, loan_count, measured_count (known amounts), missing_amount_count,
-review_count, total_loan_amount, mean_loan_amount and review_share
-(review_count / measured_count, zero-safe).
-Cast every count to number(38, 0).
-
-Tests: unique + not_null on loan_id and on grade_key in the summary; a relationships
-test from loan_id to stg_financial_services__loan.id; not_null on every summary count.
-Singular test tests/assert_loan_reconciliation.sql: fact rows = staging rows,
-sum(loan_count) = fact rows, measured_count + missing_amount_count = loan_count,
-and review_count &lt;= measured_count.</code></pre></div>
-<p>Los prompts van en inglés para que coincidan con las respuestas esperadas.</p>
 <h3 id="42-pideselo-a-dbt-wizard-es">4.2 Pídeselo a dbt Wizard</h3>
+<p>Los prompts van en inglés para que coincidan con las respuestas esperadas.</p>
 <ol>
-<li>Abre <strong>dbt Wizard</strong> en Studio y deja <strong>Ask for approval</strong> activado.</li>
-<li>Empieza un chat nuevo. Pega los requisitos de los modelos y después este prompt:</li>
-</ol>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">Read AGENTS.md, dbt_project.yml, the staging models and the intermediate models first.
-Create only these four files:
-models/marts/fct_loan_observations.sql
-models/marts/mart_loan_review_summary.sql
-models/marts/_lending__models.yml
-tests/assert_loan_reconciliation.sql
-
-Both marts run on Snowflake: start each with {{ config(materialized=&#x27;table&#x27;) }} and
-write Snowflake SQL with ref(). Build on int_loans__normalized: never read the seed or
-redo its type conversions. Nest generic test parameters under arguments:.
-Follow the model requirements above exactly. Do not add descriptions, groups, access or
-contracts yet. Propose the files and explain the logic before editing. Do not run
-commands, change settings, commit or push, and never ask for credentials or tokens.</code></pre></div>
-<ol start="3">
-<li>Revisa la propuesta: el grano, las llamadas a <code>ref()</code>, que no se repita ninguna conversión de
+<li>
+<p>Abre <strong>dbt Wizard</strong> en Studio y deja <strong>Ask for approval</strong> activado.</p>
+</li>
+<li>
+<p>Empieza un chat nuevo. Parte de este prompt inicial:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">Read AGENTS.md, dbt_project.yml and the intermediate models. Create a fact model with one
+row per loan and a summary mart with one row per grade, with tests.
+Propose the files before editing. Edit only the files you name. Don&#x27;t run commands, commit
+or ask for credentials.</code></pre></div>
+<blockquote class="callout why">
+<p><strong>Por qué:</strong> la última línea es el hábito para todos los prompts de hoy: Wizard propone, tú
+revisas, y no toca nada más. Los prompts siguientes lo abrevian como &quot;Propose first&quot;.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Hazlo más detallado.</strong> Un prompt genérico da un resultado genérico. Antes de enviarlo,
+amplíalo con tus propias palabras (en inglés) con:</p>
+<ul>
+<li><strong>Archivos:</strong> <code>models/marts/fct_loan_observations.sql</code>, <code>models/marts/mart_loan_review_summary.sql</code>,
+<code>models/marts/_lending__models.yml</code> y <code>tests/assert_loan_reconciliation.sql</code>.</li>
+<li><strong>Origen:</strong> construye sobre <code>ref('int_loans__normalized')</code>. Sus tipos ya están limpios, así
+que no se repite ninguna conversión, y no se selecciona ninguna columna de datos personales.</li>
+<li><strong>Build:</strong> cada mart empieza con <code>{{ config(materialized='table') }}</code>, en SQL de Snowflake,
+solo con <code>ref()</code>.</li>
+<li><strong>Columnas de la tabla de hechos, en este orden:</strong> <code>loan_id</code>, <code>grade_key</code>, <code>grade_name</code>,
+<code>loan_status</code>, <code>purpose</code>, <code>term_months</code>, <code>issue_month</code>, <code>loan_amount</code>, <code>interest_rate</code>,
+<code>synced_at</code> y después <code>requires_review</code>: <code>loan_amount &gt;= var('review_threshold')</code>, null
+cuando el importe es null. Ninguna otra columna.</li>
+<li><strong>Resumen, una fila por <code>grade_key</code>:</strong> <code>grade_name</code>, <code>loan_count</code>, <code>measured_count</code>
+(importes conocidos), <code>missing_amount_count</code>, <code>review_count</code>, <code>total_loan_amount</code>,
+<code>mean_loan_amount</code> y <code>review_share</code> (<code>review_count / measured_count</code>, sin dividir por cero).
+Cada recuento convertido a <code>number(38, 0)</code>.</li>
+<li><strong>Tests:</strong> unique y not_null en <code>loan_id</code> y en <code>grade_key</code> del resumen; un test
+relationships de <code>loan_id</code> a <code>stg_financial_services__loan.id</code>; not_null en cada recuento.
+Los parámetros de los tests genéricos van bajo <code>arguments:</code>.</li>
+<li><strong>Test de conciliación:</strong> filas de hechos = filas de staging, <code>sum(loan_count)</code> = filas de
+hechos, <code>measured_count + missing_amount_count = loan_count</code> y
+<code>review_count &lt;= measured_count</code>.</li>
+<li><strong>Todavía no:</strong> ni descripciones, ni grupos, ni access, ni contratos.</li>
+</ul>
+<blockquote class="callout warn">
+<p><strong>Cuidado:</strong> mantén exactamente estos nombres de modelos y columnas. El handout de la vista
+semántica, las métricas y el Módulo 7 los usan.</p>
+</blockquote>
+<blockquote class="callout tip">
+<p><strong>Conviene saber:</strong> ¿te atascas o la propuesta no te convence? Pregunta al instructor antes
+de aprobar.</p>
+</blockquote>
+</li>
+<li>
+<p>Revisa la propuesta: el grano, las llamadas a <code>ref()</code>, que no se repita ninguna conversión de
 tipos y que no haya ninguna columna de datos personales en la tabla de hechos. Pide a Wizard que
-corrija lo que haga falta antes de editar.</li>
-<li>Aprueba solo los cuatro archivos. Rechaza cualquier otra edición y cualquier comando.</li>
-<li>Abre <strong>Version control → Changes</strong>: solo aparecen <code>dbt_project.yml</code> y los cuatro archivos
-nuevos.</li>
+corrija lo que haga falta antes de editar.</p>
+</li>
+<li>
+<p>Aprueba solo los cuatro archivos. Rechaza cualquier otra edición y cualquier comando.</p>
+</li>
+<li>
+<p>Abre <strong>Version control → Changes</strong>: solo aparecen <code>dbt_project.yml</code> y los cuatro archivos
+nuevos.</p>
+</li>
 </ol>
 <h3 id="43-haz-el-build-y-comprueba-es">4.3 Haz el build y comprueba</h3>
 <div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt ls --select +mart_loan_review_summary --resource-type model --output json --output-keys name schema alias
@@ -1559,11 +1633,16 @@ Development en Studio y en Production cuando lo ejecuta un job.</p>
 </blockquote>
 <p><strong>Punto de control:</strong> el build pasa y tienes tu agregado.</p>
 <h3 id="44-para-ir-mas-alla-un-mart-de-riesgo-de-clientes-opcional-es">4.4 Para ir más allá: un mart de riesgo de clientes (opcional)</h3>
-<p>¿Has terminado antes? La capa intermedia da para más. Pídeselo a Wizard, en el mismo chat:</p>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">Create models/marts/mart_customer_risk_summary.sql on Snowflake: one row per risk_level
-from ref(&#x27;int_customers__latest_assessment&#x27;), with customer_count, avg_credit_score,
-avg_fraud_probability and anomaly_count (customers whose latest assessment is an anomaly).
-Add unique + not_null tests on risk_level. Propose the file before editing.</code></pre></div>
+<p>¿Has terminado antes? La capa intermedia da para más. Parte de esto, en el mismo chat:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">Create a customer risk summary mart on Snowflake from int_customers__latest_assessment,
+with tests. Propose first.</code></pre></div>
+<p>Hazlo más detallado con:</p>
+<ul>
+<li><strong>Archivo:</strong> <code>models/marts/mart_customer_risk_summary.sql</code>, una fila por <code>risk_level</code>.</li>
+<li><strong>Columnas:</strong> <code>customer_count</code>, <code>avg_credit_score</code>, <code>avg_fraud_probability</code> y
+<code>anomaly_count</code> (clientes cuya última evaluación es una anomalía).</li>
+<li><strong>Tests:</strong> unique y not_null en <code>risk_level</code>.</li>
+</ul>
 <p>Después, <code>dbt build --select mart_customer_risk_summary</code>. Las tablas de evaluación de riesgo son
 sintéticas: las cifras muestran el patrón, no clientes reales.</p>
 <hr />
@@ -1605,14 +1684,20 @@ así que la capa en bruto con datos personales no puede colarse en los modelos d
 </li>
 </ol>
 <h3 id="52-contratos-en-los-marts-publicos-es">5.2 Contratos en los marts públicos</h3>
-<p>Pídeselo a Wizard (chat nuevo, <strong>Ask for approval</strong> activado):</p>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">In models/marts/_lending__models.yml, for fct_loan_observations and
-mart_loan_review_summary: add config: access: public and config: contract: enforced: true,
-config: meta with owner: lending-analytics, domain: lending, contains_pii: false and
-grain. Declare every column with its Snowflake data_type (number, varchar, date, float,
-timestamp_ntz, boolean) matching the SQL exactly. Keep not_null and unique as data tests.
-Add an accepted_values test on loan_status (Fully Paid, Charged Off, Current) with
-severity warn. Edit only this file.</code></pre></div>
+<p>Pídeselo a Wizard (chat nuevo, <strong>Ask for approval</strong> activado), partiendo de:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">In models/marts/_lending__models.yml, make fct_loan_observations and
+mart_loan_review_summary public models with an enforced contract. Propose first; edit only
+this file.</code></pre></div>
+<p>Hazlo más detallado con:</p>
+<ul>
+<li><strong>Acceso y contrato:</strong> <code>config: access: public</code> y <code>config: contract: enforced: true</code>.</li>
+<li><strong>Meta:</strong> <code>config: meta</code> con <code>owner: lending-analytics</code>, <code>domain: lending</code>,
+<code>contains_pii: false</code> y el <code>grain</code>.</li>
+<li><strong>Tipos:</strong> cada columna declarada con su <code>data_type</code> de Snowflake (number, varchar, date,
+float, timestamp_ntz, boolean), igual que en el SQL.</li>
+<li><strong>Tests:</strong> mantén not_null y unique como data tests; añade accepted_values en <code>loan_status</code>
+(Fully Paid, Charged Off, Current) con severity warn.</li>
+</ul>
 <p>Aprueba la edición y vuelve a construir:</p>
 <div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt build --select +mart_loan_review_summary</code></pre></div>
 <p>Si un tipo no coincide, dbt te dice qué columna es: corrige el SQL o el tipo declarado.</p>
@@ -1659,22 +1744,32 @@ escribieron ahí su correo o su teléfono. Staging ya etiqueta <code>c_desc</cod
 así que la barrera de PII la bloquea en cualquier modelo público. En su lugar publicas una copia
 limpia y enmascarada. En el Módulo 7, Wizard la lee para explicar por qué piden dinero los
 prestatarios.</p>
-<p>Pídeselo a Wizard (chat nuevo):</p>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">Create models/marts/fct_loan_narratives.sql ({{ config(materialized=&#x27;table&#x27;) }},
-Snowflake SQL) from ref(&#x27;stg_financial_services__loan&#x27;), one row per loan with a
-non-empty c_desc: loan_id (number), grade_name, loan_status, purpose, issue_month
-(try_to_date of issue_d with format MON-YY), narrative_text, narrative_length and
-was_redacted. narrative_text is c_desc with &quot;Borrower added on mm/dd/yy &gt;&quot; prefixes and
-HTML tags removed, every email address and phone number replaced with [redacted],
-whitespace collapsed and trimmed; drop rows whose text ends up empty. was_redacted is
-true when the original contained an email or phone number. Use character classes such as
-[0-9], not backslash escapes. Add the model to models/marts/_lending__models.yml with
-access public, an enforced contract, meta contains_pii: false and data_kind:
-unstructured_text, a description on every column (narratives are borrower claims, not
-verified facts), unique and not_null on loan_id and a relationships test to
-fct_loan_observations.loan_id. Also create tests/assert_narratives_redacted.sql that
-returns any row whose narrative_text still contains an email address or phone number.
-Edit only these files.</code></pre></div>
+<p>Pídeselo a Wizard (chat nuevo), partiendo de:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">Create a public, redacted model of the borrower narratives (c_desc) from
+stg_financial_services__loan, with a test that proves no email address or phone number is
+left. Propose first.</code></pre></div>
+<p>Hazlo más detallado con:</p>
+<ul>
+<li><strong>Modelo:</strong> <code>models/marts/fct_loan_narratives.sql</code>, <code>{{ config(materialized='table') }}</code>,
+SQL de Snowflake, una fila por préstamo con un <code>c_desc</code> no vacío.</li>
+<li><strong>Columnas:</strong> <code>loan_id</code> (number), <code>grade_name</code>, <code>loan_status</code>, <code>purpose</code>, <code>issue_month</code>
+(<code>try_to_date</code> de <code>issue_d</code> con formato <code>MON-YY</code>), <code>narrative_text</code>, <code>narrative_length</code> y
+<code>was_redacted</code>.</li>
+<li><strong>Limpieza:</strong> quita los prefijos &quot;Borrower added on mm/dd/yy &gt;&quot; y las etiquetas HTML,
+sustituye cada correo y cada teléfono por <code>[redacted]</code>, compacta y recorta los espacios, y
+descarta las filas cuyo texto queda vacío. <code>was_redacted</code> es true cuando el original tenía un
+correo o un teléfono. Usa clases de caracteres como <code>[0-9]</code>, no escapes con barra invertida.</li>
+<li><strong>YAML</strong> en <code>models/marts/_lending__models.yml</code>: access public, un contrato enforced, meta
+<code>contains_pii: false</code> y <code>data_kind: unstructured_text</code>, una descripción en cada columna (las
+narrativas son afirmaciones de los prestatarios, no hechos verificados), unique y not_null en
+<code>loan_id</code> y un test relationships a <code>fct_loan_observations.loan_id</code>.</li>
+<li><strong>Test:</strong> <code>tests/assert_narratives_redacted.sql</code> devuelve cualquier fila cuyo
+<code>narrative_text</code> todavía contenga un correo o un teléfono.</li>
+</ul>
+<blockquote class="callout warn">
+<p><strong>Cuidado:</strong> mantén los nombres <code>fct_loan_narratives</code>, <code>narrative_text</code> y <code>was_redacted</code>: las
+comprobaciones de abajo, las skills y el Módulo 7 los usan.</p>
+</blockquote>
 <p>Aprueba y después haz el build y comprueba:</p>
 <div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-bash">dbt build --select fct_loan_narratives assert_narratives_redacted assert_no_pii_in_public_models
 dbt show --inline &quot;select count(*) as narratives, count_if(was_redacted) as redacted from {{ ref(&#x27;fct_loan_narratives&#x27;) }}&quot; --limit 1</code></pre></div>
@@ -1776,13 +1871,18 @@ tercera petición ya choca con tu gobierno del Módulo 5: los marts públicos no
 personales y <code>AGENTS.md</code> le dice a Wizard que no los busque. Fíjate en si intenta buscar en
 staging.</p>
 <h3 id="62-documenta-que-significan-los-numeros-es">6.2 Documenta qué significan los números</h3>
-<p>Pídeselo a Wizard:</p>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">In models/marts/_lending__models.yml, write a model description and a description on
-every column of both marts. State grain, units (USD, fraction), null handling
-(missing amounts stay null, never zero or false), that loan_amount is the original
-amount at issue and not an outstanding balance, that requires_review is a size review
-at var(&#x27;review_threshold&#x27;) = 15,000 USD and not a credit or lending decision, and that
-the models contain no personal data. Edit only this file.</code></pre></div>
+<p>Pídeselo a Wizard, partiendo de:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">In models/marts/_lending__models.yml, document both marts: a model description and a
+description on every column. Propose first; edit only this file.</code></pre></div>
+<p>Hazlo más detallado con lo que significan los números:</p>
+<ul>
+<li>El grano de cada mart y las unidades (USD, tipo de interés como fracción).</li>
+<li>El tratamiento de los nulos: los importes que faltan siguen siendo null, nunca cero ni false.</li>
+<li><code>loan_amount</code> es el importe original en la emisión, no un saldo pendiente.</li>
+<li><code>requires_review</code> es una revisión por tamaño con <code>var('review_threshold')</code> = 15.000 USD, no
+una decisión de crédito ni de préstamo.</li>
+<li>Los modelos no contienen datos personales.</li>
+</ul>
 <p>Después añade el significado de negocio a <code>AGENTS.md</code>, en <strong>Business meaning</strong>:</p>
 <div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-markdown">- `loan_amnt` is the **original loan amount** at issue. It is not an outstanding balance.
 - The review flag (`loan_amnt &gt;= review_threshold`) marks loans for a size review only. It is
@@ -1819,17 +1919,26 @@ nivel que <code>marts:</code>:</p>
       +schema: semantic</code></pre></div>
 </li>
 <li>
-<p>Pídeselo a Wizard:</p>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">Add a semantic model to fct_loan_observations in models/marts/_lending__models.yml
-using the latest Semantic Layer spec (semantic_model: enabled: true on the model,
-agg_time_dimension: issue_month, entity and dimension blocks on columns,
-granularity: month on issue_month). loan_id is the primary entity &quot;loan&quot;.
-Dimensions: grade_name, loan_status, purpose, term_months, requires_review
-(categorical) and issue_month (time). Metrics with descriptions and labels:
-loans (count of loan_id), total_loan_amount (sum), average_loan_amount (average),
-review_loans (sum_boolean of requires_review), measured_loans (count of
-loan_amount), review_share (ratio review_loans / measured_loans) and
-average_interest_rate (average). Edit only this file.</code></pre></div>
+<p>Pídeselo a Wizard, partiendo de:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-text">Add a semantic model and governed metrics to fct_loan_observations in
+models/marts/_lending__models.yml. Propose first; edit only this file.</code></pre></div>
+<p>Hazlo más detallado con:</p>
+<ul>
+<li><strong>Especificación:</strong> la última especificación de la Semantic Layer:
+<code>semantic_model: enabled: true</code> en el modelo, <code>agg_time_dimension: issue_month</code>, bloques
+entity y dimension en las columnas, <code>granularity: month</code> en <code>issue_month</code>.</li>
+<li><strong>Entidad:</strong> <code>loan_id</code> es la entidad primaria <code>loan</code>.</li>
+<li><strong>Dimensiones:</strong> <code>grade_name</code>, <code>loan_status</code>, <code>purpose</code>, <code>term_months</code>, <code>requires_review</code>
+(categóricas) e <code>issue_month</code> (tiempo).</li>
+<li><strong>Métricas, con descripciones y etiquetas:</strong> <code>loans</code> (recuento de <code>loan_id</code>),
+<code>total_loan_amount</code> (suma), <code>average_loan_amount</code> (media), <code>review_loans</code> (sum_boolean de
+<code>requires_review</code>), <code>measured_loans</code> (recuento de <code>loan_amount</code>), <code>review_share</code> (ratio
+<code>review_loans / measured_loans</code>) y <code>average_interest_rate</code> (media).</li>
+</ul>
+<blockquote class="callout warn">
+<p><strong>Cuidado:</strong> mantén exactamente los nombres de la entidad y de las métricas: <code>dbt sl query</code>
+de abajo y el Módulo 7 los usan, y la entidad <code>loan</code> es la que da <code>loan__grade_name</code>.</p>
+</blockquote>
 </li>
 <li>
 <p>Haz el build de la time spine y después valida y consulta:</p>
