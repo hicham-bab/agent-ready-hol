@@ -528,7 +528,7 @@ the numbers show the pattern, not real customers.</p>
     description: &quot;Owns the Financial Services loan data, from staging to the governed marts and metrics.&quot;</code></pre></div>
 </li>
 <li>
-<p>In <code>dbt_project.yml</code>, put every model in the group and make staging private:</p>
+<p>In <code>dbt_project.yml</code>, put every model in the group and make staging and intermediate private:</p>
 <div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-yaml">models:
   financial_services_agent_ready:
     +group: lending
@@ -536,10 +536,18 @@ the numbers show the pattern, not real customers.</p>
       +materialized: table
       +schema: staging
       +access: private
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+      +access: private
     marts:
       +materialized: table</code></pre></div>
-<p><code>private</code> means only models in the <code>lending</code> group may <code>ref()</code> staging, so the raw,
-personal-data layer can't leak into another team's models.</p>
+<blockquote class="callout warn">
+<p><strong>Watch out:</strong> replace the whole <code>models:</code> block with this one. Keep the <code>intermediate</code>
+lines: without them your intermediate models lose their schema and their access level.</p>
+</blockquote>
+<p><code>private</code> means only models in the <code>lending</code> group may <code>ref()</code> staging and intermediate, so
+the raw, personal-data layer can't leak into another team's models.</p>
 </li>
 </ol>
 <h3 id="52-contracts-on-the-public-marts">5.2 Contracts on the public marts</h3>
@@ -746,7 +754,11 @@ from table(generator(rowcount =&gt; 9132))</code></pre></div>
       - name: date_day
         description: &quot;Calendar day.&quot;
         granularity: day</code></pre></div>
-<p>Add <code>semantic: {+materialized: table}</code> under your project in <code>dbt_project.yml</code>.</p>
+<p>In <code>dbt_project.yml</code>, add the <code>semantic</code> folder at the end of the <code>models:</code> block, at the
+same level as <code>marts:</code>:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-yaml">    semantic:
+      +materialized: table
+      +schema: semantic</code></pre></div>
 </li>
 <li>
 <p>Ask Wizard:</p>
@@ -789,10 +801,8 @@ It starts with:</p>
 <code>count_if(loans.requires_review) / nullif(count(loans.loan_amount_usd), 0)</code>.</p>
 </li>
 <li>
-<p>In <code>dbt_project.yml</code>, give the semantic folder its own schema:</p>
-<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-yaml">    semantic:
-      +materialized: table
-      +schema: semantic</code></pre></div>
+<p>Nothing to change in <code>dbt_project.yml</code>: the <code>semantic</code> folder you added in 6.3 already has
+its own schema. Don't add a second <code>semantic:</code> block, YAML rejects duplicate keys.</p>
 </li>
 <li>
 <p>Build it, then query it with dbt:</p>
@@ -1572,7 +1582,7 @@ agente.</p>
     description: &quot;Owns the Financial Services loan data, from staging to the governed marts and metrics.&quot;</code></pre></div>
 </li>
 <li>
-<p>En <code>dbt_project.yml</code>, mete todos los modelos en el grupo y haz que staging sea privado:</p>
+<p>En <code>dbt_project.yml</code>, mete todos los modelos en el grupo y haz que staging e intermediate sean privados:</p>
 <div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-yaml">models:
   financial_services_agent_ready:
     +group: lending
@@ -1580,9 +1590,17 @@ agente.</p>
       +materialized: table
       +schema: staging
       +access: private
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+      +access: private
     marts:
       +materialized: table</code></pre></div>
-<p><code>private</code> significa que solo los modelos del grupo <code>lending</code> pueden hacer <code>ref()</code> a staging,
+<blockquote class="callout warn">
+<p><strong>Cuidado:</strong> sustituye todo el bloque <code>models:</code> por este. Mantén las líneas de
+<code>intermediate</code>: sin ellas tus modelos intermediate pierden su esquema y su nivel de acceso.</p>
+</blockquote>
+<p><code>private</code> significa que solo los modelos del grupo <code>lending</code> pueden hacer <code>ref()</code> a staging e intermediate,
 así que la capa en bruto con datos personales no puede colarse en los modelos de otro equipo.</p>
 </li>
 </ol>
@@ -1794,7 +1812,11 @@ from table(generator(rowcount =&gt; 9132))</code></pre></div>
       - name: date_day
         description: &quot;Calendar day.&quot;
         granularity: day</code></pre></div>
-<p>Añade <code>semantic: {+materialized: table}</code> dentro de tu proyecto en <code>dbt_project.yml</code>.</p>
+<p>En <code>dbt_project.yml</code>, añade la carpeta <code>semantic</code> al final del bloque <code>models:</code>, al mismo
+nivel que <code>marts:</code>:</p>
+<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-yaml">    semantic:
+      +materialized: table
+      +schema: semantic</code></pre></div>
 </li>
 <li>
 <p>Pídeselo a Wizard:</p>
@@ -1836,10 +1858,9 @@ paquete ya está en <code>packages.yml</code>.</p>
 <code>count_if(loans.requires_review) / nullif(count(loans.loan_amount_usd), 0)</code>.</p>
 </li>
 <li>
-<p>En <code>dbt_project.yml</code>, dale a la carpeta semantic su propio esquema:</p>
-<div class="code"><button type="button" class="copy">Copiar</button><pre><code class="language-yaml">    semantic:
-      +materialized: table
-      +schema: semantic</code></pre></div>
+<p>No hay nada que cambiar en <code>dbt_project.yml</code>: la carpeta <code>semantic</code> que añadiste en 6.3 ya
+tiene su propio esquema. No añadas un segundo bloque <code>semantic:</code>, YAML rechaza las claves
+duplicadas.</p>
 </li>
 <li>
 <p>Haz el build y consúltala con dbt:</p>
