@@ -11,5 +11,6 @@ Snowflake, dbt Wizard, the dbt Semantic Layer and a Snowflake semantic view.
 
 All three pages are bilingual (English and Spanish): use the EN/ES toggle, or add `?lang=es` to any link.
 
-Attendees work in one shared dbt project, already connected to Snowflake, each on their own branch
-and Development schema. Access is given by the instructor.
+Each attendee generates their own dbt account at workshops.us1.dbt.com/workshop, already connected
+to Snowflake and to the shared lab repository (dbt-labs/agent-ready-financial-services-lab). They
+work on their own branch and Development schema, and create their own Production job.

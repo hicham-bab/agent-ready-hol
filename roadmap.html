@@ -256,22 +256,22 @@ html[lang="es"] .en, html:not([lang="es"]) .es { display: none !important; }
   <section class="prep" id="before">
     <div>
       <div class="eyebrow"><span class="en">Before you start</span><span class="es">Antes de empezar</span></div>
-      <h2><span class="en">Bring a laptop and your dbt invitation</span><span class="es">Trae un portátil y tu invitación de dbt</span></h2>
+      <h2><span class="en">Bring a laptop with Chrome</span><span class="es">Trae un portátil con Chrome</span></h2>
     </div>
-    <p class="note en">Everyone works in one shared dbt project, already connected to Snowflake. You work on your own branch and build into your own Development schema, so nobody overwrites anybody. You never sign in to Snowflake: every check is a dbt command.</p>
-    <p class="note es">Todos trabajáis en un único proyecto dbt compartido, ya conectado a Snowflake. Trabajas en tu propia rama y construyes en tu propio esquema de Development, así que nadie sobrescribe a nadie. No entras nunca en Snowflake: todas las comprobaciones son comandos de dbt.</p>
+    <p class="note en">You generate your own dbt account, already connected to Snowflake and to the lab's shared Git repository. You work on your own branch and build into your own Development schema, so nobody overwrites anybody. You never sign in to Snowflake: every check is a dbt command.</p>
+    <p class="note es">Generas tu propia cuenta de dbt, ya conectada a Snowflake y al repositorio Git compartido del laboratorio. Trabajas en tu propia rama y construyes en tu propio esquema de Development, así que nadie sobrescribe a nadie. No entras nunca en Snowflake: todas las comprobaciones son comandos de dbt.</p>
     <div class="cred-grid">
       <div class="cred"><h3><i class="dot" style="background:var(--t-dbt)"></i><span class="en">dbt platform</span><span class="es">Plataforma dbt</span></h3>
-        <p class="en">Accept the invitation email, then open <b>the project your instructor names</b>. Your Development credentials are already set.</p>
-        <p class="es">Acepta el correo de invitación y abre <b>el proyecto que indique tu instructor</b>. Tus credenciales de Development ya están configuradas.</p></div>
+        <p class="en">In an incognito window, go to <b>workshops.us1.dbt.com/workshop</b>, select <b>Fivetran+dbt x Civica Lab</b>, passcode <b>OpenData2026</b>. Screenshot the login pop-up.</p>
+        <p class="es">En una ventana de incógnito, ve a <b>workshops.us1.dbt.com/workshop</b>, selecciona <b>Fivetran+dbt x Civica Lab</b>, código <b>OpenData2026</b>. Haz una captura de la ventana con el acceso.</p></div>
       <div class="cred"><h3><i class="dot" style="background:var(--t-dbt)"></i><span class="en">Your branch</span><span class="es">Tu rama</span></h3>
         <p class="en">In Studio, <b>Create branch</b> named <b><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></b>, for example <b>hicham_babahmed</b>.</p>
         <p class="es">En Studio, <b>Create branch</b> con el nombre <b><mark class="ph">&lt;firstname&gt;</mark>_<mark class="ph">&lt;lastname&gt;</mark></b>, por ejemplo <b>hicham_babahmed</b>.</p></div>
       <div class="cred"><h3><i class="dot" style="background:var(--t-ws)"></i>dbt Wizard</h3>
-        <p class="en">Wizard builds the marts with you in Module 4 and answers the business in Module 7. Keep <b>Ask for approval</b> on.</p>
-        <p class="es">Wizard construye los marts contigo en el Módulo 4 y responde al negocio en el Módulo 7. Deja <b>Ask for approval</b> activado.</p></div>
+        <p class="en">Wizard builds the marts with you in Module 4 and answers the business in Module 7. Click <b>Start state trial</b> if asked, and keep <b>Ask for approval</b> on.</p>
+        <p class="es">Wizard construye los marts contigo en el Módulo 4 y responde al negocio en el Módulo 7. Pulsa <b>Start state trial</b> si te lo pide, y deja <b>Ask for approval</b> activado.</p></div>
     </div>
-    <p class="rule en"><b>One rule for the day:</b> your credentials are set for you. Never edit them, and never paste a password or a token into a file, a commit, a chat or a prompt.</p>
+    <p class="rule en"><b>One rule for the day:</b> your credentials are already set. Never edit them, and never paste a password or a token into a file, a commit, a chat or a prompt.</p>
     <p class="rule es"><b>Una regla para todo el día:</b> tus credenciales ya están configuradas. No las edites nunca, y no pegues nunca una contraseña ni un token en un archivo, un commit, un chat ni un prompt.</p>
   </section>
 
@@ -339,10 +339,10 @@ const QNOTE = ["", "Las preguntas y los prompts van en inglés para que coincida
 // Click-path labels are the on-screen UI labels and stay in English on purpose.
 const MODULES = [
   {
-    id: "module-0", n: "0", min: 10, tool: "dbt", tools: ["dbt"],
+    id: "module-0", n: "0", min: 15, tool: "dbt", tools: ["dbt"],
     title: ["Access", "Acceso"], short: ["Access", "Acceso"],
-    goal: ["Open the shared lab project, check the credentials already set for you and create your own branch.",
-           "Abre el proyecto compartido del laboratorio, comprueba las credenciales que ya tienes configuradas y crea tu propia rama."],
+    goal: ["Generate your own dbt account, turn on dbt Wizard, check the credentials already set for you and create your own branch.",
+           "Genera tu propia cuenta de dbt, activa dbt Wizard, comprueba las credenciales que ya tienes configuradas y crea tu propia rama."],
     steps: [
       { app: "dbt", path: [["Your names", "Tus nombres"], "<firstname>_<lastname>"],
         do: ["Every value in <angle brackets>, highlighted in yellow, is a placeholder: replace it, brackets included, with your own value before you run anything. Your names are your first and last name in lowercase, no spaces, no accents, with an underscore in between (Ana Muñoz becomes ana_munoz).",
@@ -356,22 +356,35 @@ const MODULES = [
                  ["dbt_<firstname>_<lastname>_semantic", "dbt_hicham_babahmed_semantic"]],
         tip: ["The schema names must be right, because everyone builds in the same Snowflake database. Your real Development schema is the one in your credentials: if it differs from dbt_<firstname>_<lastname>, use it wherever this map says dbt_<firstname>_<lastname>. If a model lands in the wrong schema or dbt can't find a table, don't change your credentials: ask dbt Wizard to check dbt_project.yml against the output of dbt ls, and tell your instructor if your credentials themselves look wrong.",
               "Los nombres de los esquemas tienen que ser correctos, porque todos construís en la misma base de datos de Snowflake. Tu esquema de Development real es el de tus credenciales: si es distinto de dbt_<firstname>_<lastname>, úsalo allí donde este mapa diga dbt_<firstname>_<lastname>. Si un modelo acaba en el esquema equivocado o dbt no encuentra una tabla, no cambies tus credenciales: pide a dbt Wizard que compare dbt_project.yml con la salida de dbt ls, y avisa a tu instructor si son tus credenciales las que parecen incorrectas."] },
-      { app: "dbt", path: [["Invitation email", "Correo de invitación"], "Accept"],
-        do: ["Accept the dbt platform invitation and sign in.", "Acepta la invitación de la plataforma dbt e inicia sesión."] },
-      { app: "dbt", path: [["The project your instructor names", "El proyecto que indique tu instructor"]],
-        do: ["Open the lab project. Everyone in the room uses this same project.", "Abre el proyecto del laboratorio. Todas las personas de la sala usan este mismo proyecto."],
-        why: ["One project, one Snowflake connection and one set of models for everyone. What keeps you apart is your branch (your code) and your Development schema (your tables).",
-              "Un proyecto, una conexión a Snowflake y un conjunto de modelos para todos. Lo que os separa es tu rama (tu código) y tu esquema de Development (tus tablas)."] },
+      { app: "dbt", path: [["Incognito window", "Ventana de incógnito"], "workshops.us1.dbt.com/workshop"],
+        do: ["In an incognito (private) Chrome window, go to workshops.us1.dbt.com/workshop and enter your information. In the drop-down menu, select Fivetran+dbt x Civica Lab, then enter the passcode:",
+             "En una ventana de incógnito (privada) de Chrome, ve a workshops.us1.dbt.com/workshop e introduce tus datos. En el menú desplegable, selecciona Fivetran+dbt x Civica Lab y después introduce el código de acceso:"],
+        code: "OpenData2026",
+        why: ["Each attendee gets a dbt account of their own, already connected to Snowflake and to the lab repository, so nobody waits for an invitation and nobody shares a login.",
+              "Cada asistente tiene su propia cuenta de dbt, ya conectada a Snowflake y al repositorio del laboratorio, así que nadie espera una invitación y nadie comparte un acceso."] },
+      { app: "dbt", path: [["Login pop-up", "Ventana con el acceso"], ["Screenshot", "Captura"]],
+        do: ["A pop-up shows an email address and a password. Take a screenshot of it, then sign in to the dbt platform with them, in the same incognito window.",
+             "Aparece una ventana con una dirección de correo y una contraseña. Haz una captura de pantalla y después inicia sesión en la plataforma dbt con ellas, en la misma ventana de incógnito."],
+        warn: ["The screenshot is your only copy of the login. You need it to get back into your account if you close the window. Keep it to yourself.",
+               "La captura es tu única copia del acceso. La necesitas para volver a tu cuenta si cierras la ventana. No la compartas."] },
+      { app: "wizard", path: ["dbt Wizard", "Start state trial"],
+        do: ["If a banner or the dbt Wizard panel shows Start state trial, click it.", "Si un banner o el panel de dbt Wizard muestra Start state trial, pulsa en él."],
+        why: ["dbt Wizard, which builds with you from Module 4 and answers as the agent in Module 7, runs on dbt State. The trial turns it on for your account.",
+              "dbt Wizard, que construye contigo desde el Módulo 4 y responde como agente en el Módulo 7, funciona sobre dbt State. La prueba lo activa en tu cuenta."] },
+      { app: "dbt", path: [["The lab project", "El proyecto del laboratorio"]],
+        do: ["Open the lab project, the only project in your account. Snowflake and the Git repository are already connected: you don't set up anything.",
+             "Abre el proyecto del laboratorio, el único de tu cuenta. Snowflake y el repositorio Git ya están conectados: no tienes que configurar nada."] },
       { app: "dbt", path: ["Your profile", "Credentials", ["the lab project", "el proyecto del laboratorio"]],
         do: ["Read your Development credentials, don't edit them:", "Lee tus credenciales de Development, no las edites:"],
-        fields: [["Username", ["already filled in by your instructor", "ya rellenado por tu instructor"]], ["Schema", ["your Development schema, usually dbt_<firstname>_<lastname>", "tu esquema de Development, normalmente dbt_<firstname>_<lastname>"]]],
-        ex: "dbt_hicham_babahmed",
+        fields: [["Username", ["already filled in", "ya rellenado"]], ["Schema", ["your Development schema", "tu esquema de Development"]]],
         warn: ["Your credentials are already set. Don't change them and never paste a password or token anywhere. If something is missing, tell your instructor.",
                "Tus credenciales ya están configuradas. No las cambies y no pegues nunca una contraseña ni un token en ningún sitio. Si falta algo, avisa a tu instructor."] },
       { app: "dbt", path: ["Studio", "Create branch", "<firstname>_<lastname>"],
-        do: ["Open Studio. It opens on main, the shared reference branch, which is read-only. Click Create branch and name it with your name.",
-             "Abre Studio. Se abre en main, la rama de referencia compartida, que es de solo lectura. Pulsa Create branch y ponle tu nombre."],
+        do: ["Open Studio. It opens on main, the shared starting point, which is read-only. Click Create branch and name it with your name.",
+             "Abre Studio. Se abre en main, el punto de partida compartido, que es de solo lectura. Pulsa Create branch y ponle tu nombre."],
         ex: "hicham_babahmed",
+        why: ["The branch is really created in the shared public repository, next to everyone else's. Two attendees with the same branch name would write over each other's work. If the name is taken, add a digit or your middle initial.",
+              "La rama se crea de verdad en el repositorio público compartido, junto a las de todos los demás. Dos asistentes con el mismo nombre de rama se sobrescribirían el trabajo. Si el nombre ya existe, añade un número o la inicial de tu segundo nombre."],
         warn: ["Work only on your own branch. Never commit to main or to someone else's branch.", "Trabaja solo en tu propia rama. No hagas nunca commit en main ni en la rama de otra persona."] }
     ],
     check: ["Studio is open on your own branch, and you know your Development schema.", "Studio está abierto en tu propia rama y sabes cuál es tu esquema de Development."]
@@ -480,11 +493,11 @@ const MODULES = [
         code: "Create models/marts/mart_customer_risk_summary.sql on Snowflake: one row per risk_level\nfrom ref('int_customers__latest_assessment'), with customer_count, avg_credit_score,\navg_fraud_probability and anomaly_count (customers whose latest assessment is an anomaly).\nAdd unique + not_null tests on risk_level. Propose the file before editing.",
         tip: ["The risk-assessment tables are synthetic: the numbers show the pattern, not real customers.", "Las tablas de evaluación de riesgo son sintéticas: las cifras muestran el patrón, no clientes reales."] }
     ],
-    check: ["The build passes and you have your aggregate. Show it to your instructor.", "El build pasa y tienes tu agregado. Enséñaselo a tu instructor."]
+    check: ["The build passes and you have your aggregate.", "El build pasa y tienes tu agregado."]
   },
   { id: "break", n: "·", min: 10, tool: "brk", tools: [], title: ["Break", "Descanso"], goal: ["Stretch. Your builds keep their state.", "Estira las piernas. Tus builds conservan su estado."], steps: [], check: null },
   {
-    id: "module-5", n: "5", min: 45, tool: "dbt", tools: ["dbt", "wizard"],
+    id: "module-5", n: "5", min: 55, tool: "dbt", tools: ["dbt", "wizard"],
     title: ["Govern", "Gobierna"], short: ["Govern", "Gobierna"],
     goal: ["Make the marts safe for anyone, including an agent: ownership, access, contracts, a personal-data gate and redacted borrower text.",
            "Haz que los marts sean seguros para cualquiera, también para un agente: propiedad, acceso, contratos, un control de datos personales y texto de prestatarios enmascarado."],
@@ -520,11 +533,20 @@ const MODULES = [
         why: ["Wizard reads this file before it writes or answers.", "Wizard lee este archivo antes de escribir o responder."] },
       { app: "dbt", path: ["Version control", "Commit and sync"], do: ["Commit to your branch, <firstname>_<lastname>, with this message:", "Haz commit en tu rama, <firstname>_<lastname>, con este mensaje:"],
         code: "Govern loan marts and narratives",
-        warn: ["Don't open a pull request and don't merge to main. main is the shared reference everyone starts from.", "No abras una pull request ni hagas merge en main. main es la referencia compartida de la que parte todo el mundo."],
-        tip: ["In a real project, a pull request runs CI and a Production job deploys the governed models on a schedule. Your instructor shows the Production job of this project running the reference solution.",
-              "En un proyecto real, una pull request ejecuta la CI y un job de Production despliega los modelos gobernados de forma programada. Tu instructor enseña el job de Production de este proyecto ejecutando la solución de referencia."] }
+        warn: ["Don't open a pull request and don't merge to main. main is the shared reference everyone starts from.", "No abras una pull request ni hagas merge en main. main es la referencia compartida de la que parte todo el mundo."] },
+      { app: "dbt", path: [["Deploy (or Orchestration)", "Deploy (u Orchestration)"], "Environments", "Production", "Settings", "Edit"],
+        do: ["Turn on Only run on a custom branch, enter your branch, and Save:", "Activa Only run on a custom branch, escribe tu rama y pulsa Save:"],
+        code: "<firstname>_<lastname>", ex: "hicham_babahmed",
+        why: ["main is the shared starting point and doesn't have your work. The job must build your branch.", "main es el punto de partida compartido y no tiene tu trabajo. El job tiene que construir tu rama."] },
+      { app: "dbt", path: ["Deploy", "Jobs", "Create job", "Deploy job"],
+        do: ["Create the job, Save, then Run now:", "Crea el job, pulsa Save y después Run now:"],
+        fields: [[["Field", "Campo"], ["Value", "Valor"]], ["Job name", "Production build"], ["Environment", "Production"], ["Commands", ["dbt build (it includes the seeds)", "dbt build (incluye los seeds)"]], ["Schedule", ["off", "desactivado"]]],
+        expect: ["The run succeeds. Open it and its steps: the seeds, models and tests of your branch.", "La ejecución termina bien. Ábrela junto con sus pasos: los seeds, los modelos y los tests de tu rama."],
+        warn: ["The first run includes dbt seed and takes a few minutes.", "La primera ejecución incluye dbt seed y tarda unos minutos."],
+        tip: ["In a real project, main is protected, every change goes through a pull request with CI, and the Production job runs main on a schedule.",
+              "En un proyecto real, main está protegida, cada cambio pasa por una pull request con CI, y el job de Production ejecuta main de forma programada."] }
     ],
-    check: ["The governance builds and tests pass, and your commit is on your branch.", "Los builds y los tests de gobierno pasan, y tu commit está en tu rama."]
+    check: ["The governance builds and tests pass, your commit is on your branch, and your Production job has run successfully.", "Los builds y los tests de gobierno pasan, tu commit está en tu rama y tu job de Production se ha ejecutado bien."]
   },
   {
     id: "module-6", n: "6", min: 30, tool: "dbt", tools: ["wizard", "dbt"],
@@ -552,8 +574,8 @@ const MODULES = [
         code: "Add a semantic model to fct_loan_observations in models/marts/_lending__models.yml\nusing the latest Semantic Layer spec (semantic_model: enabled: true on the model,\nagg_time_dimension: issue_month, entity and dimension blocks on columns,\ngranularity: month on issue_month). loan_id is the primary entity \"loan\".\nDimensions: grade_name, loan_status, purpose, term_months, requires_review\n(categorical) and issue_month (time). Metrics with descriptions and labels:\nloans (count of loan_id), total_loan_amount (sum), average_loan_amount (average),\nreview_loans (sum_boolean of requires_review), measured_loans (count of\nloan_amount), review_share (ratio review_loans / measured_loans) and\naverage_interest_rate (average). Edit only this file." },
       { app: "dbt", path: ["Command bar"], do: ["Build the time spine, then validate and query the dbt Semantic Layer:", "Haz el build de la time spine y después valida y consulta la dbt Semantic Layer:"],
         code: ["dbt build --select metricflow_time_spine fct_loan_observations", "dbt sl validate\ndbt sl query --metrics loans,total_loan_amount,review_share --group-by loan__grade_name"],
-        tip: ["In Studio, dbt sl queries your own Development schema. If Studio says the command is not available, tell your instructor and check the numbers with dbt show on mart_loan_review_summary instead.",
-              "En Studio, dbt sl consulta tu propio esquema de Development. Si Studio dice que el comando no está disponible, avisa a tu instructor y, mientras tanto, comprueba las cifras con dbt show sobre mart_loan_review_summary."] },
+        tip: ["In Studio, dbt sl queries your own Development schema. If Studio says the command is not available, check the numbers with dbt show on mart_loan_review_summary instead.",
+              "En Studio, dbt sl consulta tu propio esquema de Development. Si Studio dice que el comando no está disponible, comprueba las cifras con dbt show sobre mart_loan_review_summary."] },
       { app: "dbt", path: ["Command bar"], do: ["Install the semantic view package (already listed in packages.yml):", "Instala el paquete de vistas semánticas (ya está en packages.yml):"], code: "dbt deps",
         why: ["Snowflake's AI and BI tools read semantic views. dbt builds one from the same definitions, so the dbt Semantic Layer and Snowflake give the same numbers.",
               "Las herramientas de IA y de BI de Snowflake leen vistas semánticas. dbt construye una a partir de las mismas definiciones, así que la dbt Semantic Layer y Snowflake dan las mismas cifras."] },
@@ -567,15 +589,15 @@ const MODULES = [
         code: ["dbt build --select sv_loan_review", "dbt show --static-analysis off --inline \"select * from semantic_view({{ ref('sv_loan_review') }} dimensions loans.grade metrics loans.loans, loans.review_share)\""],
         ex: "dbt_hicham_babahmed_semantic",
         expect: ["The view lands in dbt_<firstname>_<lastname>_semantic, and the review share per grade matches your dbt sl query.", "La vista se crea en dbt_<firstname>_<lastname>_semantic, y el review share por grado coincide con tu dbt sl query."],
-        tip: ["If dbt show rejects the query, open sv_loan_review in Lineage: the build passing is what counts, and your instructor shows the query.",
-              "Si dbt show rechaza la consulta, abre sv_loan_review en Lineage: lo que cuenta es que el build pase, y tu instructor enseña la consulta."] },
+        tip: ["If dbt show rejects the query, open sv_loan_review in Lineage: the build passing is what counts.",
+              "Si dbt show rechaza la consulta, abre sv_loan_review en Lineage: lo que cuenta es que el build pase."] },
       { app: "dbt", path: ["Version control", "Commit and sync"], do: ["Commit to your branch with this message:", "Haz commit en tu rama con este mensaje:"],
         code: "Add context, metrics and semantic view" }
     ],
     check: ["dbt sl query and the semantic view give the same review share per grade, and your work is committed to your branch.", "dbt sl query y la vista semántica dan el mismo review share por grado, y tu trabajo está en tu rama."]
   },
   {
-    id: "module-7", n: "7", min: 35, tool: "wizard", tools: ["wizard", "dbt"],
+    id: "module-7", n: "7", min: 30, tool: "wizard", tools: ["wizard", "dbt"],
     title: ["dbt Wizard as the agent", "dbt Wizard como agente"], short: ["Agent", "Agente"],
     goal: ["Ask Wizard again with the context, then prove the value of skills: the same business questions, before and after Wizard gets your project's skills.",
            "Vuelve a preguntar a Wizard con el contexto y demuestra el valor de las skills: las mismas preguntas de negocio, antes y después de que Wizard reciba las skills de tu proyecto."],
